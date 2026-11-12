@@ -199,7 +199,8 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "mode", choices=("build", "verify", "timeline-baseline", "timeline-compare")
+        "mode",
+        choices=("build", "verify", "timeline-baseline", "timeline-compare", "capture-surfaces"),
     )
     parser.add_argument("directory", type=Path)
     parser.add_argument("--both-arms", action="store_true")
@@ -215,6 +216,22 @@ def main() -> None:
         stem = "both-arm-links-and-disks"
     _, expected = selected_review_native(ROOT)
     loaded = Path(bpy.data.filepath)
+    if args.mode == "capture-surfaces":
+        from scripts.verify.native_scene_oracle import mesh_surface_mm
+
+        print(
+            "SURFACES:"
+            + json.dumps(
+                {
+                    "sha256": digest(loaded),
+                    "surfaces": {
+                        name: mesh_surface_mm(bpy.context.scene.objects[name]) for name in parents
+                    },
+                },
+                allow_nan=False,
+            )
+        )
+        return
     if args.mode.startswith("timeline-"):
         _run_timeline(args.mode, args.directory, loaded, expected, parents)
         return

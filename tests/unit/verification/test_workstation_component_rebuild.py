@@ -57,3 +57,15 @@ def test_disk_family_requires_four_roles_and_separate_mother() -> None:
         component_meshes({**roles, next(iter(DISK_PARENTS)): "split"})
     with pytest.raises(ValueError, match="separate"):
         component_meshes(dict.fromkeys(roles, "links"))
+
+
+def test_registered_export_rejects_candidate_drift_before_reusing_canonical_bytes() -> None:
+    from scripts.verify.workstation_component_export import require_unchanged_surface
+
+    vertices = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]]
+    original = {"vertices": vertices, "faces": [[0, 1, 0]]}
+    require_unchanged_surface(original, original)
+    with pytest.raises(ValueError, match="local surface"):
+        require_unchanged_surface(
+            original, {**original, "vertices": [[0.0, 0.0, 0.0], [1.000001, 0, 0]]}
+        )
