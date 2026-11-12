@@ -21,9 +21,14 @@ from scripts.verify.workstation_component_inventory import (  # noqa: E402
     FRAMES,
     LINK_MESH,
     LINK_PARENTS,
+    REPEAT_FAMILIES,
+    REPEAT_PARENTS,
+    REPEAT_ROLES,
     capture_inventory,
     digest,
     iter_motion_samples,
+    repeat_mesh_state,
+    require_equivalent_mesh_state,
     require_source,
 )
 
@@ -60,7 +65,7 @@ def rebuild_family(
     inventory: Mapping[str, object],
     family: str,
     output: Path,
-    parents: Mapping[str, str] = LINK_PARENTS,
+    parents: Mapping[str, str | None] = LINK_PARENTS,
 ) -> None:
     import bpy
 
@@ -78,7 +83,10 @@ def rebuild_family(
     if module == output:
         raise ValueError("expected -candidate.blend output filename")
     _reload_mesh(
-        family, CANDIDATE_MESH, module, (name for name in parents if name not in DISK_PARENTS)
+        family,
+        CANDIDATE_MESH,
+        module,
+        (name for name in parents if name not in DISK_PARENTS and name not in REPEAT_ROLES),
     )
     if with_disks:
         _reload_mesh(
@@ -87,6 +95,13 @@ def rebuild_family(
             output.with_name("keyed-disk-module.blend"),
             DISK_PARENTS,
         )
+    if parents.keys() >= REPEAT_ROLES:
+        for family_roles in REPEAT_FAMILIES:
+            objects = [bpy.context.scene.objects[name] for name in family_roles]
+            require_equivalent_mesh_state({obj.name: repeat_mesh_state(obj) for obj in objects})
+            mother = objects[0].data
+            for obj in objects[1:]:
+                obj.data = mother
     if bpy.ops.wm.save_as_mainfile(filepath=str(output), check_existing=False) != {"FINISHED"}:
         raise ValueError("candidate save failed")
 
@@ -94,12 +109,12 @@ def rebuild_family(
 def verify_candidate(
     expected: Mapping[str, object],
     source_sha256: str,
-    parents: Mapping[str, str] = LINK_PARENTS,
+    parents: Mapping[str, str | None] = LINK_PARENTS,
 ) -> dict[str, object]:
     observed = capture_inventory(source_sha256, parents)
     require_source(str(expected["source_sha256"]), source_sha256)
     if observed["mesh"] != CANDIDATE_MESH or observed["mesh_users"] != sorted(
-        parents.keys() - DISK_PARENTS.keys()
+        parents.keys() - DISK_PARENTS.keys() - REPEAT_ROLES
     ):
         raise ValueError("rebuilt mesh must be shared by exactly the selected link roles")
     if DISK_PARENTS.keys() <= parents.keys() and (
@@ -107,6 +122,13 @@ def verify_candidate(
         or observed["disk_mesh_users"] != sorted(DISK_PARENTS)
     ):
         raise ValueError("rebuilt disk mesh must be shared by exactly the four keyed roles")
+    if parents.keys() >= REPEAT_ROLES:
+        import bpy
+
+        for family in REPEAT_FAMILIES:
+            meshes = {bpy.context.scene.objects[name].data.name for name in family}
+            if len(meshes) != 1:
+                raise ValueError(f"repeated roles must share one mesh: {family[0]}")
     for field in ("roles", "non_target", "samples"):
         if json.dumps(observed[field], sort_keys=True) != json.dumps(
             expected[field], sort_keys=True
@@ -138,7 +160,7 @@ def compare_motion(
 
 
 def _motion_fingerprints(
-    start: int, end: int, parents: Mapping[str, str]
+    start: int, end: int, parents: Mapping[str, str | None]
 ) -> Iterator[tuple[float, str]]:
     for frame, sample in iter_motion_samples(
         (index / 2 for index in range(2 * start, 2 * end + 1)), parents
@@ -148,7 +170,7 @@ def _motion_fingerprints(
 
 
 def _run_timeline(
-    mode: str, directory: Path, loaded: Path, source_sha256: str, parents: Mapping[str, str]
+    mode: str, directory: Path, loaded: Path, source_sha256: str, parents: Mapping[str, str | None]
 ) -> None:
     import bpy
 
@@ -205,15 +227,21 @@ def main() -> None:
     parser.add_argument("directory", type=Path)
     parser.add_argument("--both-arms", action="store_true")
     parser.add_argument("--with-keyed-disks", action="store_true")
+    parser.add_argument("--with-repeats", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     assert_factory_isolated()
-    parents = BOTH_ARM_PARENTS if args.both_arms else LINK_PARENTS
+    parents: Mapping[str, str | None] = BOTH_ARM_PARENTS if args.both_arms else LINK_PARENTS
     stem = "both-arm-link" if args.both_arms else "capillary-link"
     if args.with_keyed_disks:
         if not args.both_arms:
             parser.error("--with-keyed-disks requires --both-arms")
         parents = {**parents, **DISK_PARENTS}
         stem = "both-arm-links-and-disks"
+    if args.with_repeats:
+        if not args.with_keyed_disks:
+            parser.error("--with-repeats requires --with-keyed-disks")
+        parents = {**parents, **REPEAT_PARENTS}
+        stem = "all-repeatable-components"
     _, expected = selected_review_native(ROOT)
     loaded = Path(bpy.data.filepath)
     if args.mode == "capture-surfaces":

@@ -84,13 +84,15 @@
 
 - V01.0X.01B 的具名候選通過隔離 Blender 取杯與正式 MCP 新切片。Run `460ce4c36f574d77a4e02a8085c70e73` 匯入並檢查 78 件、零失敗，P2S 單盤的 78 個盤面表面差異為零，REST／MCP 下載逐位元一致。正式選版仍為 r4。候選、規格及收據在 `tmp/EC78-齒盤拆建-2we4alc8/candidate-qualification/`。
 
+- V01.0X.01C 核對其餘十組原生家族，合併七組分開存放的等價網格，三組原有共用關係保留。九組對應 19 份正式 STL，螺絲包絡只作原生參考。獨立重開 33 角色與四線，16,681 個樣本一致；拆散母件、改網格屬性及錯接襯套約束均拒絕。具名候選另通過取杯及公開 MCP 重切，Run `57e3b0027cbf412496849cf9862c9c2a` 的 78 個盤位差異為零，REST／MCP 一致。檔案及操作索引在 `tmp/EC78-重複件-ntjBzC/README.md`。
+
 ### Open failures
 
-實印、直接裝配、保持力與載重仍缺實體證據。試片與最近的 P2S 探索結果見[任務索引](00_INDEX.md#接手)。雙臂連桿和齒盤候選已驗原始網格及整／半格全行程，已完成候選匯出及正式單盤位元沿用的核對，已通過明確候選規格的新切片與取杯驗證；其餘同指紋零件仍須逐組核對界面與裝配。
+實印、直接裝配、保持力與載重仍缺實體證據。試片與最近的 P2S 探索結果見[任務索引](00_INDEX.md#接手)。整機拆建候選的網格、裝配、整／半格全行程及新切片已有數位證據，實體接口和載重仍待驗。
 
 ### Next step
 
-按[可重複組件拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)用同目錄 `remaining-family-inventory.json` 和 `liner-binding.json` 逐組確認剩餘重複件的手性、父階與列印資格，再決定可重建家族。第一份毛細管臂候選的收據保存在 `tmp/EC78-組件拆建-ldf7ehtc/`，建檔和重開入口為 [workstation_component_rebuild.py](../../scripts/verify/workstation_component_rebuild.py)。實體驗收另依[任務索引](00_INDEX.md#接手)的箱壁試片規程。
+依[工程驗證手冊](../verification/lab-station/15-engineering-playbook.md)確認可用 P2S 與台架，再按箱壁試片規程記錄滑移、抗拔及插頭殘留拉力。拆建候選維持工程身分；升格須通過同源交付驗證。
 
 ## Screen clamp control contract (2026-10-27)
 

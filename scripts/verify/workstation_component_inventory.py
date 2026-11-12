@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable, Iterator, Mapping
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from scripts.verify.workstation_cup_checks import TRANSFER_LINES
 from src.infrastructure.narrowing import as_mapping
@@ -33,6 +34,43 @@ DISK_PARENTS = {
     "V89_pH_temp_shoulder_keyed_disk": "S_pH_temp_upper",
     "V89_pH_temp_elbow_keyed_disk": "S_pH_temp_upper",
 }
+# Explicit equivalence families. The final three already share native data.
+REPEAT_FAMILIES = (
+    ("RH_-101_thumb_knob", "RH_101_thumb_knob"),
+    ("RH_-75_clip", "RH_75_clip"),
+    ("S_capillary_follower_shoulder_clip", "TE_capillary_R_clip"),
+    ("S_capillary_follower_shoulder_pin", "TE_capillary_R_pin"),
+    ("S_pH_temp_follower_shoulder_clip", "TE_pH_temp_C_clip", "TE_pH_temp_R_clip"),
+    ("S_pH_temp_follower_shoulder_pin", "TE_pH_temp_R_pin"),
+    ("TE_pH_temp_B_clip", "TE_pH_temp_D_clip"),
+    ("V85_EC_liner", "V85_pH_liner"),
+    ("LS_ROUTE_capillary_upper", "CANDIDATE_EC_upper_clip"),
+    ("RH_-101_M3_screw", "RH_101_M3_screw"),
+)
+REPEAT_ROLES = frozenset(name for family in REPEAT_FAMILIES for name in family)
+REPEAT_PARENTS: dict[str, str | None] = {
+    "RH_-101_thumb_knob": "後蓋_鬆開旋鈕_-101",
+    "RH_101_thumb_knob": "後蓋_鬆開旋鈕_101",
+    "RH_-75_clip": None,
+    "RH_75_clip": None,
+    "S_capillary_follower_shoulder_clip": None,
+    "TE_capillary_R_clip": "TE_capillary_three_point_elbow",
+    "S_capillary_follower_shoulder_pin": None,
+    "TE_capillary_R_pin": "TE_capillary_three_point_elbow",
+    "S_pH_temp_follower_shoulder_clip": "CANDIDATE_pH_temp_locked_base_offset",
+    "TE_pH_temp_C_clip": "TE_pH_temp_three_point_wrist",
+    "TE_pH_temp_R_clip": "TE_pH_temp_three_point_elbow",
+    "S_pH_temp_follower_shoulder_pin": "CANDIDATE_pH_temp_locked_base_offset",
+    "TE_pH_temp_R_pin": "TE_pH_temp_three_point_elbow",
+    "TE_pH_temp_B_clip": "TE_pH_temp_three_point_elbow",
+    "TE_pH_temp_D_clip": "TE_pH_temp_three_point_wrist",
+    "V85_EC_liner": "V87_tri_cartridge",
+    "V85_pH_liner": "V87_tri_cartridge",
+    "LS_ROUTE_capillary_upper": "S_capillary_upper",
+    "CANDIDATE_EC_upper_clip": "S_pH_temp_upper",
+    "RH_-101_M3_screw": "後蓋_鬆開旋鈕_-101",
+    "RH_101_M3_screw": "後蓋_鬆開旋鈕_101",
+}
 # Six planned review frames plus a subframe in each corresponding motion section.
 FRAMES = (1.0, 1.5, 1345.0, 1347.5, 1500.0, 1500.5, 2025.0, 2025.5, 2497.0, 2497.5, 8340.5, 8341.0)
 
@@ -48,7 +86,7 @@ def require_source(observed: str, expected: str) -> None:
 
 
 def require_link_parents(
-    parents: Mapping[str, str | None], expected_parents: Mapping[str, str] = LINK_PARENTS
+    parents: Mapping[str, str | None], expected_parents: Mapping[str, str | None] = LINK_PARENTS
 ) -> None:
     if parents.keys() != expected_parents.keys():
         raise ValueError("link role inventory differs")
@@ -98,8 +136,55 @@ def component_meshes(bindings: Mapping[str, str]) -> tuple[str, str | None]:
     return link_mesh, disk_mesh
 
 
+def require_equivalent_mesh_state(states: Mapping[str, object]) -> None:
+    if len(states) < 2 or len({json.dumps(x, sort_keys=True) for x in states.values()}) != 1:
+        raise ValueError(f"mesh data differ across repeated roles: {', '.join(states)}")
+
+
+def repeat_mesh_state(obj: bpy.types.Object) -> str:
+    from scripts.verify.native_scene_oracle import mesh_geometry, oracle_property
+
+    mesh = obj.data
+    if mesh.shape_keys is not None or mesh.animation_data is not None:
+        raise ValueError(f"{obj.name}: animated mesh data cannot be consolidated")
+
+    def field(value: object) -> object:
+        if isinstance(value, (str, int, float, bool)) or value is None:
+            return value
+        # Blender RNA arrays can implement indexed iteration without __iter__.
+        try:
+            return list(cast(Iterable[object], value))
+        except TypeError:
+            return oracle_property(value)
+
+    state = {
+        "geometry": mesh_geometry(obj),
+        "properties": dict(mesh.items()),
+        "materials": [material.name if material else None for material in mesh.materials],
+        "face_materials": [face.material_index for face in mesh.polygons],
+        "attributes": {
+            attr.name: [
+                attr.domain,
+                attr.data_type,
+                [
+                    {
+                        p.identifier: field(getattr(item, p.identifier))
+                        for p in item.bl_rna.properties
+                        if p.identifier != "rna_type"
+                    }
+                    for item in attr.data
+                ],
+            ]
+            for attr in mesh.attributes
+        },
+    }
+    return sha256(
+        json.dumps(state, sort_keys=True, default=oracle_property, allow_nan=False).encode()
+    ).hexdigest()
+
+
 def capture_inventory(
-    source_sha256: str, expected_parents: Mapping[str, str] = LINK_PARENTS
+    source_sha256: str, expected_parents: Mapping[str, str | None] = LINK_PARENTS
 ) -> dict[str, object]:
     import bpy
 
@@ -111,7 +196,9 @@ def capture_inventory(
     require_link_parents(parents, expected_parents)
     if any(obj.type != "MESH" for obj in roles.values()):
         raise ValueError("all capillary links must be meshes")
-    mesh_name, disk_mesh = component_meshes({name: obj.data.name for name, obj in roles.items()})
+    mesh_name, disk_mesh = component_meshes(
+        {name: obj.data.name for name, obj in roles.items() if name not in REPEAT_ROLES}
+    )
     mesh_users = sorted(
         obj.name for obj in scene.objects if obj.type == "MESH" and obj.data.name == mesh_name
     )
@@ -126,6 +213,7 @@ def capture_inventory(
         name: {
             "relations": {key: value for key, value in relations(obj).items() if key != "data"},
             "geometry": mesh_geometry(obj),
+            **({"repeat_mesh_state": repeat_mesh_state(obj)} if name in REPEAT_ROLES else {}),
             "basis": [list(row) for row in obj.matrix_basis],
             "parent_inverse": [list(row) for row in obj.matrix_parent_inverse],
             "properties": dict(obj.items()),
@@ -160,7 +248,7 @@ def capture_inventory(
 
 
 def iter_motion_samples(
-    frames: Iterable[float], expected_parents: Mapping[str, str] = LINK_PARENTS
+    frames: Iterable[float], expected_parents: Mapping[str, str | None] = LINK_PARENTS
 ) -> Iterator[tuple[float, dict[str, object]]]:
     import bpy
 

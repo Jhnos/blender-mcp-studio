@@ -69,3 +69,11 @@ def test_registered_export_rejects_candidate_drift_before_reusing_canonical_byte
         require_unchanged_surface(
             original, {**original, "vertices": [[0.0, 0.0, 0.0], [1.000001, 0, 0]]}
         )
+
+
+def test_remaining_family_refuses_same_geometry_with_different_mesh_attributes() -> None:
+    from scripts.verify.workstation_component_inventory import require_equivalent_mesh_state
+
+    require_equivalent_mesh_state({"left": ("geometry", "uv-a"), "right": ("geometry", "uv-a")})
+    with pytest.raises(ValueError, match="mesh data differ"):
+        require_equivalent_mesh_state({"left": ("geometry", "uv-a"), "right": ("geometry", "uv-b")})
