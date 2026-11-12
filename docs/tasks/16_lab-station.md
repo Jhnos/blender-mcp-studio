@@ -78,13 +78,15 @@
 
 - V01.0X.018 的雙臂候選八支連桿共用一份母網格。獨立重開和 16,681 個整／半格樣本的雙臂矩陣、四線讀回一致。拆成兩份網格、錯接另一臂控制器、鏡射母件均被拒。候選及收據在 `tmp/EC78-雙臂連桿-alklvgc9/`，原入口加 `--both-arms` 可重跑。
 
+- V01.0X.019 的整機候選加入四片鍵合齒盤，共用第二份母網格。12 個具名角色與四線的 16,681 個樣本一致，另核對退齒及回座等 24 筆關節相對矩陣。錯接另一臂、對調肩肘父逆矩陣及繞錯軸均拒絕。候選與收據在 `tmp/EC78-齒盤拆建-2we4alc8/`，用 `--both-arms --with-keyed-disks` 重跑。
+
 ### Open failures
 
-實印、直接裝配、保持力與載重仍缺實體證據。試片與最近的 P2S 探索結果見[任務索引](00_INDEX.md#接手)。雙臂連桿候選已驗原始網格及整／半格全行程，尚缺齒盤重建及切片等價證據。
+實印、直接裝配、保持力與載重仍缺實體證據。試片與最近的 P2S 探索結果見[任務索引](00_INDEX.md#接手)。雙臂連桿和齒盤候選已驗原始網格及整／半格全行程，尚缺候選匯出與切片等價證據。
 
 ### Next step
 
-按[可重複組件拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)重建兩臂各自的肩、肘四片鍵合齒盤並核對退齒與回座。第一份毛細管臂候選的收據保存在 `tmp/EC78-組件拆建-ldf7ehtc/`，建檔和重開入口為 [workstation_component_rebuild.py](../../scripts/verify/workstation_component_rebuild.py)。實體驗收另依[任務索引](00_INDEX.md#接手)的箱壁試片規程。
+按[可重複組件拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)從整機候選匯出重建家族，核對原 STL 註冊座標、完整具名零件集及盤面對應。第一份毛細管臂候選的收據保存在 `tmp/EC78-組件拆建-ldf7ehtc/`，建檔和重開入口為 [workstation_component_rebuild.py](../../scripts/verify/workstation_component_rebuild.py)。實體驗收另依[任務索引](00_INDEX.md#接手)的箱壁試片規程。
 
 ## Screen clamp control contract (2026-10-27)
 

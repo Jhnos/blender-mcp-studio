@@ -41,3 +41,19 @@ def test_both_arm_scope_rejects_same_geometry_in_two_datablocks() -> None:
     bindings["S_pH_temp_upper"] = "shared.001"
     with pytest.raises(ValueError, match="share one mesh"):
         require_shared_mesh(bindings)
+
+
+def test_disk_family_requires_four_roles_and_separate_mother() -> None:
+    from scripts.verify.workstation_component_inventory import (
+        BOTH_ARM_PARENTS,
+        DISK_PARENTS,
+        component_meshes,
+    )
+
+    roles = dict.fromkeys(BOTH_ARM_PARENTS, "links") | dict.fromkeys(DISK_PARENTS, "disks")
+    assert len(DISK_PARENTS) == 4
+    assert component_meshes(roles) == ("links", "disks")
+    with pytest.raises(ValueError, match="share one mesh"):
+        component_meshes({**roles, next(iter(DISK_PARENTS)): "split"})
+    with pytest.raises(ValueError, match="separate"):
+        component_meshes(dict.fromkeys(roles, "links"))

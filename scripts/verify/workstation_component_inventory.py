@@ -27,6 +27,12 @@ BOTH_ARM_PARENTS = {
     "TE_pH_temp_lower": "V45_pH_temp_lower_adjust",
     "TE_pH_temp_follower": "V45_pH_temp_follower_adjust",
 }
+DISK_PARENTS = {
+    "V89_capillary_shoulder_keyed_disk": "S_capillary_upper",
+    "V89_capillary_elbow_keyed_disk": "S_capillary_upper",
+    "V89_pH_temp_shoulder_keyed_disk": "S_pH_temp_upper",
+    "V89_pH_temp_elbow_keyed_disk": "S_pH_temp_upper",
+}
 # Six planned review frames plus a subframe in each corresponding motion section.
 FRAMES = (1.0, 1.5, 1345.0, 1347.5, 1500.0, 1500.5, 2025.0, 2025.5, 2497.0, 2497.5, 8340.5, 8341.0)
 
@@ -78,6 +84,20 @@ def require_shared_mesh(bindings: Mapping[str, str]) -> str:
     return next(iter(names))
 
 
+def component_meshes(bindings: Mapping[str, str]) -> tuple[str, str | None]:
+    disks = {name: mesh for name, mesh in bindings.items() if name in DISK_PARENTS}
+    links = {name: mesh for name, mesh in bindings.items() if name not in DISK_PARENTS}
+    link_mesh = require_shared_mesh(links)
+    if not disks:
+        return link_mesh, None
+    if disks.keys() != DISK_PARENTS.keys():
+        raise ValueError("keyed disk role inventory differs")
+    disk_mesh = require_shared_mesh(disks)
+    if disk_mesh == link_mesh:
+        raise ValueError("links and disks require separate meshes")
+    return link_mesh, disk_mesh
+
+
 def capture_inventory(
     source_sha256: str, expected_parents: Mapping[str, str] = LINK_PARENTS
 ) -> dict[str, object]:
@@ -91,7 +111,7 @@ def capture_inventory(
     require_link_parents(parents, expected_parents)
     if any(obj.type != "MESH" for obj in roles.values()):
         raise ValueError("all capillary links must be meshes")
-    mesh_name = require_shared_mesh({name: obj.data.name for name, obj in roles.items()})
+    mesh_name, disk_mesh = component_meshes({name: obj.data.name for name, obj in roles.items()})
     mesh_users = sorted(
         obj.name for obj in scene.objects if obj.type == "MESH" and obj.data.name == mesh_name
     )
@@ -129,6 +149,10 @@ def capture_inventory(
         "source_sha256": source_sha256,
         "mesh": mesh_name,
         "mesh_users": mesh_users,
+        "disk_mesh": disk_mesh,
+        "disk_mesh_users": sorted(
+            obj.name for obj in scene.objects if obj.type == "MESH" and obj.data.name == disk_mesh
+        ),
         "roles": rows,
         "non_target": static,
         "samples": samples,

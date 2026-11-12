@@ -17,6 +17,7 @@ if __package__ in {None, ""}:
 from scripts.verify.lab_station_render_preflight import selected_review_native  # noqa: E402
 from scripts.verify.workstation_component_inventory import (  # noqa: E402
     BOTH_ARM_PARENTS,
+    DISK_PARENTS,
     FRAMES,
     LINK_MESH,
     LINK_PARENTS,
@@ -27,11 +28,32 @@ from scripts.verify.workstation_component_inventory import (  # noqa: E402
 )
 
 CANDIDATE_MESH = "EC78_capillary_links_rebuilt"
+DISK_MESH = "V89_same_keyed_disk"
+CANDIDATE_DISK_MESH = "EC78_keyed_disks_rebuilt"
 
 
 def _write(path: Path, payload: object) -> None:
     with path.open("x", encoding="utf-8") as stream:
         json.dump(payload, stream, ensure_ascii=False, indent=2)
+
+
+def _reload_mesh(source: str, target: str, module: Path, roles: Iterable[str]) -> None:
+    import bpy
+
+    mesh = bpy.data.meshes[source]
+    if module.exists() or module.is_symlink():
+        raise FileExistsError(module)
+    bpy.data.libraries.write(str(module), {mesh})
+    with bpy.data.libraries.load(str(module), link=False) as (available, loaded):
+        if available.meshes != [source]:
+            raise ValueError("module must contain exactly the source mesh")
+        loaded.meshes = [source]
+    (rebuilt,) = loaded.meshes
+    if rebuilt is None or rebuilt == mesh:
+        raise ValueError("module did not produce a new local mesh")
+    rebuilt.name = target
+    for name in roles:
+        bpy.context.scene.objects[name].data = rebuilt
 
 
 def rebuild_family(
@@ -44,26 +66,27 @@ def rebuild_family(
 
     if family != LINK_MESH or inventory["mesh"] != family:
         raise ValueError("unsupported or mismatched link mesh family")
+    with_disks = DISK_PARENTS.keys() <= parents.keys()
+    if with_disks and inventory.get("disk_mesh") != DISK_MESH:
+        raise ValueError("mismatched keyed disk family")
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
     _, selected_digest = selected_review_native(ROOT)
     require_source(digest(Path(bpy.data.filepath)), selected_digest)
     require_source(str(inventory["source_sha256"]), selected_digest)
-    mesh = bpy.data.meshes[family]
     module = output.with_name(output.name.replace("-candidate.blend", "-module.blend"))
-    if module.exists() or module.is_symlink() or module == output:
-        raise FileExistsError(module)
-    bpy.data.libraries.write(str(module), {mesh})
-    with bpy.data.libraries.load(str(module), link=False) as (available, loaded):
-        if available.meshes != [family]:
-            raise ValueError("module must contain exactly the source mesh")
-        loaded.meshes = [family]
-    (rebuilt,) = loaded.meshes
-    if rebuilt is None or rebuilt == mesh:
-        raise ValueError("module did not produce a new local mesh")
-    rebuilt.name = CANDIDATE_MESH
-    for name in parents:
-        bpy.context.scene.objects[name].data = rebuilt
+    if module == output:
+        raise ValueError("expected -candidate.blend output filename")
+    _reload_mesh(
+        family, CANDIDATE_MESH, module, (name for name in parents if name not in DISK_PARENTS)
+    )
+    if with_disks:
+        _reload_mesh(
+            DISK_MESH,
+            CANDIDATE_DISK_MESH,
+            output.with_name("keyed-disk-module.blend"),
+            DISK_PARENTS,
+        )
     if bpy.ops.wm.save_as_mainfile(filepath=str(output), check_existing=False) != {"FINISHED"}:
         raise ValueError("candidate save failed")
 
@@ -75,8 +98,15 @@ def verify_candidate(
 ) -> dict[str, object]:
     observed = capture_inventory(source_sha256, parents)
     require_source(str(expected["source_sha256"]), source_sha256)
-    if observed["mesh"] != CANDIDATE_MESH or observed["mesh_users"] != sorted(parents):
+    if observed["mesh"] != CANDIDATE_MESH or observed["mesh_users"] != sorted(
+        parents.keys() - DISK_PARENTS.keys()
+    ):
         raise ValueError("rebuilt mesh must be shared by exactly the selected link roles")
+    if DISK_PARENTS.keys() <= parents.keys() and (
+        observed["disk_mesh"] != CANDIDATE_DISK_MESH
+        or observed["disk_mesh_users"] != sorted(DISK_PARENTS)
+    ):
+        raise ValueError("rebuilt disk mesh must be shared by exactly the four keyed roles")
     for field in ("roles", "non_target", "samples"):
         if json.dumps(observed[field], sort_keys=True) != json.dumps(
             expected[field], sort_keys=True
@@ -173,10 +203,16 @@ def main() -> None:
     )
     parser.add_argument("directory", type=Path)
     parser.add_argument("--both-arms", action="store_true")
+    parser.add_argument("--with-keyed-disks", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     assert_factory_isolated()
     parents = BOTH_ARM_PARENTS if args.both_arms else LINK_PARENTS
     stem = "both-arm-link" if args.both_arms else "capillary-link"
+    if args.with_keyed_disks:
+        if not args.both_arms:
+            parser.error("--with-keyed-disks requires --both-arms")
+        parents = {**parents, **DISK_PARENTS}
+        stem = "both-arm-links-and-disks"
     _, expected = selected_review_native(ROOT)
     loaded = Path(bpy.data.filepath)
     if args.mode.startswith("timeline-"):
@@ -200,6 +236,19 @@ def main() -> None:
         ):
             raise ValueError("formal link STL set differs from selected manifest")
         inventory["formal_family_stls"] = parts
+        if args.with_keyed_disks:
+            disks = {
+                key: value
+                for key, value in manifest.items()
+                if Path(key).name.startswith("V89_KEYED_DISK__")
+            }
+            if (
+                len(disks) != 4
+                or len(set(disks.values())) != 1
+                or any(digest(source.parent / path) != sha for path, sha in disks.items())
+            ):
+                raise ValueError("formal keyed disk STL set differs from selected manifest")
+            inventory["formal_disk_stls"] = disks
         _write(args.directory / "inventory.json", inventory)
         rebuild_family(inventory, LINK_MESH, args.directory / f"{stem}-candidate.blend", parents)
     else:

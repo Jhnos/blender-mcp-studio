@@ -8,7 +8,7 @@ Read this file first after a new conversation, compaction, or terminal restart.
 
 - **正式交付**　[共用模型宣告](../../models/lab-station/model-spec.json) 選用 EC78 r4。[操作與列印](16_lab-station.md#ec78-r4-操作與列印) 提供原生檔、78 件 STL 與 P2S 單盤。
 - **工程候選**　HMI 前後殼鎖付、542 mm USB 低位路線及三片箱壁試片已有數位證據，候選尚未升格。主專案工程索引為 `tmp/EC78-維修姿態行程-6CDcEn99/README.md`，包含切片檔及可追溯的收據指紋。
-- **組件拆建**　雙臂八支連桿共用一份母件，獨立重開及整／半格全程 16,681 個樣本一致。下一步依[拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)重建四片鍵合齒盤。
+- **組件拆建**　雙臂八支連桿及四片鍵合齒盤各共用一份母件，獨立重開及整／半格全程 16,681 個樣本一致。下一步依[拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)核對重建件匯出、具名 STL 集和單盤。
 - **待驗**　P2S 實印、免修整裝配、固定座抗拔、插頭殘留拉力與實際載重。箱壁試片的三件單盤已通過公開 MCP，估計 6.04 g PLA、21 分鐘。最近一次 30 秒 LAN 探索無公告，未啟動列印。
 - **歷史查證**　只有追溯特定問題時，才讀[工程紀錄快照](../archive/2026-11-11-workstation-evidence-history.md)。
 
