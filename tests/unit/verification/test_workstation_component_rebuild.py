@@ -19,3 +19,14 @@ def test_wrong_controller_is_rejected_even_if_all_controllers_exist() -> None:
         require_link_parents(
             {**LINK_PARENTS, "S_capillary_upper": LINK_PARENTS["S_capillary_upper_follower"]}
         )
+
+
+def test_timeline_rejects_changed_or_missing_half_frame() -> None:
+    from scripts.verify.workstation_component_rebuild import compare_motion
+
+    expected = [(1.0, {"lines": [0]}), (1.5, {"lines": [1]})]
+    assert compare_motion(iter(expected), iter(expected)) == 2
+    with pytest.raises(ValueError, match="1.5"):
+        compare_motion(iter(expected), iter([(1.0, {"lines": [0]}), (1.5, {"lines": [2]})]))
+    with pytest.raises(ValueError, match="coverage"):
+        compare_motion(iter(expected), iter(expected[:1]))

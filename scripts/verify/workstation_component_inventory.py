@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from hashlib import file_digest
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -105,24 +105,7 @@ def capture_inventory(source_sha256: str) -> dict[str, object]:
         }
         for name, obj in roles.items()
     }
-    original = scene.frame_current, scene.frame_subframe
-    samples = {}
-    try:
-        for frame in FRAMES:
-            scene.frame_set(int(frame), subframe=frame % 1)
-            graph = bpy.context.evaluated_depsgraph_get()
-            samples[str(frame)] = {
-                "matrices": {
-                    name: [list(row) for row in obj.evaluated_get(graph).matrix_world]
-                    for name, obj in roles.items()
-                },
-                "lines": {
-                    name: _curve_points(scene.objects[name].evaluated_get(graph))
-                    for name in TRANSFER_LINES
-                },
-            }
-    finally:
-        scene.frame_set(original[0], subframe=original[1])
+    samples = {str(frame): sample for frame, sample in iter_motion_samples(FRAMES)}
     return {
         "source_sha256": source_sha256,
         "mesh": mesh_name,
@@ -131,3 +114,30 @@ def capture_inventory(source_sha256: str) -> dict[str, object]:
         "non_target": static,
         "samples": samples,
     }
+
+
+def iter_motion_samples(frames: Iterable[float]) -> Iterator[tuple[float, dict[str, object]]]:
+    import bpy
+
+    scene = bpy.context.scene
+    roles = {name: scene.objects[name] for name in LINK_PARENTS}
+    original = scene.frame_current, scene.frame_subframe
+    try:
+        for frame in frames:
+            scene.frame_set(int(frame), subframe=frame % 1)
+            graph = bpy.context.evaluated_depsgraph_get()
+            yield (
+                frame,
+                {
+                    "matrices": {
+                        name: [list(row) for row in obj.evaluated_get(graph).matrix_world]
+                        for name, obj in roles.items()
+                    },
+                    "lines": {
+                        name: _curve_points(scene.objects[name].evaluated_get(graph))
+                        for name in TRANSFER_LINES
+                    },
+                },
+            )
+    finally:
+        scene.frame_set(original[0], subframe=original[1])

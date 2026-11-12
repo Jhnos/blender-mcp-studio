@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
+from hashlib import sha256
+from itertools import zip_longest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,6 +21,7 @@ from scripts.verify.workstation_component_inventory import (  # noqa: E402
     LINK_PARENTS,
     capture_inventory,
     digest,
+    iter_motion_samples,
     require_source,
 )
 
@@ -79,18 +82,84 @@ def verify_candidate(expected: Mapping[str, object], source_sha256: str) -> dict
     }
 
 
+def compare_motion(
+    expected: Iterable[tuple[float, object]], observed: Iterable[tuple[float, object]]
+) -> int:
+    count = 0
+    for reference, candidate in zip_longest(expected, observed):
+        if reference is None or candidate is None or reference[0] != candidate[0]:
+            raise ValueError("timeline frame coverage differs")
+        if reference[1] != candidate[1]:
+            raise ValueError(f"timeline state differs at frame {reference[0]}")
+        count += 1
+    if count == 0:
+        raise ValueError("timeline coverage is empty")
+    return count
+
+
+def _motion_fingerprints(start: int, end: int) -> Iterator[tuple[float, str]]:
+    for frame, sample in iter_motion_samples(index / 2 for index in range(2 * start, 2 * end + 1)):
+        encoded = json.dumps(sample, sort_keys=True, allow_nan=False).encode()
+        yield frame, sha256(encoded).hexdigest()
+
+
+def _run_timeline(mode: str, directory: Path, loaded: Path, source_sha256: str) -> None:
+    import bpy
+
+    start, end = bpy.context.scene.frame_start, bpy.context.scene.frame_end
+    baseline = directory / "timeline-baseline.jsonl"
+    if mode == "timeline-baseline":
+        require_source(digest(loaded), source_sha256)
+        with baseline.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps({"source_sha256": source_sha256, "range": [start, end]}) + "\n")
+            for row in _motion_fingerprints(start, end):
+                stream.write(json.dumps(row) + "\n")
+        return
+
+    receipt = json.loads((directory / "reopen.json").read_bytes())
+    candidate_sha = digest(loaded)
+    require_source(receipt["source_sha256"], source_sha256)
+    if receipt["candidate_sha256"] != candidate_sha:
+        raise ValueError("timeline candidate does not match independent reopen receipt")
+    with baseline.open(encoding="utf-8") as stream:
+        header = json.loads(next(stream))
+        require_source(header["source_sha256"], source_sha256)
+        if header["range"] != [start, end]:
+            raise ValueError("timeline frame coverage differs")
+        count = compare_motion(
+            ((row[0], row[1]) for row in map(json.loads, stream)), _motion_fingerprints(start, end)
+        )
+    result = {
+        "source_sha256": source_sha256,
+        "candidate_sha256": candidate_sha,
+        "baseline_sha256": digest(baseline),
+        "range": [start, end],
+        "sample_count": count,
+        "step_frames": 0.5,
+        "roles": sorted(LINK_PARENTS),
+        "exact_match": True,
+    }
+    _write(directory / "timeline-compare.json", result)
+    print(json.dumps(result, ensure_ascii=False))
+
+
 def main() -> None:
     import bpy
 
     from scripts.verify.native_revision_fixture import assert_factory_isolated
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("build", "verify"))
+    parser.add_argument(
+        "mode", choices=("build", "verify", "timeline-baseline", "timeline-compare")
+    )
     parser.add_argument("directory", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     assert_factory_isolated()
     _, expected = selected_review_native(ROOT)
     loaded = Path(bpy.data.filepath)
+    if args.mode.startswith("timeline-"):
+        _run_timeline(args.mode, args.directory, loaded, expected)
+        return
     if args.mode == "build":
         require_source(digest(loaded), expected)
         args.directory.mkdir()
