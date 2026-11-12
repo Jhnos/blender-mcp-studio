@@ -82,13 +82,15 @@
 
 - V01.0X.01A 的候選重開匯出 12 件 STL，與正式原生檔的同匯出流程逐位元一致。連桿重匯檔對正式 STL 的直接座標比較仍拒絕，工程包沿用已核對的 78 件正式 STL 和單盤原位元。盤面 78 件位置完全相符，歷史 v80 盤被具名清單拒絕。重跑入口為 [workstation_component_export.py](../../scripts/verify/workstation_component_export.py)，收據在 `tmp/EC78-齒盤拆建-2we4alc8/export-qualification-v3/`。
 
+- V01.0X.01B 的具名候選通過隔離 Blender 取杯與正式 MCP 新切片。Run `460ce4c36f574d77a4e02a8085c70e73` 匯入並檢查 78 件、零失敗，P2S 單盤的 78 個盤面表面差異為零，REST／MCP 下載逐位元一致。正式選版仍為 r4。候選、規格及收據在 `tmp/EC78-齒盤拆建-2we4alc8/candidate-qualification/`。
+
 ### Open failures
 
-實印、直接裝配、保持力與載重仍缺實體證據。試片與最近的 P2S 探索結果見[任務索引](00_INDEX.md#接手)。雙臂連桿和齒盤候選已驗原始網格及整／半格全行程，已完成候選匯出及正式單盤位元沿用的核對，尚缺明確候選規格的新切片與核心真機證據。
+實印、直接裝配、保持力與載重仍缺實體證據。試片與最近的 P2S 探索結果見[任務索引](00_INDEX.md#接手)。雙臂連桿和齒盤候選已驗原始網格及整／半格全行程，已完成候選匯出及正式單盤位元沿用的核對，已通過明確候選規格的新切片與取杯驗證；其餘同指紋零件仍須逐組核對界面與裝配。
 
 ### Next step
 
-按[可重複組件拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)由已核對的工程包建立明確候選規格，走核心真機、切片及收據核對。第一份毛細管臂候選的收據保存在 `tmp/EC78-組件拆建-ldf7ehtc/`，建檔和重開入口為 [workstation_component_rebuild.py](../../scripts/verify/workstation_component_rebuild.py)。實體驗收另依[任務索引](00_INDEX.md#接手)的箱壁試片規程。
+按[可重複組件拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)用同目錄 `remaining-family-inventory.json` 和 `liner-binding.json` 逐組確認剩餘重複件的手性、父階與列印資格，再決定可重建家族。第一份毛細管臂候選的收據保存在 `tmp/EC78-組件拆建-ldf7ehtc/`，建檔和重開入口為 [workstation_component_rebuild.py](../../scripts/verify/workstation_component_rebuild.py)。實體驗收另依[任務索引](00_INDEX.md#接手)的箱壁試片規程。
 
 ## Screen clamp control contract (2026-10-27)
 
