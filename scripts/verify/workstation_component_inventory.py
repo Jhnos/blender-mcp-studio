@@ -20,6 +20,13 @@ LINK_PARENTS = {
     "TE_capillary_lower": "V45_capillary_lower_adjust",
     "TE_capillary_follower": "V45_capillary_follower_adjust",
 }
+BOTH_ARM_PARENTS = {
+    **LINK_PARENTS,
+    "S_pH_temp_upper": "V45_pH_temp_upper_lift",
+    "S_pH_temp_upper_follower": "V45_pH_temp_second_upper_lift",
+    "TE_pH_temp_lower": "V45_pH_temp_lower_adjust",
+    "TE_pH_temp_follower": "V45_pH_temp_follower_adjust",
+}
 # Six planned review frames plus a subframe in each corresponding motion section.
 FRAMES = (1.0, 1.5, 1345.0, 1347.5, 1500.0, 1500.5, 2025.0, 2025.5, 2497.0, 2497.5, 8340.5, 8341.0)
 
@@ -34,10 +41,12 @@ def require_source(observed: str, expected: str) -> None:
         raise ValueError("source SHA-256 differs from the formal ModelSpec")
 
 
-def require_link_parents(parents: Mapping[str, str | None]) -> None:
-    if parents.keys() != LINK_PARENTS.keys():
-        raise ValueError("capillary link role inventory differs")
-    for name, expected in LINK_PARENTS.items():
+def require_link_parents(
+    parents: Mapping[str, str | None], expected_parents: Mapping[str, str] = LINK_PARENTS
+) -> None:
+    if parents.keys() != expected_parents.keys():
+        raise ValueError("link role inventory differs")
+    for name, expected in expected_parents.items():
         if parents[name] != expected:
             raise ValueError(f"{name}: parent controller differs from {expected}")
 
@@ -62,21 +71,27 @@ def _curve_points(obj: bpy.types.Object) -> list[object]:
     return points
 
 
-def capture_inventory(source_sha256: str) -> dict[str, object]:
+def require_shared_mesh(bindings: Mapping[str, str]) -> str:
+    names = set(bindings.values())
+    if len(names) != 1:
+        raise ValueError("selected links must share one mesh")
+    return next(iter(names))
+
+
+def capture_inventory(
+    source_sha256: str, expected_parents: Mapping[str, str] = LINK_PARENTS
+) -> dict[str, object]:
     import bpy
 
     from scripts.verify.native_scene_oracle import mesh_geometry, portable_native_state, relations
 
     scene = bpy.context.scene
-    roles = {name: scene.objects[name] for name in LINK_PARENTS}
+    roles = {name: scene.objects[name] for name in expected_parents}
     parents = {name: obj.parent.name if obj.parent else None for name, obj in roles.items()}
-    require_link_parents(parents)
+    require_link_parents(parents, expected_parents)
     if any(obj.type != "MESH" for obj in roles.values()):
         raise ValueError("all capillary links must be meshes")
-    data_names = {obj.data.name for obj in roles.values()}
-    if len(data_names) != 1:
-        raise ValueError("capillary links must share one mesh")
-    mesh_name = next(iter(data_names))
+    mesh_name = require_shared_mesh({name: obj.data.name for name, obj in roles.items()})
     mesh_users = sorted(
         obj.name for obj in scene.objects if obj.type == "MESH" and obj.data.name == mesh_name
     )
@@ -84,7 +99,9 @@ def capture_inventory(source_sha256: str) -> dict[str, object]:
     objects = as_mapping(static["objects"])
     if objects is None:
         raise ValueError("scene observer did not return object states")
-    static["objects"] = {name: state for name, state in objects.items() if name not in LINK_PARENTS}
+    static["objects"] = {
+        name: state for name, state in objects.items() if name not in expected_parents
+    }
     rows = {
         name: {
             "relations": {key: value for key, value in relations(obj).items() if key != "data"},
@@ -105,7 +122,9 @@ def capture_inventory(source_sha256: str) -> dict[str, object]:
         }
         for name, obj in roles.items()
     }
-    samples = {str(frame): sample for frame, sample in iter_motion_samples(FRAMES)}
+    samples = {
+        str(frame): sample for frame, sample in iter_motion_samples(FRAMES, expected_parents)
+    }
     return {
         "source_sha256": source_sha256,
         "mesh": mesh_name,
@@ -116,11 +135,13 @@ def capture_inventory(source_sha256: str) -> dict[str, object]:
     }
 
 
-def iter_motion_samples(frames: Iterable[float]) -> Iterator[tuple[float, dict[str, object]]]:
+def iter_motion_samples(
+    frames: Iterable[float], expected_parents: Mapping[str, str] = LINK_PARENTS
+) -> Iterator[tuple[float, dict[str, object]]]:
     import bpy
 
     scene = bpy.context.scene
-    roles = {name: scene.objects[name] for name in LINK_PARENTS}
+    roles = {name: scene.objects[name] for name in expected_parents}
     original = scene.frame_current, scene.frame_subframe
     try:
         for frame in frames:

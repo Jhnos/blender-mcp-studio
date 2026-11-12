@@ -30,3 +30,14 @@ def test_timeline_rejects_changed_or_missing_half_frame() -> None:
         compare_motion(iter(expected), iter([(1.0, {"lines": [0]}), (1.5, {"lines": [2]})]))
     with pytest.raises(ValueError, match="coverage"):
         compare_motion(iter(expected), iter(expected[:1]))
+
+
+def test_both_arm_scope_rejects_same_geometry_in_two_datablocks() -> None:
+    from scripts.verify.workstation_component_inventory import BOTH_ARM_PARENTS, require_shared_mesh
+
+    assert len(BOTH_ARM_PARENTS) == 8
+    bindings = dict.fromkeys(BOTH_ARM_PARENTS, "shared")
+    assert require_shared_mesh(bindings) == "shared"
+    bindings["S_pH_temp_upper"] = "shared.001"
+    with pytest.raises(ValueError, match="share one mesh"):
+        require_shared_mesh(bindings)

@@ -1,4 +1,4 @@
-"""Build or independently verify the first EC78 capillary-link candidate."""
+"""Build or independently verify EC78 link candidates."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ if __package__ in {None, ""}:
 
 from scripts.verify.lab_station_render_preflight import selected_review_native  # noqa: E402
 from scripts.verify.workstation_component_inventory import (  # noqa: E402
+    BOTH_ARM_PARENTS,
     FRAMES,
     LINK_MESH,
     LINK_PARENTS,
@@ -33,7 +34,12 @@ def _write(path: Path, payload: object) -> None:
         json.dump(payload, stream, ensure_ascii=False, indent=2)
 
 
-def rebuild_family(inventory: Mapping[str, object], family: str, output: Path) -> None:
+def rebuild_family(
+    inventory: Mapping[str, object],
+    family: str,
+    output: Path,
+    parents: Mapping[str, str] = LINK_PARENTS,
+) -> None:
     import bpy
 
     if family != LINK_MESH or inventory["mesh"] != family:
@@ -44,7 +50,7 @@ def rebuild_family(inventory: Mapping[str, object], family: str, output: Path) -
     require_source(digest(Path(bpy.data.filepath)), selected_digest)
     require_source(str(inventory["source_sha256"]), selected_digest)
     mesh = bpy.data.meshes[family]
-    module = output.with_name("capillary-link-module.blend")
+    module = output.with_name(output.name.replace("-candidate.blend", "-module.blend"))
     if module.exists() or module.is_symlink() or module == output:
         raise FileExistsError(module)
     bpy.data.libraries.write(str(module), {mesh})
@@ -56,17 +62,21 @@ def rebuild_family(inventory: Mapping[str, object], family: str, output: Path) -
     if rebuilt is None or rebuilt == mesh:
         raise ValueError("module did not produce a new local mesh")
     rebuilt.name = CANDIDATE_MESH
-    for name in LINK_PARENTS:
+    for name in parents:
         bpy.context.scene.objects[name].data = rebuilt
     if bpy.ops.wm.save_as_mainfile(filepath=str(output), check_existing=False) != {"FINISHED"}:
         raise ValueError("candidate save failed")
 
 
-def verify_candidate(expected: Mapping[str, object], source_sha256: str) -> dict[str, object]:
-    observed = capture_inventory(source_sha256)
+def verify_candidate(
+    expected: Mapping[str, object],
+    source_sha256: str,
+    parents: Mapping[str, str] = LINK_PARENTS,
+) -> dict[str, object]:
+    observed = capture_inventory(source_sha256, parents)
     require_source(str(expected["source_sha256"]), source_sha256)
-    if observed["mesh"] != CANDIDATE_MESH or observed["mesh_users"] != sorted(LINK_PARENTS):
-        raise ValueError("rebuilt mesh must be shared by exactly the four capillary roles")
+    if observed["mesh"] != CANDIDATE_MESH or observed["mesh_users"] != sorted(parents):
+        raise ValueError("rebuilt mesh must be shared by exactly the selected link roles")
     for field in ("roles", "non_target", "samples"):
         if json.dumps(observed[field], sort_keys=True) != json.dumps(
             expected[field], sort_keys=True
@@ -74,7 +84,7 @@ def verify_candidate(expected: Mapping[str, object], source_sha256: str) -> dict
             raise ValueError(f"reopened candidate differs in {field}")
     return {
         "source_sha256": source_sha256,
-        "roles": sorted(LINK_PARENTS),
+        "roles": sorted(parents),
         "frames": FRAMES,
         "lines_per_frame": 4,
         "link_world_matrix_max_delta": 0,
@@ -97,13 +107,19 @@ def compare_motion(
     return count
 
 
-def _motion_fingerprints(start: int, end: int) -> Iterator[tuple[float, str]]:
-    for frame, sample in iter_motion_samples(index / 2 for index in range(2 * start, 2 * end + 1)):
+def _motion_fingerprints(
+    start: int, end: int, parents: Mapping[str, str]
+) -> Iterator[tuple[float, str]]:
+    for frame, sample in iter_motion_samples(
+        (index / 2 for index in range(2 * start, 2 * end + 1)), parents
+    ):
         encoded = json.dumps(sample, sort_keys=True, allow_nan=False).encode()
         yield frame, sha256(encoded).hexdigest()
 
 
-def _run_timeline(mode: str, directory: Path, loaded: Path, source_sha256: str) -> None:
+def _run_timeline(
+    mode: str, directory: Path, loaded: Path, source_sha256: str, parents: Mapping[str, str]
+) -> None:
     import bpy
 
     start, end = bpy.context.scene.frame_start, bpy.context.scene.frame_end
@@ -112,13 +128,15 @@ def _run_timeline(mode: str, directory: Path, loaded: Path, source_sha256: str) 
         require_source(digest(loaded), source_sha256)
         with baseline.open("x", encoding="utf-8") as stream:
             stream.write(json.dumps({"source_sha256": source_sha256, "range": [start, end]}) + "\n")
-            for row in _motion_fingerprints(start, end):
+            for row in _motion_fingerprints(start, end, parents):
                 stream.write(json.dumps(row) + "\n")
         return
 
     receipt = json.loads((directory / "reopen.json").read_bytes())
     candidate_sha = digest(loaded)
     require_source(receipt["source_sha256"], source_sha256)
+    if receipt["roles"] != sorted(parents):
+        raise ValueError("timeline role scope differs from independent reopen receipt")
     if receipt["candidate_sha256"] != candidate_sha:
         raise ValueError("timeline candidate does not match independent reopen receipt")
     with baseline.open(encoding="utf-8") as stream:
@@ -127,7 +145,8 @@ def _run_timeline(mode: str, directory: Path, loaded: Path, source_sha256: str) 
         if header["range"] != [start, end]:
             raise ValueError("timeline frame coverage differs")
         count = compare_motion(
-            ((row[0], row[1]) for row in map(json.loads, stream)), _motion_fingerprints(start, end)
+            ((row[0], row[1]) for row in map(json.loads, stream)),
+            _motion_fingerprints(start, end, parents),
         )
     result = {
         "source_sha256": source_sha256,
@@ -136,7 +155,7 @@ def _run_timeline(mode: str, directory: Path, loaded: Path, source_sha256: str) 
         "range": [start, end],
         "sample_count": count,
         "step_frames": 0.5,
-        "roles": sorted(LINK_PARENTS),
+        "roles": sorted(parents),
         "exact_match": True,
     }
     _write(directory / "timeline-compare.json", result)
@@ -153,17 +172,20 @@ def main() -> None:
         "mode", choices=("build", "verify", "timeline-baseline", "timeline-compare")
     )
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--both-arms", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     assert_factory_isolated()
+    parents = BOTH_ARM_PARENTS if args.both_arms else LINK_PARENTS
+    stem = "both-arm-link" if args.both_arms else "capillary-link"
     _, expected = selected_review_native(ROOT)
     loaded = Path(bpy.data.filepath)
     if args.mode.startswith("timeline-"):
-        _run_timeline(args.mode, args.directory, loaded, expected)
+        _run_timeline(args.mode, args.directory, loaded, expected, parents)
         return
     if args.mode == "build":
         require_source(digest(loaded), expected)
         args.directory.mkdir()
-        inventory = capture_inventory(expected)
+        inventory = capture_inventory(expected, parents)
         source, _ = selected_review_native(ROOT)
         manifest = json.loads((source.parent / "SHA256.json").read_bytes())
         parts = {
@@ -179,10 +201,10 @@ def main() -> None:
             raise ValueError("formal link STL set differs from selected manifest")
         inventory["formal_family_stls"] = parts
         _write(args.directory / "inventory.json", inventory)
-        rebuild_family(inventory, LINK_MESH, args.directory / "capillary-link-candidate.blend")
+        rebuild_family(inventory, LINK_MESH, args.directory / f"{stem}-candidate.blend", parents)
     else:
         baseline = json.loads((args.directory / "inventory.json").read_bytes())
-        receipt = verify_candidate(baseline, expected)
+        receipt = verify_candidate(baseline, expected, parents)
         receipt["candidate_sha256"] = digest(loaded)
         _write(args.directory / "reopen.json", receipt)
         print(json.dumps(receipt, ensure_ascii=False))
