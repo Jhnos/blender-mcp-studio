@@ -72,13 +72,15 @@
 
 - V01.0X.014 的正式交付驗證要求出圖入口與服務解析到同一原生路徑及指紋，再查動作、STL 和切片收據。唯讀實查 REST／MCP、本機出圖解析及開啟的 Blender 均對應正式 r4。開發與候選升格規則見 [AGENTS.md](../../AGENTS.md)。
 
+- V01.0X.016 的第一份連桿候選以獨立母件檔重載幾何，四個毛細管實例共用新網格。獨立重開的父階、12 個姿態及四線讀回一致；r2 建檔及錯父控制器重開均拒絕。
+
 ### Open failures
 
-實印、直接裝配、保持力與載重仍缺實體證據。試片與最近的 P2S 探索結果見[任務索引](00_INDEX.md#接手)。已完成的數位覆蓋見工程索引。可重複件的盤點已取得原生資料共用和 STL 指紋證據，重建後的幾何、運動與切片等價尚未驗證。
+實印、直接裝配、保持力與載重仍缺實體證據。試片與最近的 P2S 探索結果見[任務索引](00_INDEX.md#接手)。毛細管臂候選已驗原始網格與 12 個姿態，尚缺整／半格全行程及切片等價證據。
 
 ### Next step
 
-按[可重複組件拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)先擷取毛細管臂四個連桿角色，建立錯版與錯父控制器反例。實體驗收另依[任務索引](00_INDEX.md#接手)的箱壁試片規程，確認可用 P2S 與台架後量滑移、抗拔與插頭殘留拉力。
+按[可重複組件拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)先將毛細管臂的比較擴到整／半格全行程，再處理另一臂。候選、清冊、獨立重開及正反例收據位於主專案 `tmp/EC78-組件拆建-ldf7ehtc/`，建檔和重開入口為 [workstation_component_rebuild.py](../../scripts/verify/workstation_component_rebuild.py)。實體驗收另依[任務索引](00_INDEX.md#接手)的箱壁試片規程。
 
 ## Screen clamp control contract (2026-10-27)
 
