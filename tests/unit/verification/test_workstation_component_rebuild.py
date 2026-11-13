@@ -77,3 +77,16 @@ def test_remaining_family_refuses_same_geometry_with_different_mesh_attributes()
     require_equivalent_mesh_state({"left": ("geometry", "uv-a"), "right": ("geometry", "uv-a")})
     with pytest.raises(ValueError, match="mesh data differ"):
         require_equivalent_mesh_state({"left": ("geometry", "uv-a"), "right": ("geometry", "uv-b")})
+
+
+def test_wrist_coverage_rejects_omitted_assembly_with_all_scene_objects_present() -> None:
+    from scripts.verify.workstation_component_rebuild import require_assembly_coverage
+
+    expected = {
+        "DST": {"socket", "cartridge", "cap"},
+        "three-probe": {"tri_socket", "tri_cartridge"},
+    }
+    rebuilt = set().union(*expected.values())
+    require_assembly_coverage(expected, rebuilt)
+    with pytest.raises(ValueError, match=r"DST: cap, cartridge, socket"):
+        require_assembly_coverage(expected, rebuilt - expected["DST"])

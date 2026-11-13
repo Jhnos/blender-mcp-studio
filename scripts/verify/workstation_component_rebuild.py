@@ -35,6 +35,55 @@ from scripts.verify.workstation_component_inventory import (  # noqa: E402
 CANDIDATE_MESH = "EC78_capillary_links_rebuilt"
 DISK_MESH = "V89_same_keyed_disk"
 CANDIDATE_DISK_MESH = "EC78_keyed_disks_rebuilt"
+WRIST_ASSEMBLY_ROOTS = {
+    "DST": ("V87_cap_fixed_socket", "V87_cap_cartridge"),
+    "three-probe": ("V87_tri_fixed_socket", "V87_tri_cartridge"),
+}
+
+
+def require_assembly_coverage(expected: Mapping[str, set[str]], observed: set[str]) -> None:
+    missing = {
+        assembly: sorted(roles - observed)
+        for assembly, roles in expected.items()
+        if roles - observed
+    }
+    if missing:
+        detail = "; ".join(f"{name}: {', '.join(roles)}" for name, roles in missing.items())
+        raise ValueError(f"wrist assembly coverage incomplete: {detail}")
+
+
+def _check_wrist_coverage(directory: Path, loaded: Path, expected: str) -> None:
+    import bpy
+
+    require_source(digest(loaded), expected)
+    roles = {}
+    for name, roots in WRIST_ASSEMBLY_ROOTS.items():
+        objects = [bpy.context.scene.objects[root] for root in roots]
+        roles[name] = {
+            member.name
+            for obj in objects
+            for member in (obj, *obj.children_recursive)
+            if member.type == "MESH"
+        }
+    receipt = json.loads((directory / "integrated.json").read_bytes())
+    require_source(receipt["formal_sha256"], expected)
+    require_assembly_coverage(roles, set(receipt["roles"]))
+    (candidate,) = directory.glob("*-integrated-candidate.blend")
+    if digest(candidate) != receipt["candidate_sha256"]:
+        raise ValueError("wrist coverage receipt candidate fingerprint differs")
+    if (
+        receipt["exact_match"] is not True
+        or receipt["four_lines"] is not True
+        or receipt["samples"] != 16681
+    ):
+        raise ValueError("wrist coverage receipt lacks full motion verification")
+    result = {
+        "formal_sha256": expected,
+        "candidate_sha256": receipt["candidate_sha256"],
+        "assemblies": {name: sorted(members) for name, members in roles.items()},
+    }
+    _write(directory / "wrist-coverage.json", result)
+    print(json.dumps(result))
 
 
 def _write(path: Path, payload: object) -> None:
@@ -222,7 +271,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "mode",
-        choices=("build", "verify", "timeline-baseline", "timeline-compare", "capture-surfaces"),
+        choices=(
+            "build",
+            "verify",
+            "timeline-baseline",
+            "timeline-compare",
+            "capture-surfaces",
+            "wrist-coverage",
+        ),
     )
     parser.add_argument("directory", type=Path)
     parser.add_argument("--both-arms", action="store_true")
@@ -244,6 +300,9 @@ def main() -> None:
         stem = "all-repeatable-components"
     _, expected = selected_review_native(ROOT)
     loaded = Path(bpy.data.filepath)
+    if args.mode == "wrist-coverage":
+        _check_wrist_coverage(args.directory, loaded, expected)
+        return
     if args.mode == "capture-surfaces":
         from scripts.verify.native_scene_oracle import mesh_surface_mm
 
