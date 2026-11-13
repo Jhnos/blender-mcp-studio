@@ -31,14 +31,16 @@ from scripts.verify.workstation_component_inventory import (  # noqa: E402
     require_equivalent_mesh_state,
     require_source,
 )
+from scripts.verify.workstation_wrist_modules import (  # noqa: E402
+    WRIST_ASSEMBLY_ROOTS,
+    extract_wrists,
+    verify_wrist_modules,
+    wrist_members,
+)
 
 CANDIDATE_MESH = "EC78_capillary_links_rebuilt"
 DISK_MESH = "V89_same_keyed_disk"
 CANDIDATE_DISK_MESH = "EC78_keyed_disks_rebuilt"
-WRIST_ASSEMBLY_ROOTS = {
-    "DST": ("V87_cap_fixed_socket", "V87_cap_cartridge"),
-    "three-probe": ("V87_tri_fixed_socket", "V87_tri_cartridge"),
-}
 
 
 def require_assembly_coverage(expected: Mapping[str, set[str]], observed: set[str]) -> None:
@@ -53,18 +55,8 @@ def require_assembly_coverage(expected: Mapping[str, set[str]], observed: set[st
 
 
 def _check_wrist_coverage(directory: Path, loaded: Path, expected: str) -> None:
-    import bpy
-
     require_source(digest(loaded), expected)
-    roles = {}
-    for name, roots in WRIST_ASSEMBLY_ROOTS.items():
-        objects = [bpy.context.scene.objects[root] for root in roots]
-        roles[name] = {
-            member.name
-            for obj in objects
-            for member in (obj, *obj.children_recursive)
-            if member.type == "MESH"
-        }
+    roles = {name: set(wrist_members(name)) for name in WRIST_ASSEMBLY_ROOTS}
     receipt = json.loads((directory / "integrated.json").read_bytes())
     require_source(receipt["formal_sha256"], expected)
     require_assembly_coverage(roles, set(receipt["roles"]))
@@ -278,6 +270,8 @@ def main() -> None:
             "timeline-compare",
             "capture-surfaces",
             "wrist-coverage",
+            "wrist-extract",
+            "wrist-verify",
         ),
     )
     parser.add_argument("directory", type=Path)
@@ -302,6 +296,12 @@ def main() -> None:
     loaded = Path(bpy.data.filepath)
     if args.mode == "wrist-coverage":
         _check_wrist_coverage(args.directory, loaded, expected)
+        return
+    if args.mode == "wrist-extract":
+        extract_wrists(args.directory, loaded, expected)
+        return
+    if args.mode == "wrist-verify":
+        verify_wrist_modules(args.directory, loaded, expected)
         return
     if args.mode == "capture-surfaces":
         from scripts.verify.native_scene_oracle import mesh_surface_mm

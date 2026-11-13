@@ -55,6 +55,8 @@ HMI 支柱定位以 Waveshare STEP 的四個 M2.5 金屬座接觸面及 111 × 6
 
 共用件核對須從目前組裝檔確認實際實例引用的母件，並以同一原生幾何核對兩端定位面、可換齒盤與固定側對齒。名目配合與刻意錯位的反例成對記錄；裝配說明圖須標明抽出量，幾何配合、整機拆裝及實印配合分別驗收。
 
+腕端母件可從正式原生檔重建。用隔離 Blender 載入 ModelSpec 選定的檔案，執行 `--python-exit-code 17 --python scripts/verify/workstation_component_rebuild.py -- wrist-extract <新輸出目錄>`。再用另一個背景程序載入相同正式檔，執行 `wrist-verify <輸出目錄>`。輸出 `DST.blend`、`three-probe.blend` 和 `module-reopen.json`。在 Blender 用「檔案 → 附加 → Collection」載入對應腕端集合。母件保存第 1 格的腕端局部裝配。
+
 腕端拆建的動作覆蓋由正式原生裝配階層獨立盤點。以隔離 Blender 開啟 ModelSpec 選定的原生檔，在背景腳本指定 `--python-exit-code 17 --python scripts/verify/workstation_component_rebuild.py -- wrist-coverage <候選目錄>`。候選目錄提供 `integrated.json` 和同指紋的 `*-integrated-candidate.blend`。固定座、卡匣及其所有網格後代（含保留的參考件）須列在同源全行程收據。通過會寫出 `wrist-coverage.json`；此收據證明腕端動作覆蓋，獨立母件與正式 STL 另各有驗證。
 
 主專案與工作樹的同源驗證器隨相同修訂整合，保留主專案原有的工程收據索引。工作站目前選版從共用 ModelSpec 解析。正式切片閘門先比對本機與服務選版，再對原生、預覽、動作樣本、全部 STL 及切片驗來源；共用 Blender 應重開該選版並讀回實際影格、世界座標及四線控制點。機構圖如果隱藏測試中的物件，另出同姿態、含受測物件的對照圖。
