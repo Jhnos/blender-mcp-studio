@@ -57,6 +57,15 @@ HMI 支柱定位以 Waveshare STEP 的四個 M2.5 金屬座接觸面及 111 × 6
 
 腕端母件可從正式原生檔重建。用隔離 Blender 載入 ModelSpec 選定的檔案，執行 `--python-exit-code 17 --python scripts/verify/workstation_component_rebuild.py -- wrist-extract <新輸出目錄>`。再用另一個背景程序載入相同正式檔，執行 `wrist-verify <輸出目錄>`。輸出 `DST.blend`、`three-probe.blend` 和 `module-reopen.json`。在 Blender 用「檔案 → 附加 → Collection」載入對應腕端集合。母件保存第 1 格的腕端局部裝配。
 
+腕端整機回接沿用同一入口。先對正式檔執行 `build`、`timeline-baseline`，再對另存的整機候選執行 `verify`、`timeline-compare`。這四步共用一個基底目錄，皆加 `--both-arms --with-keyed-disks --with-repeats`。在已完成 `wrist-extract` 和 `wrist-verify` 的腕端輸出目錄，依序執行以下步驟，每步各啟一個 Blender 背景程序。
+
+| 模式 | 載入的原生檔 |
+| --- | --- |
+| `wrist-integrate` | 已通過全行程驗證的基底候選 |
+| `wrist-baseline` | 正式 ModelSpec 選定原生檔 |
+| `wrist-compare` | 腕端輸出目錄的 `EC78-wrist-integrated-candidate.blend` |
+| `wrist-coverage` | 正式 ModelSpec 選定原生檔 |
+
 腕端拆建的動作覆蓋由正式原生裝配階層獨立盤點。以隔離 Blender 開啟 ModelSpec 選定的原生檔，在背景腳本指定 `--python-exit-code 17 --python scripts/verify/workstation_component_rebuild.py -- wrist-coverage <候選目錄>`。候選目錄提供 `integrated.json` 和同指紋的 `*-integrated-candidate.blend`。固定座、卡匣及其所有網格後代（含保留的參考件）須列在同源全行程收據。通過會寫出 `wrist-coverage.json`；此收據證明腕端動作覆蓋，獨立母件與正式 STL 另各有驗證。
 
 主專案與工作樹的同源驗證器隨相同修訂整合，保留主專案原有的工程收據索引。工作站目前選版從共用 ModelSpec 解析。正式切片閘門先比對本機與服務選版，再對原生、預覽、動作樣本、全部 STL 及切片驗來源；共用 Blender 應重開該選版並讀回實際影格、世界座標及四線控制點。機構圖如果隱藏測試中的物件，另出同姿態、含受測物件的對照圖。

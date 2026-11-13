@@ -33,7 +33,9 @@ from scripts.verify.workstation_component_inventory import (  # noqa: E402
 )
 from scripts.verify.workstation_wrist_modules import (  # noqa: E402
     WRIST_ASSEMBLY_ROOTS,
+    check_wrist_coverage,
     extract_wrists,
+    integrate_wrists,
     verify_wrist_modules,
     wrist_members,
 )
@@ -41,41 +43,6 @@ from scripts.verify.workstation_wrist_modules import (  # noqa: E402
 CANDIDATE_MESH = "EC78_capillary_links_rebuilt"
 DISK_MESH = "V89_same_keyed_disk"
 CANDIDATE_DISK_MESH = "EC78_keyed_disks_rebuilt"
-
-
-def require_assembly_coverage(expected: Mapping[str, set[str]], observed: set[str]) -> None:
-    missing = {
-        assembly: sorted(roles - observed)
-        for assembly, roles in expected.items()
-        if roles - observed
-    }
-    if missing:
-        detail = "; ".join(f"{name}: {', '.join(roles)}" for name, roles in missing.items())
-        raise ValueError(f"wrist assembly coverage incomplete: {detail}")
-
-
-def _check_wrist_coverage(directory: Path, loaded: Path, expected: str) -> None:
-    require_source(digest(loaded), expected)
-    roles = {name: set(wrist_members(name)) for name in WRIST_ASSEMBLY_ROOTS}
-    receipt = json.loads((directory / "integrated.json").read_bytes())
-    require_source(receipt["formal_sha256"], expected)
-    require_assembly_coverage(roles, set(receipt["roles"]))
-    (candidate,) = directory.glob("*-integrated-candidate.blend")
-    if digest(candidate) != receipt["candidate_sha256"]:
-        raise ValueError("wrist coverage receipt candidate fingerprint differs")
-    if (
-        receipt["exact_match"] is not True
-        or receipt["four_lines"] is not True
-        or receipt["samples"] != 16681
-    ):
-        raise ValueError("wrist coverage receipt lacks full motion verification")
-    result = {
-        "formal_sha256": expected,
-        "candidate_sha256": receipt["candidate_sha256"],
-        "assemblies": {name: sorted(members) for name, members in roles.items()},
-    }
-    _write(directory / "wrist-coverage.json", result)
-    print(json.dumps(result))
 
 
 def _write(path: Path, payload: object) -> None:
@@ -255,6 +222,41 @@ def _run_timeline(
     print(json.dumps(result, ensure_ascii=False))
 
 
+def _run_wrist_timeline(mode: str, directory: Path, loaded: Path, expected: str) -> None:
+    roles = {**BOTH_ARM_PARENTS, **DISK_PARENTS, **REPEAT_PARENTS}
+    for assembly in WRIST_ASSEMBLY_ROOTS:
+        roles.update(dict.fromkeys(wrist_members(assembly)))
+    roles["CANDIDATE_EC_lower_clip"] = None
+    start, end = 1, 8341
+    samples = _motion_fingerprints(start, end, roles)
+    baseline = directory / "wrist-baseline.jsonl"
+    header = {"formal_sha256": expected, "roles": sorted(roles)}
+    if mode == "wrist-baseline":
+        require_source(digest(loaded), expected)
+        with baseline.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(header) + "\n")
+            for row in samples:
+                stream.write(json.dumps(row) + "\n")
+        return
+    if loaded.resolve() != (directory / "EC78-wrist-integrated-candidate.blend").resolve():
+        raise ValueError("load the integrated wrist candidate before comparing")
+    with baseline.open(encoding="utf-8") as stream:
+        if json.loads(next(stream)) != header:
+            raise ValueError("wrist baseline source or role scope differs")
+        count = compare_motion(((row[0], row[1]) for row in map(json.loads, stream)), samples)
+    _write(
+        directory / "integrated.json",
+        {
+            **header,
+            "candidate_sha256": digest(loaded),
+            "baseline_sha256": digest(baseline),
+            "samples": count,
+            "four_lines": True,
+            "exact_match": True,
+        },
+    )
+
+
 def main() -> None:
     import bpy
 
@@ -272,6 +274,9 @@ def main() -> None:
             "wrist-coverage",
             "wrist-extract",
             "wrist-verify",
+            "wrist-integrate",
+            "wrist-baseline",
+            "wrist-compare",
         ),
     )
     parser.add_argument("directory", type=Path)
@@ -295,7 +300,13 @@ def main() -> None:
     _, expected = selected_review_native(ROOT)
     loaded = Path(bpy.data.filepath)
     if args.mode == "wrist-coverage":
-        _check_wrist_coverage(args.directory, loaded, expected)
+        check_wrist_coverage(args.directory, loaded, expected)
+        return
+    if args.mode == "wrist-integrate":
+        integrate_wrists(args.directory, loaded, expected)
+        return
+    if args.mode in {"wrist-baseline", "wrist-compare"}:
+        _run_wrist_timeline(args.mode, args.directory, loaded, expected)
         return
     if args.mode == "wrist-extract":
         extract_wrists(args.directory, loaded, expected)

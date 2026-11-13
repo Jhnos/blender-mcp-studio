@@ -80,7 +80,7 @@ def test_remaining_family_refuses_same_geometry_with_different_mesh_attributes()
 
 
 def test_wrist_coverage_rejects_omitted_assembly_with_all_scene_objects_present() -> None:
-    from scripts.verify.workstation_component_rebuild import require_assembly_coverage
+    from scripts.verify.workstation_wrist_modules import require_assembly_coverage
 
     expected = {
         "DST": {"socket", "cartridge", "cap"},

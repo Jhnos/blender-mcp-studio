@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -121,3 +122,83 @@ def verify_wrist_modules(directory: Path, loaded: Path, expected: str) -> None:
         }
     with (directory / "module-reopen.json").open("x", encoding="utf-8") as stream:
         json.dump({"formal_sha256": expected, "assemblies": verified}, stream, indent=2)
+
+
+def integrate_wrists(directory: Path, loaded: Path, expected: str) -> None:
+    """Install verified wrist meshes on the existing animated assembly objects."""
+    import bpy
+
+    from scripts.verify.workstation_component_inventory import repeat_mesh_state
+
+    base = json.loads((loaded.parent / "timeline-compare.json").read_bytes())
+    require_source(base["source_sha256"], expected)
+    if base["candidate_sha256"] != digest(loaded) or base["exact_match"] is not True:
+        raise ValueError("wrist integration requires the verified base candidate")
+    output = directory / "EC78-wrist-integrated-candidate.blend"
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    receipt = json.loads((directory / "module-reopen.json").read_bytes())
+    require_source(receipt["formal_sha256"], expected)
+    for assembly in WRIST_MOUNTS:
+        module = directory / f"{assembly}.blend"
+        verified = receipt["assemblies"][assembly]
+        if digest(module) != verified["module_sha256"]:
+            raise ValueError(f"{assembly}: module fingerprint differs")
+        members = wrist_members(assembly, module_only=True)
+        if sorted(members) != verified["roles"]:
+            raise ValueError(f"{assembly}: verified roles differ from base assembly")
+        name = f"EC78_{assembly}_wrist"
+        with bpy.data.libraries.load(str(module), link=False) as (_, imported):
+            imported.collections = [name]
+        (collection,) = imported.collections
+        for role, obj in members.items():
+            state = repeat_mesh_state(obj)
+            mesh = collection.objects[f"{assembly}_{role}"].data
+            if len(mesh.materials) != len(obj.data.materials):
+                raise ValueError(f"{assembly}: material slots differ for {role}")
+            for index, material in enumerate(obj.data.materials):
+                mesh.materials[index] = material
+            obj.data = mesh
+            if repeat_mesh_state(obj) != state:
+                raise ValueError(f"{assembly}: installed mesh differs for {role}")
+        for obj in list(collection.objects):
+            bpy.data.objects.remove(obj, do_unlink=True)
+        bpy.data.collections.remove(collection)
+    if bpy.ops.wm.save_as_mainfile(filepath=str(output), check_existing=False) != {"FINISHED"}:
+        raise ValueError("integrated candidate save failed")
+
+
+def require_assembly_coverage(expected: Mapping[str, set[str]], observed: set[str]) -> None:
+    missing = {
+        assembly: sorted(roles - observed)
+        for assembly, roles in expected.items()
+        if roles - observed
+    }
+    if missing:
+        detail = "; ".join(f"{name}: {', '.join(roles)}" for name, roles in missing.items())
+        raise ValueError(f"wrist assembly coverage incomplete: {detail}")
+
+
+def check_wrist_coverage(directory: Path, loaded: Path, expected: str) -> None:
+    require_source(digest(loaded), expected)
+    roles = {name: set(wrist_members(name)) for name in WRIST_ASSEMBLY_ROOTS}
+    receipt = json.loads((directory / "integrated.json").read_bytes())
+    require_source(receipt["formal_sha256"], expected)
+    require_assembly_coverage(roles, set(receipt["roles"]))
+    (candidate,) = directory.glob("*-integrated-candidate.blend")
+    if digest(candidate) != receipt["candidate_sha256"]:
+        raise ValueError("wrist coverage receipt candidate fingerprint differs")
+    if (
+        receipt["exact_match"] is not True
+        or receipt["four_lines"] is not True
+        or receipt["samples"] != 16681
+    ):
+        raise ValueError("wrist coverage receipt lacks full motion verification")
+    result = {
+        "formal_sha256": expected,
+        "candidate_sha256": receipt["candidate_sha256"],
+        "assemblies": {name: sorted(members) for name, members in roles.items()},
+    }
+    with (directory / "wrist-coverage.json").open("x", encoding="utf-8") as stream:
+        json.dump(result, stream, indent=2)
+    print(json.dumps(result))
