@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -202,3 +202,26 @@ def check_wrist_coverage(directory: Path, loaded: Path, expected: str) -> None:
     with (directory / "wrist-coverage.json").open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2)
     print(json.dumps(result))
+
+
+def reload_component_mesh(source: str, target: str, module: Path, roles: Iterable[str]) -> None:
+    import bpy
+
+    mesh = bpy.data.meshes[source]
+    if module.exists() or module.is_symlink():
+        raise FileExistsError(module)
+    bpy.data.libraries.write(str(module), {mesh})
+    with bpy.data.libraries.load(str(module), link=False) as (available, loaded):
+        if available.meshes != [source]:
+            raise ValueError("module must contain exactly the source mesh")
+        loaded.meshes = [source]
+    (rebuilt,) = loaded.meshes
+    if rebuilt is None or rebuilt == mesh:
+        raise ValueError("module did not produce a new local mesh")
+    if len(rebuilt.materials) != len(mesh.materials):
+        raise ValueError("module material slots differ from source")
+    for index, material in enumerate(mesh.materials):
+        rebuilt.materials[index] = material
+    rebuilt.name = target
+    for name in roles:
+        bpy.context.scene.objects[name].data = rebuilt

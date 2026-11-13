@@ -213,7 +213,7 @@ def capture_inventory(
         name: {
             "relations": {key: value for key, value in relations(obj).items() if key != "data"},
             "geometry": mesh_geometry(obj),
-            **({"repeat_mesh_state": repeat_mesh_state(obj)} if name in REPEAT_ROLES else {}),
+            "repeat_mesh_state": repeat_mesh_state(obj),
             "basis": [list(row) for row in obj.matrix_basis],
             "parent_inverse": [list(row) for row in obj.matrix_parent_inverse],
             "properties": dict(obj.items()),

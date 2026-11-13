@@ -36,6 +36,7 @@ from scripts.verify.workstation_wrist_modules import (  # noqa: E402
     check_wrist_coverage,
     extract_wrists,
     integrate_wrists,
+    reload_component_mesh,
     verify_wrist_modules,
     wrist_members,
 )
@@ -48,25 +49,6 @@ CANDIDATE_DISK_MESH = "EC78_keyed_disks_rebuilt"
 def _write(path: Path, payload: object) -> None:
     with path.open("x", encoding="utf-8") as stream:
         json.dump(payload, stream, ensure_ascii=False, indent=2)
-
-
-def _reload_mesh(source: str, target: str, module: Path, roles: Iterable[str]) -> None:
-    import bpy
-
-    mesh = bpy.data.meshes[source]
-    if module.exists() or module.is_symlink():
-        raise FileExistsError(module)
-    bpy.data.libraries.write(str(module), {mesh})
-    with bpy.data.libraries.load(str(module), link=False) as (available, loaded):
-        if available.meshes != [source]:
-            raise ValueError("module must contain exactly the source mesh")
-        loaded.meshes = [source]
-    (rebuilt,) = loaded.meshes
-    if rebuilt is None or rebuilt == mesh:
-        raise ValueError("module did not produce a new local mesh")
-    rebuilt.name = target
-    for name in roles:
-        bpy.context.scene.objects[name].data = rebuilt
 
 
 def rebuild_family(
@@ -90,14 +72,14 @@ def rebuild_family(
     module = output.with_name(output.name.replace("-candidate.blend", "-module.blend"))
     if module == output:
         raise ValueError("expected -candidate.blend output filename")
-    _reload_mesh(
+    reload_component_mesh(
         family,
         CANDIDATE_MESH,
         module,
         (name for name in parents if name not in DISK_PARENTS and name not in REPEAT_ROLES),
     )
     if with_disks:
-        _reload_mesh(
+        reload_component_mesh(
             DISK_MESH,
             CANDIDATE_DISK_MESH,
             output.with_name("keyed-disk-module.blend"),
