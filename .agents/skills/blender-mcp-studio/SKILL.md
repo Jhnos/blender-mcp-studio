@@ -1,6 +1,6 @@
 ---
 name: blender-mcp-studio
-description: Develop, diagnose, deploy, or verify this repository's client-neutral Blender MCP Studio across its DDD application layer, Blender adapters, REST/MCP delivery, React WebUI, launchd services, and real-Blender gates. Use for changes involving Blender tools, scene operations, print readiness, exports, Web UI controls, MCP catalog or annotations, addon socket behavior, ports 19504/19505/9876, Tailscale `/blender`, or production service verification.
+description: Build and review native models, or develop, diagnose, deploy, or verify this repository's client-neutral Blender MCP Studio across its DDD application layer, Blender adapters, REST/MCP delivery, React WebUI, launchd services, and real-Blender gates. Use for changes involving Blender tools, scene operations, print readiness, exports, Web UI controls, MCP catalog or annotations, addon socket behavior, ports 19504/19505/9876, Tailscale `/blender`, or production service verification.
 ---
 
 # Blender MCP Studio workflow
@@ -21,6 +21,14 @@ binding repository policy and this skill as the task-specific execution path.
 
 Completed implementation plans live in `docs/archive/`; never infer active work from them.
 
+## Every model task
+
+Start with [the shared model-building workflow](../../../docs/engineering/model-building-workflow.md).
+Select purpose and task templates; use the [qualified MCP entry](../../../docs/engineering/model-workflow-mcp.md).
+Research/baseline precede building; unresolved prerequisites block advancement.
+Do not infer qualification from low-level tools or automated green results.
+EC78 is an instance: do not inherit its dimensions, material, printer, or acceptance results.
+
 ## Preserve the architecture
 
 - Keep domain values immutable and framework-free.
@@ -28,6 +36,7 @@ Completed implementation plans live in `docs/archive/`; never infer active work 
 - Put `bpy`, addon dialect, HTTP, FastMCP, and UI framework knowledge in adapters/delivery.
 - Inject the same service instance into REST and MCP through one `AppRuntime`.
 - Keep the Blender socket serialized; do not create a second transport owner.
+- For visual review, follow [single-runtime evidence capture](../../../docs/engineering/model-review.md#單一-blender-runtime-與共同取證). Reuse the same captures for independent judgement.
 - Extend public MCP behavior through curated typed tools. Never publish arbitrary
   `execute_code`, host-name conditionals, or WebUI-only contracts.
 - Keep Web command definitions pure and inject callbacks; mutation feedback belongs in the
@@ -90,6 +99,9 @@ development uses `bash scripts/run_dev.sh`.
 5. Prefer public REST/MCP for the behavior under test and use the addon socket only as an
    independent oracle in verification scripts.
 
+For project-wide or cross-module decisions, first use [project review](../../../docs/engineering/project-review.md)
+and its industry basis; a supplier detail or a local pass cannot qualify the full system.
+
 ## Generated mechanical artifacts
 
 For generated mechanical artifacts, reuse the contract-driven workflow in
@@ -106,23 +118,17 @@ selection across a generator, CI fixtures and an MCP readiness call. Measure exp
 dimensions independently. STL coordinates are mm; importing into a metre-based Blender scene
 requires scale 0.001. Keep printed hardware separate from decorative route guides and verify
 its own readiness and static clearance; a `ready` mesh report does not certify retention.
+For plastic fasteners, use [fastener/tool review](../../../docs/engineering/model-rubric.md#塑膠鎖點埋母與工具):
+trace load/clamping/insert/tool paths in the whole machine and distinguish assembly/service states.
 After positioning newly copied or hidden verification objects, update the Blender view layer
 before reading `matrix_world`, exporting or building world-space BVHs. For retained hardware,
 pair zero-overlap neutral checks with displaced stop-contact samples; renders are not evidence.
 Keep product/readiness prefixes disjoint from presentation and diagnostic object prefixes;
 the contract's expected selection count is the fail-loud guard against namespace pollution.
 
-## Hand instances (spec → plan → execute)
+## Hand instances
 
-Any tendon-driven hand is one registered instance in `src/core/domain/hand_instances.py`;
-`docs/hand-framework/README.md` is the tree to read before touching a generator, contract or
-package. Domain computes, `src/core/planning/` turns numbers into named plans, `scripts/hand_*.py`
-executes plans only (a literal scan enforces it). Contracts are generated
-(`scripts/verify/build_hand_contracts.py <slug>`) and committed. Publishing is: Lane B on the
-renders first, then `scripts/publish_print_package.py --package <slug>` on the machine that ran
-the contracts, a README mirroring `models/hand-v3/README.md` with its guard tests, and the
-`regenerated_package_matches_shipped.py` differential wired into `--real`. Before trusting any
-exact-count rule on a new part, run `scripts/verify/build_determinism_probe.py --instance <slug>`.
+For tendon-hand work, follow [the instance workflow](references/hand-instances.md).
 
 ## Record what you learned
 

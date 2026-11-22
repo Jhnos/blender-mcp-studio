@@ -1,0 +1,86 @@
+{
+  "recipe": "bearing-cup",
+  "brief": "Non-EC78 608 digital static dimensional inspection cradle",
+  "sources": [
+    {
+      "source_id": "NSK-608",
+      "kind": "manufacturer",
+      "uri": "https://www.nsk.com/content/dam/nsk/am/pt_br/product/bearings-for-special-environments-%28spacea%E2%84%A2-series%29/corrosion-resistant-bearings/doc%203.pdf",
+      "consulted_at": "2026-11-22",
+      "observation": "Read manufacturer dimensional table: basic 608 nominal bore 8, OD 22, width 7 mm. Source is SPACEA corrosion-resistant catalog; only nominal external dimensions are used, no transfer of material/load claims. SKF dynamic page unreadable and NSK calculation page 404; do not cite them as read."
+    },
+    {
+      "source_id": "NSK-fits",
+      "kind": "industry",
+      "uri": "https://www.nsk.com/tools-resources/abc-bearings/fits-and-internal-clearance/",
+      "consulted_at": "2026-11-22",
+      "observation": "Read load-condition and housing-fit guidance: actual fits depend on load/ring rotation and tolerances. Therefore this open-top cradle is a digital dimensional demonstration, not a qualified operating bearing housing; 0.4 mm diametral gap is an explicit trial design choice."
+    },
+    {
+      "source_id": "BOSL2",
+      "kind": "reuse",
+      "uri": "https://github.com/BelfrySCAD/BOSL2/wiki/ball_bearings.scad",
+      "consulted_at": "2026-11-22",
+      "observation": "Read ball_bearing and ball_bearing_info documentation, raw ball_bearings.scad and BSD-2-Clause LICENSE. Nominal envelope library, critical fits require manufacturer drawing. Evaluated master snapshot, not installed/pinned as dependency: requires OpenSCAD 2021.01+, adding separate CAD process would violate native single-runtime intent. Reuse existing native execution/lathe pattern; no copied library code or bearing internals claimed."
+    },
+    {
+      "source_id": "repo-native",
+      "kind": "repo",
+      "uri": "repo://Blender_MCP_drawer/scripts/blender_native_session.py",
+      "consulted_at": "2026-11-22",
+      "observation": "Read NativeSceneSession, NativeRunner, native execution journal and lease/authority ports. Reuse lifetime, source fingerprints, one socket owner and restoration contract; blank detached scene adds no working-scene switch. No EC78 dimensions/material/process defaults inherited."
+    }
+  ],
+  "basis": {
+    "facts": [
+      {
+        "name": "bearing_outer_diameter_mm",
+        "value_mm": 22,
+        "source_id": "NSK-608",
+        "classification": "reference",
+        "rationale": "Manufacturer nominal external diameter, not measured batch geometry."
+      },
+      {
+        "name": "bearing_bore_mm",
+        "value_mm": 8,
+        "source_id": "NSK-608",
+        "classification": "reference",
+        "rationale": "Manufacturer nominal bore; bearing internals are intentionally not represented."
+      },
+      {
+        "name": "bearing_width_mm",
+        "value_mm": 7,
+        "source_id": "NSK-608",
+        "classification": "reference",
+        "rationale": "Manufacturer nominal overall width from the same 608 dimensional table."
+      },
+      {
+        "name": "diametral_clearance_mm",
+        "value_mm": 0.4,
+        "source_id": "repo-native",
+        "classification": "design",
+        "rationale": "Chosen visible digital clearance: radial 0.2 mm, not an ISO fit class or printer allowance."
+      },
+      {
+        "name": "wall_mm",
+        "value_mm": 3,
+        "source_id": "repo-native",
+        "classification": "design",
+        "rationale": "Chosen uniform reference wall for whole-part visual review; not justified by loads."
+      },
+      {
+        "name": "floor_mm",
+        "value_mm": 3,
+        "source_id": "repo-native",
+        "classification": "design",
+        "rationale": "Chosen continuous reference floor thickness; digital support only, no strength claim."
+      }
+    ],
+    "unknowns": [
+      "Physical material/process shrinkage and actual bearing tolerance: engineering qualification owner, before manufacturing.",
+      "Load, life, retention and rotating-ring support: engineering owner, required before any operating-housing claim."
+    ],
+    "intended_use": "Digital static open-top 608 dimensional inspection cradle. Bearing is an external annular envelope only; no operating load or physical fit qualification.",
+    "material_status": "Unqualified digital geometry; no material, printer, slicer or production process selected."
+  }
+}

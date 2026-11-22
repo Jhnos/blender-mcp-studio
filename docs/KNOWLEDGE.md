@@ -15,6 +15,7 @@
 | 埠、位址、環境變數 | [[10-runtime-ssot]] | 別處一律指過來，不複寫 |
 | 驗證指令與判準 | [[30-verification]] | 同上 |
 | 部署與 plist 規則 | [[12-deployment]] | 同上 |
+| LLM 模型審查及使用者驗收 | [工程審查導航](engineering/README.md) | 審查方法、判準與任務證據各有主責 |
 | 產出物 contract 流程 | `verification/` | 一個模型版本一個 rubric 檔 |
 | 已完成的 campaign | `archive/` | 整包移入，**不得據以推斷現況** |
 | 跨專案通用的做法 | 全域 skill 或全域 agent 規則 | 不放本 repo |

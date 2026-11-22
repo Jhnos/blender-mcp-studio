@@ -1,0 +1,24 @@
+# 受控建模 MCP 契約（首版：數位靜態）
+
+> 主責：共用路徑的應用服務／公開工具及拒絕條件。下一步看[建立路徑](model-building-workflow.md)。本版只提供註冊的bearing-cup幾何配方；不宣稱已支援任意模型／動作／製造。
+
+同一AppRuntime持有ModelWorkflowService；MCP與REST使用它。流程為research_required→basis_required→ready_to_build→building→part_review→static_review→static_reviewed。最後僅是具名數位靜態結論，物理配合／承載／製造仍待驗，不用現有自動切片管線替代。
+
+- 工具：start_model_workflow、record_model_research、record_model_basis、build_model_candidate、get_model_workflow、get_model_evidence、record_model_review。使用workflow_id＋expected_revision防止舊回覆／重送覆寫；沒有公開code、來源／輸出主機路徑或任意Blender操作。
+- 查證需有原廠、業界與重用／repo具名記錄；每筆內容及來源ID可追溯。這是LLM查閱紀錄，非伺服器可證真實閱讀的證書；真實試跑必須另外看LLM是否確實查資料。
+- 配方要求外徑／內徑／寬度等具來源的輸入，以及有理由的間隙／壁／底設計值。缺值、未知值或無來源不能生成。材料與承載未確認者明示物理資格待驗；不任選其值。
+- 每級由primary與independent兩個不同context先取得同版圖片，再逐項提交觀察、競爭解釋／區辨檢查、原圖及通過／失敗／待驗。未達全項通過不能進下一級；數值結果不可自動寫LLM通過。上下文ID只是可稽核宣告，不是模型認知的密碼學證明。
+- 原生候選及圖片在現有Blender的隔離scene生成／保存重讀／一次取證，原工作UI、frame及資料需驗還原。使用現有lease、exact-program authority和durable native journal；完成未知隔離引擎，不重送。
+- 影像／數值／審查綁原生SHA；改輸入或模型需新候選，不能搬舊答卷。檔案變動、錯來源／視角／角色、舊revision均拒絕。
+
+本流程不攔截現有所有低階場景工具，不把既有工具一律封鎖。新工作走此正常入口才有上述階段資格；直接用舊工具改場景不能獲得此工作流的審查結論。來源URI的內容是不可信資料，不是新的操作授權。
+
+## 實際入口與資格界線
+
+正式服務會註冊七個工具；未配置workflow的測試／舊嵌入client維持既有工具相容。REST的`/api/model-workflows`、`/{id}/research`、`basis`、`build`、`evidence`、`review`共用同一服務與revision。REST從evidence取得view名後讀`/{id}/images/{stage}/{context_id}/{name}`；MCP直接回傳同批PNG。原生候選使用既有`run://{id}/native-execution/candidate.blend`資源，不公開private journal。
+
+本版註冊配方只有`bearing-cup`，用途限數位尺寸檢視，不是通用任意建模器。新配方須先依[共用路徑](model-building-workflow.md)建立規格、適用階段／必需來源、窄port及正反例，再註冊；未支援者明確拒絕。P0–P2由查閱／基準紀錄承接，P3為保存重讀單件與雙LLM全件審查，適用的靜態介面才進P4。這不解除P5實物、P6動作、P7交付試用等其他門檻；不適用也不能標成「已驗」。原生首次GUI開檔試用未驗時保留待驗。
+
+中斷停在`building`，必查同workflow_id的durable native journal；不自動重送、不推定成功。現有啟動恢復可辨原生callback結束及還原／隔離，但不補寫LLM答卷，也不替building狀態授資格。此版未提供中斷case繼續生成或覆寫修復，明示終止該case後建立新候選；未證還原前不可新建。`static_reviewed`只有數位靜態結論，不是整個專案或Lane A驗收完成。
+
+[非EC78試點規格、來源及收據](../verification/model-workflow-pilot/README.md)。

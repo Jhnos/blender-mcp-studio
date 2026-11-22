@@ -212,6 +212,7 @@ def create_app(
         design=shared_runtime.design_pipeline,
         generation=shared_runtime.mechanical_generation,
         lease=shared_runtime.design_pipeline.lease,
+        model_workflows=shared_runtime.model_workflows,
     )
 
     allowed_hosts = {"127.0.0.1", "localhost"}
@@ -267,6 +268,9 @@ def create_app(
     app.include_router(generation.router)
     app.include_router(verification.router)
     app.include_router(design.router)
+    from api.routers import model_workflow
+
+    app.include_router(model_workflow.router)
 
     @app.get("/api/health")
     async def health() -> dict[str, str]:

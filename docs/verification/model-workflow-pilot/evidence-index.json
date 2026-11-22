@@ -1,0 +1,376 @@
+{
+  "workflow_id": "acc21f1e574946a1813846f720fd1a44",
+  "native_uri": "run://acc21f1e574946a1813846f720fd1a44/native-execution/candidate.blend",
+  "native_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba",
+  "evidence_sha256": "ee8d1eaa7d96ffe0020b2ff1099a4158aadfe013394aa231bccccf8aa247c764",
+  "state_before": "77d25ffb02a832870e24a3bc3887eafacaad7a54e5fed263dbc9d606066cf922",
+  "state_after": "77d25ffb02a832870e24a3bc3887eafacaad7a54e5fed263dbc9d606066cf922",
+  "views": {
+    "part-front": {
+      "path": "views/part-front.png",
+      "sha256": "8a9085dd48b1ee88691a5f4791a2e987e1488ea4ef08418b5aa1634c41da1666",
+      "eye": [
+        0.0,
+        -0.9928768277168274,
+        0.1191452145576477
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [
+        "bearing_reference"
+      ],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "part-back": {
+      "path": "views/part-back.png",
+      "sha256": "36da961b8103e4422d7412c9d2199d4c6ad471c948560a8ce9a41b25b4aae74c",
+      "eye": [
+        0.0,
+        0.9928768277168274,
+        0.1191452145576477
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [
+        "bearing_reference"
+      ],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "part-right": {
+      "path": "views/part-right.png",
+      "sha256": "eefb83d346268d80eb2c02c0a85612d4d643c0727798eb03ec2e1eb8a2a6de5d",
+      "eye": [
+        0.9928768277168274,
+        0.0,
+        0.1191452145576477
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [
+        "bearing_reference"
+      ],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "part-left": {
+      "path": "views/part-left.png",
+      "sha256": "9846d907625fd32602181c888e73467e02ba0baccdfbc2b2f2ee9c0002172921",
+      "eye": [
+        -0.9928768277168274,
+        0.0,
+        0.1191452145576477
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [
+        "bearing_reference"
+      ],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "part-top": {
+      "path": "views/part-top.png",
+      "sha256": "3fc73309d5d213c12491a0f550c31b30b53cdfbf870f28455d87e74c55104b17",
+      "eye": [
+        0.09950371831655502,
+        0.0,
+        0.9950371384620667
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [
+        "bearing_reference"
+      ],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "part-bottom": {
+      "path": "views/part-bottom.png",
+      "sha256": "d2fd56aea2034062208952d0cee5e19b6daadc67925da4c3e1a3a8d13fe854d9",
+      "eye": [
+        0.09950371831655502,
+        0.0,
+        -0.9950371384620667
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [
+        "bearing_reference"
+      ],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "part-oblique": {
+      "path": "views/part-oblique.png",
+      "sha256": "4fcc87677a38f4b00633d041843b1f777dc2223388b920a0b2e293c992a327a0",
+      "eye": [
+        0.6154574155807495,
+        -0.6154574155807495,
+        0.49236592650413513
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [
+        "bearing_reference"
+      ],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "part-reverse": {
+      "path": "views/part-reverse.png",
+      "sha256": "8d52687788e30f30409b7da4ce248a1bab2169bfd7255962b46052b1d8151f97",
+      "eye": [
+        -0.6154574155807495,
+        0.6154574155807495,
+        0.49236592650413513
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [
+        "bearing_reference"
+      ],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "static-front": {
+      "path": "views/static-front.png",
+      "sha256": "6f555152a020140247812e35e228f48c13f21d17fc40151077b08375720acc8f",
+      "eye": [
+        0.0,
+        -0.9928768277168274,
+        0.1191452145576477
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "static-back": {
+      "path": "views/static-back.png",
+      "sha256": "83c0b9e9441f59b1f34d5825ab7a0e436b8c27b210a3f7170fb235552ffcb309",
+      "eye": [
+        0.0,
+        0.9928768277168274,
+        0.1191452145576477
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "static-right": {
+      "path": "views/static-right.png",
+      "sha256": "05cd8ae42e0e416978f59cd4a9db5e4543fe3ae07c78a50ac8389a4dfdf028e4",
+      "eye": [
+        0.9928768277168274,
+        0.0,
+        0.1191452145576477
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "static-left": {
+      "path": "views/static-left.png",
+      "sha256": "c2521d15ababb636a7026d19e3dcf9f095b27703f398c80d1990d569663ae6c7",
+      "eye": [
+        -0.9928768277168274,
+        0.0,
+        0.1191452145576477
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "static-top": {
+      "path": "views/static-top.png",
+      "sha256": "c2b9dd5a1fb0343ee55cc7b87c3e708c015de82fed0cf66b64d1838ca6c10af7",
+      "eye": [
+        0.09950371831655502,
+        0.0,
+        0.9950371384620667
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "static-bottom": {
+      "path": "views/static-bottom.png",
+      "sha256": "6d8e64967524f9226d2f903110820e16cc2592f6a215fc1a6256a65fc9eac806",
+      "eye": [
+        0.09950371831655502,
+        0.0,
+        -0.9950371384620667
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "static-oblique": {
+      "path": "views/static-oblique.png",
+      "sha256": "ae95e99363bff712d9996d06669fc173231d36cbca704743cf7c68a06d69387e",
+      "eye": [
+        0.6154574155807495,
+        -0.6154574155807495,
+        0.49236592650413513
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    },
+    "static-reverse": {
+      "path": "views/static-reverse.png",
+      "sha256": "f3e55df031359e7adf1b09ca606ec821270521bfda766d37eece8f4506375e10",
+      "eye": [
+        -0.6154574155807495,
+        0.6154574155807495,
+        0.49236592650413513
+      ],
+      "target_m": [
+        0.0,
+        0.0,
+        0.004999999888241291
+      ],
+      "ortho_scale_m": 0.04402000084519386,
+      "hidden": [],
+      "frame": 1,
+      "projection": "orthographic",
+      "shadows": false,
+      "cavity": true,
+      "culling": false
+    }
+  },
+  "measurements": {
+    "cavity_diameter_mm": 22.4,
+    "holder_outer_diameter_mm": 28.4,
+    "bearing_outer_diameter_mm": 22.0,
+    "bearing_bore_mm": 8.0,
+    "bearing_width_mm": 7.0,
+    "holder_height_mm": 10.0,
+    "floor_mm": 3.0,
+    "wall_radial_mm": 3.0,
+    "bottom_hole_diameter_mm": 9.0,
+    "radial_vertex_clearance_mm": 0.1999999999999993,
+    "seat_gap_mm": 0.0,
+    "top_offset_mm": 0.0
+  }
+}

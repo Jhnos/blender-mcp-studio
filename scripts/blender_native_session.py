@@ -7,7 +7,6 @@ application owns the source snapshot, output directory, recipe and Blender lease
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 import re
 import tempfile
@@ -20,42 +19,21 @@ from typing import Literal
 
 import bpy
 
+from scripts.blender_native_snapshot import NativeSnapshot
 from src.core.domain.native_revision import (
     NativeSceneError,
     NativeSceneRestorationError,
     SourceArtifact,
 )
-from src.infrastructure.narrowing import as_mapping, as_sequence
 
 
 def _ids() -> set[bpy.types.ID]:
     return set(bpy.data.user_map())
 
 
-def _value(value: object, names: Mapping[bpy.types.ID, str]) -> object:
-    if isinstance(value, bpy.types.ID):
-        return (value.bl_rna.identifier, names.get(value, value.name), value.as_pointer())
-    convert = getattr(value, "to_dict", None) or getattr(value, "to_list", None)
-    if callable(convert):
-        value = convert()
-    mapping = as_mapping(value)
-    if mapping is not None:
-        return {key: _value(item, names) for key, item in mapping.items()}
-    sequence = as_sequence(value)
-    if sequence is not None:
-        return [_value(item, names) for item in sequence]
-    if value is None or isinstance(value, (str, bool, int, float)):
-        return value
-    raise NativeSceneError("unsupported original custom-property value")
-
-
-def _hash(value: object) -> str:
-    return hashlib.sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
-
-
 class NativeSceneSession:
-    def __init__(self, source: Path, expected: SourceArtifact) -> None:
-        self._source = source.resolve()
+    def __init__(self, source: Path | None, expected: SourceArtifact | None) -> None:
+        self._source = None if source is None else source.resolve()
         self._expected = expected
         self._active = False
         self._closed = False
@@ -83,7 +61,24 @@ class NativeSceneSession:
             raise NativeSceneError("native scene session is not active")
         return self._scene
 
+    @classmethod
+    def blank(cls) -> NativeSceneSession:
+        """A new detached scene; no source selection, original rename, or window override."""
+        return cls(None, None)
+
+    def register_created_objects(self) -> None:
+        if self._source is not None or not self._active or self._objects:
+            raise NativeSceneError("only a fresh blank session may register new objects")
+        self._objects = {obj.name: obj for obj in self._scene.objects}
+        if not self._objects or any(obj in self._original for obj in self._objects.values()):
+            raise NativeSceneError("new scene objects must be nonempty and isolated")
+        self._boundaries()
+
     def _check_source(self) -> None:
+        if self._source is None and self._expected is None:
+            return
+        if self._source is None or self._expected is None:
+            raise NativeSceneError("incomplete native source identity")
         if (
             self._source.suffix.lower() != ".blend"
             or type(self._expected.size_bytes) is not int
@@ -108,111 +103,8 @@ class NativeSceneSession:
         except OSError as exc:
             raise NativeSceneError("native snapshot is unavailable") from exc
 
-    def _drivers(self, obj: bpy.types.ID) -> object:
-        animation = getattr(obj, "animation_data", None)
-        if animation is None:
-            return None
-        return {
-            "action": _value(animation.action, self._names),
-            "drivers": [
-                [
-                    curve.data_path,
-                    curve.array_index,
-                    curve.mute,
-                    curve.driver.type,
-                    curve.driver.expression,
-                    curve.driver.use_self,
-                    [
-                        [
-                            variable.name,
-                            variable.type,
-                            [
-                                [
-                                    _value(target.id, self._names),
-                                    target.data_path,
-                                    target.bone_target,
-                                    target.transform_type,
-                                    target.transform_space,
-                                    getattr(target, "rotation_mode", None),
-                                ]
-                                for target in variable.targets
-                            ],
-                        ]
-                        for variable in curve.driver.variables
-                    ],
-                ]
-                for curve in animation.drivers
-            ],
-        }
-
-    def _property_ui(self, obj: bpy.types.ID) -> object:
-        result: dict[str, object] = {}
-        keys = obj.keys()
-        for key in keys:
-            try:
-                result[key] = _value(obj.id_properties_ui(key).as_dict(), self._names)
-            except TypeError:
-                result[key] = None  # Group properties have no editable UI metadata.
-        return result
-
     def _snapshot(self) -> str:
-        rows = []
-        for obj in self._original:
-            props = _value(dict(obj.items()), self._names)
-            row: dict[str, object] = {
-                "id": _value(obj, self._names),
-                "props": props,
-                "property_ui": self._property_ui(obj),
-                "drivers": self._drivers(obj),
-            }
-            if isinstance(obj, bpy.types.Object):
-                row.update(
-                    basis=[tuple(v) for v in obj.matrix_basis],
-                    parent_inverse=[tuple(v) for v in obj.matrix_parent_inverse],
-                    parent=_value(obj.parent, self._names),
-                    rotation_mode=obj.rotation_mode,
-                    visibility=[obj.hide_render, obj.hide_viewport],
-                    data=_value(obj.data, self._names),
-                )
-            if isinstance(obj, bpy.types.Mesh):
-                row["mesh"] = _hash(
-                    [
-                        [tuple(v.co) for v in obj.vertices],
-                        [tuple(e.vertices) for e in obj.edges],
-                        [(tuple(p.vertices), p.material_index) for p in obj.polygons],
-                        [_value(m, self._names) for m in obj.materials],
-                    ]
-                )
-            rows.append(row)
-        rows.sort(key=lambda row: str(row["id"]))
-        layers = []
-        for scene in self._original:
-            if not isinstance(scene, bpy.types.Scene):
-                continue
-            for layer in scene.view_layers:
-                layers.append(
-                    [
-                        self._names[scene],
-                        layer.name,
-                        _value(layer.objects.active, self._names),
-                        sorted(
-                            (
-                                self._names[obj],
-                                obj.select_get(view_layer=layer),
-                                obj.hide_get(view_layer=layer),
-                            )
-                            for obj in layer.objects
-                        ),
-                    ]
-                )
-        return _hash(
-            {
-                "ids": rows,
-                "layers": sorted(layers),
-                "file": bpy.data.filepath,
-                "window_scene": _value(self._window.scene, self._names) if self._window else None,
-            }
-        )
+        return NativeSnapshot(self._original, self._names, self._window).capture()
 
     def __enter__(self) -> NativeSceneSession:
         if self._active or self._closed:
@@ -233,6 +125,11 @@ class NativeSceneSession:
         self._layer.update()
         self._before = self._snapshot()
         try:
+            if self._source is None:
+                self._scene = bpy.data.scenes.new("Model workflow " + uuid.uuid4().hex)
+                self._objects = {}
+                self._active = True
+                return self
             prefix = "__native_" + uuid.uuid4().hex[:16]
             for index, item in enumerate(self._original):
                 if item.is_property_readonly("name"):
@@ -326,8 +223,10 @@ class NativeSceneSession:
                 self._override = None
             self._active = False
             if self._window is not None:
-                self._window.scene = self._window_scene
-                self._window.view_layer = self._window_layer
+                if self._window.scene != self._window_scene:
+                    self._window.scene = self._window_scene
+                if self._window.view_layer != self._window_layer:
+                    self._window.view_layer = self._window_layer
             current = _ids()
             missing = self._original - current
             bpy.data.batch_remove(ids=current - self._original)

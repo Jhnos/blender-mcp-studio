@@ -44,6 +44,7 @@ from src.core.ports.scene_operations_port import SceneCommandPort, SceneQueryPor
 from src.core.ports.verification_port import VerificationQueryPort
 from src.core.use_cases.blender_lease import BlenderLease
 from src.core.use_cases.design_pipeline import DesignPipeline
+from src.core.use_cases.model_workflow import ModelWorkflowService
 
 
 def _vec(value: tuple[float, float, float] | None) -> Vector3 | None:
@@ -65,6 +66,7 @@ def create_mcp_server(
     design: DesignPipeline | None = None,
     generation: InstanceCatalogPort | None = None,
     lease: BlenderLease | None = None,
+    model_workflows: ModelWorkflowService | None = None,
 ) -> FastMCP:
     """Create the public MCP registry using only incoming application ports.
 
@@ -76,7 +78,15 @@ def create_mcp_server(
     mcp = FastMCP(
         "blender-mcp-studio",
         instructions=(
-            "Use dedicated scene tools; arbitrary Python execution is intentionally unavailable."
+            "Use dedicated scene tools; arbitrary Python execution is intentionally unavailable. "
+            "For new native modeling, start_model_workflow is the source-first qualified entry: "
+            "read project skills/DCC, actually consult manufacturer/industry/GitHub and repo, "
+            "record baseline and unknowns before building, then inspect whole-part native images "
+            "before static interfaces. Missing required data or pending/failing prerequisites "
+            "must stop advancement. Numeric green never substitutes for LLM observations and "
+            "fresh-context independent review. Unsupported recipes need specification and a "
+            "registered adapter; low-level scene tools do not grant workflow qualification. "
+            "Respect one existing runtime and keep the user working scene/window unchanged."
         ),
         mask_error_details=True,
         strict_input_validation=True,
@@ -323,4 +333,8 @@ def create_mcp_server(
                 raise tool_error(exc) from exc
 
     register_design_tools(mcp, design=design, generation=generation, lease=shared)
+    if model_workflows is not None:
+        from src.adapters.mcp_server.model_workflow_tools import register_model_workflow_tools
+
+        register_model_workflow_tools(mcp, model_workflows)
     return mcp

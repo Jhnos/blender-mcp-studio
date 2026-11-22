@@ -1,0 +1,19 @@
+{
+  "error": null,
+  "nonce": "2474be21694f41f98b64b2a78c6b8790",
+  "output": {
+    "path": "candidate.blend",
+    "sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba",
+    "size_bytes": 93194
+  },
+  "program_sha256": "d72db672f2ffa7b609e31f08d4372599105aaf0a78b50256623d24ac6af500e0",
+  "protocol": 1,
+  "restored": true,
+  "source_sha256": "1bd02a7f887283eced70c5b3aeb4be8820398a8e89189ae50067791679189cb8",
+  "status": "completed",
+  "surfaces": {
+    "path": "changed-surfaces.json",
+    "sha256": "ee8d1eaa7d96ffe0020b2ff1099a4158aadfe013394aa231bccccf8aa247c764",
+    "size_bytes": 94390
+  }
+}

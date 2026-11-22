@@ -167,6 +167,19 @@ def public_run_file(run_dir: Path, path: Path) -> bool:
     target = path.resolve()
     if not target.is_relative_to(root):
         return False
+    relative = target.relative_to(root)
+    if (root / "native-execution" / "pending.json").exists() and not (
+        root / "native-request.json"
+    ).exists():
+        # Closed modeling workflows share downloads, never expose private execution receipts.
+        return relative.as_posix() in {
+            "native-execution/candidate.blend",
+            "native-execution/changed-surfaces.json",
+        } or (
+            len(relative.parts) == 3
+            and relative.parts[:2] == ("native-execution", "views")
+            and re.fullmatch(r"(part|static)-[a-z]+\.png", relative.parts[2]) is not None
+        )
     if not (root / "native-request.json").exists():
         return True  # Existing imported jobs retain their established download contract.
     relative = target.relative_to(root)

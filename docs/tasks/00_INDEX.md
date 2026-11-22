@@ -4,8 +4,15 @@ Read this file first after a new conversation, compaction, or terminal restart.
 
 ## 接手
 
-目前工程任務是 [16｜雙探頭工作站](16_lab-station.md#hand-off)。本次自動續作已結束，等使用者在新對話指定接續。
+本專案目標包含未來各類模型的正確建立路徑。所有新建／匯入／拆建／改件先走[共用建模流程](../engineering/model-building-workflow.md)及用途分支，使用[新任務範本](../verification/model-template/README.md)；下列EC78為個案，尺寸／材料／機器／資格不自動沿用。共用流程已接AGENTS／SKILL與正式MCP，首個bearing-cup數位配方完成非EC78來源／基準／單件／靜態雙LLM試跑及拒絕反例，詳[收據與限制](../verification/model-workflow-pilot/results.md)。首次GUI開檔／無作者試用仍待驗，不稱完整Lane A；其他用途尚未校準。
 
+目前工程任務是 [16｜雙探頭工作站](16_lab-station.md#hand-off)。接續先讀[整機設計基準DB v0.1](../verification/lab-station/18-system-design-basis.md)及[18項未知責任表](../verification/lab-station/21-unknowns-and-owners.md)，再按需讀介面／材料／驗證門檻；來源及原文行／頁集中在[來源帳](../verification/lab-station/23-baseline-sources.md)。15項設計輸入、10介面、7材料角色、13驗證計畫已對回C01–C13，但載荷、精度、實物幾何與材料性能未全凍結，沒有把計畫填成驗收成功。
+
+最新結構候選仍為 `tmp/EC78-r9-temperature-service/README.md`。r9外側M3工具／手部在移杯前提下有完整整機靜態及獨立收據；裸件預埋不是整機熱裝資格。原卡扣、夾力、承載、實物尺寸與真正工具進退待驗。八支連桿共母件及原三座固定鏈保留，r5曾破壞共用件／姿態，不作接續來源。各版取捨及證據見任務交接，不重建歷史。
+
+W1已完成可追溯的設計輸入整理，下一步由工程代理先沿U01–U06／U14收斂容器、探頭、LCD實物身份、基準、質量／載荷與材料，再定性能及ICD門檻；外購件先查既有資料及原廠，不能猜尺寸。U18負責安排實物測試資源，不將工程驗證轉交使用者。此輪文件／來源核對不代表物理驗收。本輪維持不改模型、不操作Blender、不跑動作／切片；正式ModelSpec仍r4。
+
+- **工程驗收**　依 [Lane A](../engineering/lane-a.md) 執行。EC78 整件完整性辨識重新校準，先前局部試點及 Web Inspector 的證據依[修訂採用判定](../engineering/pilots.md#採用判定)保留各自範圍。
 - **正式交付**　[共用模型宣告](../../models/lab-station/model-spec.json) 選用 EC78 r4。[操作與列印](16_lab-station.md#ec78-r4-操作與列印) 提供原生檔、78 件 STL 與 P2S 單盤。
 - **工程候選**　HMI 前後殼鎖付、542 mm USB 低位路線及三片箱壁試片已有數位證據，候選尚未升格。主專案工程索引為 `tmp/EC78-維修姿態行程-6CDcEn99/README.md`，包含切片檔及可追溯的收據指紋。
 - **組件拆建**　雙臂連桿、齒盤及其餘重複件的整機候選已完成。33 個具名角色與四線的 16,681 個樣本一致，取杯與 P2S 新切片通過。接續實體資格依[任務 16 交接](16_lab-station.md#hand-off)。

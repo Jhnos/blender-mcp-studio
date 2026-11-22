@@ -21,6 +21,7 @@ from src.core.use_cases.conversational_modeling import ConversationalModelingUse
 from src.core.use_cases.design_pipeline import DesignPipeline
 from src.core.use_cases.iterative_refinement import IterativeRefinementUseCase
 from src.core.use_cases.mechanical_generation import MechanicalGenerationService
+from src.core.use_cases.model_workflow import ModelWorkflowService
 from src.core.use_cases.modeling_pipeline import ModelingPipelineUseCase
 from src.core.use_cases.native_revision import NativeRevisionService
 from src.core.use_cases.print_readiness import PrintReadinessService
@@ -64,6 +65,7 @@ class AppRuntime:
     design_pipeline: DesignPipeline
     native_revisions: NativeRevisionService
     tools: ToolsConfig
+    model_workflows: ModelWorkflowService | None = None
 
 
 def build_runtime(env_file: Path | None = None) -> AppRuntime:
@@ -168,6 +170,13 @@ def build_runtime(env_file: Path | None = None) -> AppRuntime:
         limits=tools.import_limits,
         artifacts=artifacts,
     )
+    from src.adapters.generation.model_workflow_candidate import NativeModelCandidate
+    from src.adapters.jobs.sqlite_model_workflow import SQLiteModelWorkflowStore
+
+    model_workflows = ModelWorkflowService(
+        SQLiteModelWorkflowStore(tools.design_jobs_db),
+        NativeModelCandidate(blender, lease, authority, tools.design_runs_dir),
+    )
     return AppRuntime(
         blender=blender,
         scene_operations=SceneOperationsService(blender),
@@ -202,4 +211,5 @@ def build_runtime(env_file: Path | None = None) -> AppRuntime:
         design_pipeline=design_pipeline,
         native_revisions=native_revisions,
         tools=tools,
+        model_workflows=model_workflows,
     )

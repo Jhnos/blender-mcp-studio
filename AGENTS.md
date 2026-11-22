@@ -18,6 +18,30 @@ application services.
    names for this step. Load archived campaign material only when the task names it.
    Do not rescan the repository to reconstruct finished work.
 
+## Engineering review
+
+For every new, imported, rebuilt, or materially changed model, start with the
+[shared model-building workflow](docs/engineering/model-building-workflow.md).
+Choose the model's purpose and applicable acceptance branch; never inherit EC78 values by default.
+For project planning, cross-module/process/toolchain changes, repeated design rejection,
+or release, apply the [project-level review](docs/engineering/project-review.md) and
+its [industry basis](docs/engineering/industry-basis.md) before local model checks.
+For new native models, use the [qualified MCP workflow](docs/engineering/model-workflow-mcp.md);
+missing required sources or a failed/pending prerequisite blocks advancement. Unsupported
+recipes need a specified, registered adapter; low-level tools grant no review qualification.
+Use [engineering review navigation](docs/engineering/README.md) for task-specific
+skills, requirements and LLM visual review. Review native model evidence in Blender
+and use scripts for measurements and repeatable checks. Record unresolved findings.
+Apply the [Lane A delivery criteria](docs/engineering/lane-a.md) to new work and
+material changes to existing features.
+For mechanical model work, apply the [model verification stages](docs/engineering/model-maturity.md).
+Verify part integrity before interfaces, and static assemblies before motion.
+At part integrity review, apply the [whole-part review](docs/engineering/whole-part-review.md).
+Inspect every visible concern, including unchanged geometry. Independent review first
+receives the requirements and whole-part evidence before repair details or conclusions.
+Use [one existing Blender runtime and one evidence capture](docs/engineering/model-review.md#單一-blender-runtime-與共同取證) for visual review
+and independent review. Do not open extra windows or change a user’s working scene.
+
 ## Architecture constraints
 
 - Follow DDD + Hexagonal Architecture: domain/application must not import FastAPI,

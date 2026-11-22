@@ -1,0 +1,316 @@
+{
+  "workflow_id": "acc21f1e574946a1813846f720fd1a44",
+  "revision": 12,
+  "recipe": "bearing-cup",
+  "brief": "Non-EC78 608 digital static dimensional inspection cradle",
+  "stage": "static_reviewed",
+  "qualification": "digital_static_candidate_only",
+  "physical_qualification": "pending",
+  "sources": [
+    {
+      "source_id": "NSK-608",
+      "kind": "manufacturer",
+      "uri": "https://www.nsk.com/content/dam/nsk/am/pt_br/product/bearings-for-special-environments-%28spacea%E2%84%A2-series%29/corrosion-resistant-bearings/doc%203.pdf",
+      "consulted_at": "2026-11-22",
+      "observation": "Read manufacturer dimensional table: basic 608 nominal bore 8, OD 22, width 7 mm. Source is SPACEA corrosion-resistant catalog; only nominal external dimensions are used, no transfer of material/load claims. SKF dynamic page unreadable and NSK calculation page 404; do not cite them as read."
+    },
+    {
+      "source_id": "NSK-fits",
+      "kind": "industry",
+      "uri": "https://www.nsk.com/tools-resources/abc-bearings/fits-and-internal-clearance/",
+      "consulted_at": "2026-11-22",
+      "observation": "Read load-condition and housing-fit guidance: actual fits depend on load/ring rotation and tolerances. Therefore this open-top cradle is a digital dimensional demonstration, not a qualified operating bearing housing; 0.4 mm diametral gap is an explicit trial design choice."
+    },
+    {
+      "source_id": "BOSL2",
+      "kind": "reuse",
+      "uri": "https://github.com/BelfrySCAD/BOSL2/wiki/ball_bearings.scad",
+      "consulted_at": "2026-11-22",
+      "observation": "Read ball_bearing and ball_bearing_info documentation, raw ball_bearings.scad and BSD-2-Clause LICENSE. Nominal envelope library, critical fits require manufacturer drawing. Evaluated master snapshot, not installed/pinned as dependency: requires OpenSCAD 2021.01+, adding separate CAD process would violate native single-runtime intent. Reuse existing native execution/lathe pattern; no copied library code or bearing internals claimed."
+    },
+    {
+      "source_id": "repo-native",
+      "kind": "repo",
+      "uri": "repo://Blender_MCP_drawer/scripts/blender_native_session.py",
+      "consulted_at": "2026-11-22",
+      "observation": "Read NativeSceneSession, NativeRunner, native execution journal and lease/authority ports. Reuse lifetime, source fingerprints, one socket owner and restoration contract; blank detached scene adds no working-scene switch. No EC78 dimensions/material/process defaults inherited."
+    }
+  ],
+  "basis": {
+    "facts": [
+      {
+        "name": "bearing_outer_diameter_mm",
+        "value_mm": 22.0,
+        "source_id": "NSK-608",
+        "classification": "reference",
+        "rationale": "Manufacturer nominal external diameter, not measured batch geometry."
+      },
+      {
+        "name": "bearing_bore_mm",
+        "value_mm": 8.0,
+        "source_id": "NSK-608",
+        "classification": "reference",
+        "rationale": "Manufacturer nominal bore; bearing internals are intentionally not represented."
+      },
+      {
+        "name": "bearing_width_mm",
+        "value_mm": 7.0,
+        "source_id": "NSK-608",
+        "classification": "reference",
+        "rationale": "Manufacturer nominal overall width from the same 608 dimensional table."
+      },
+      {
+        "name": "diametral_clearance_mm",
+        "value_mm": 0.4,
+        "source_id": "repo-native",
+        "classification": "design",
+        "rationale": "Chosen visible digital clearance: radial 0.2 mm, not an ISO fit class or printer allowance."
+      },
+      {
+        "name": "wall_mm",
+        "value_mm": 3.0,
+        "source_id": "repo-native",
+        "classification": "design",
+        "rationale": "Chosen uniform reference wall for whole-part visual review; not justified by loads."
+      },
+      {
+        "name": "floor_mm",
+        "value_mm": 3.0,
+        "source_id": "repo-native",
+        "classification": "design",
+        "rationale": "Chosen continuous reference floor thickness; digital support only, no strength claim."
+      }
+    ],
+    "unknowns": [
+      "Physical material/process shrinkage and actual bearing tolerance: engineering qualification owner, before manufacturing.",
+      "Load, life, retention and rotating-ring support: engineering owner, required before any operating-housing claim."
+    ],
+    "intended_use": "Digital static open-top 608 dimensional inspection cradle. Bearing is an external annular envelope only; no operating load or physical fit qualification.",
+    "material_status": "Unqualified digital geometry; no material, printer, slicer or production process selected."
+  },
+  "artifact": {
+    "run_id": "acc21f1e574946a1813846f720fd1a44",
+    "candidate_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba",
+    "evidence_sha256": "ee8d1eaa7d96ffe0020b2ff1099a4158aadfe013394aa231bccccf8aa247c764"
+  },
+  "observations": [
+    {
+      "stage": "part",
+      "context_id": "primary-part",
+      "views": [
+        "part-front",
+        "part-back",
+        "part-right",
+        "part-left",
+        "part-top",
+        "part-bottom",
+        "part-oblique",
+        "part-reverse"
+      ],
+      "candidate_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba"
+    },
+    {
+      "stage": "part",
+      "context_id": "independent-part",
+      "views": [
+        "part-front",
+        "part-back",
+        "part-right",
+        "part-left",
+        "part-top",
+        "part-bottom",
+        "part-oblique",
+        "part-reverse"
+      ],
+      "candidate_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba"
+    },
+    {
+      "stage": "static",
+      "context_id": "primary-static",
+      "views": [
+        "static-front",
+        "static-back",
+        "static-right",
+        "static-left",
+        "static-top",
+        "static-bottom",
+        "static-oblique",
+        "static-reverse"
+      ],
+      "candidate_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba"
+    },
+    {
+      "stage": "static",
+      "context_id": "independent-static",
+      "views": [
+        "static-front",
+        "static-back",
+        "static-right",
+        "static-left",
+        "static-top",
+        "static-bottom",
+        "static-oblique",
+        "static-reverse"
+      ],
+      "candidate_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba"
+    }
+  ],
+  "reviews": [
+    {
+      "stage": "part",
+      "context_id": "primary-part",
+      "role": "primary",
+      "candidate_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba",
+      "findings": [
+        {
+          "criterion": "integrity",
+          "verdict": "pass",
+          "observation": "[實測-LLM] 看正反四側、上、下、斜前及斜後八圖，環壁、杯底及底孔連續，未見游離殼、破口或異常尖片。垂直明暗條紋沿96段圓周規律重複。",
+          "alternative_and_check": "深色底壁交線可能被誤認裂縫；由上下及兩斜角看仍連接，保存重讀網格閉合檢查僅作輔證。未從圖片認證承載或塑膠耐久。",
+          "views": [
+            "part-front",
+            "part-back",
+            "part-right",
+            "part-left",
+            "part-top",
+            "part-bottom",
+            "part-oblique",
+            "part-reverse"
+          ]
+        },
+        {
+          "criterion": "features",
+          "verdict": "pass",
+          "observation": "[實測-LLM] 開口為放入名目軸承包絡；底板提供靜態支承，中央孔讓名目中心軸線可見，沒有多餘固定耳或螺絲。上緣與底孔有完整厚度，尖銳理想邊界僅接受於數位尺寸檢視範圍。",
+          "alternative_and_check": "底孔在斜視被前壁遮住一部分，改看上與下圖可見完整圓孔；實體取出便利、倒角、運轉環支承及製程仍待驗，不能把本件當實用軸承座。",
+          "views": [
+            "part-top",
+            "part-bottom",
+            "part-oblique",
+            "part-reverse"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "part",
+      "context_id": "independent-part",
+      "role": "independent",
+      "candidate_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba",
+      "findings": [
+        {
+          "criterion": "integrity",
+          "verdict": "pass",
+          "observation": "[實測-獨立LLM] 已逐張看八張單件原圖：外壁、上緣、環形底、中心孔無可見破損。原圖hash核對一致。",
+          "alternative_and_check": "壁底暗線、斜視窄弧孔與上視半圈內壁經上下和反側圖及六組完整同心環面資料解除，詳 independent-part.md；不是靠數值全綠判定。",
+          "views": [
+            "part-front",
+            "part-back",
+            "part-right",
+            "part-left",
+            "part-top",
+            "part-bottom",
+            "part-oblique",
+            "part-reverse"
+          ]
+        },
+        {
+          "criterion": "features",
+          "verdict": "pass",
+          "observation": "[實測-獨立LLM] 底板、環壁與孔口功能和數位尺寸檢視用途相符；硬邊可接受此數位範圍，沒有細尖端或零厚楔片。",
+          "alternative_and_check": "非精確軸向工程六視；從圖辨形及遮擋，再由同源輪廓量測佐證。實物觸碰安全、成形及強度未認證，靜態配對另審。",
+          "views": [
+            "part-top",
+            "part-bottom",
+            "part-oblique",
+            "part-reverse"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "static",
+      "context_id": "primary-static",
+      "role": "primary",
+      "candidate_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba",
+      "findings": [
+        {
+          "criterion": "fit",
+          "verdict": "pass",
+          "observation": "[實測-LLM] 八張靜態原圖中灰色軸承外包絡位於金色腔內；上緣完整暗細環、兩斜角及上下圖無穿壁或偏心，頂面齊平，底孔仍可見連通。",
+          "alternative_and_check": "暗環可能是穿插／陰影；同源座標量測腔22.4、包絡22 mm，徑向頂點間隙0.2 mm，z底均3、頂均10 mm。就座面被包絡遮蔽，靠重讀後完整輪廓與底視交叉佐證；不把像素當量具或實體配合。",
+          "views": [
+            "static-front",
+            "static-back",
+            "static-right",
+            "static-left",
+            "static-top",
+            "static-bottom",
+            "static-oblique",
+            "static-reverse"
+          ]
+        },
+        {
+          "criterion": "use",
+          "verdict": "pass",
+          "observation": "[實測-LLM] 完整上開口、底孔和異色包絡足以區分兩件及數位尺寸檢視用途；對照單件圖可看支承底，不需要多餘扣件。",
+          "alternative_and_check": "原生UI開檔首次取景尚未實際試用；未聲稱LANE A無指引開檔通過。包絡不是運轉軸承內部，齊平可能不便手拔；工具拆裝、實體夾持／拔出力與製造資格未在本範圍驗證。數位靜態圖證用途通過。",
+          "views": [
+            "static-top",
+            "static-bottom",
+            "static-oblique",
+            "static-reverse"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "static",
+      "context_id": "independent-static",
+      "role": "independent",
+      "candidate_sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba",
+      "findings": [
+        {
+          "criterion": "fit",
+          "verdict": "pass",
+          "observation": "[實測-獨立LLM] 八圖逐張實看：同軸灰色包絡、完整環向細隙、頂面齊平，上下孔連通，無可見穿壁。底面就座被遮住，未聲稱圖面直接看見。",
+          "alternative_and_check": "同源完整兩平環於z=3共面、r=4.5..11重疊，支承面證據支持數位就座；96段面法向間隙約0.199893 mm，0.2僅頂點名目。8mm bore配9mm底孔內緣懸露，非實體承載認證。",
+          "views": [
+            "static-front",
+            "static-back",
+            "static-right",
+            "static-left",
+            "static-top",
+            "static-bottom",
+            "static-oblique",
+            "static-reverse"
+          ]
+        },
+        {
+          "criterion": "use",
+          "verdict": "pass",
+          "observation": "[實測-獨立LLM] 只限數位靜態檢視，異色兩件和上下孔足以辨功能。公開單件審查過關才提供靜態證據，未以單件或數值代替本輪看圖。",
+          "alternative_and_check": "詳independent-static.md：實體取出、運轉、製造未驗；新手文件入口原為partial，需補完整檔案／唯一scene／參考件名稱。沒有切換工作場景，實際新手開檔試用仍pending，非完整Lane A交付認證。",
+          "views": [
+            "static-top",
+            "static-bottom",
+            "static-oblique",
+            "static-reverse"
+          ]
+        }
+      ]
+    }
+  ],
+  "criteria": {
+    "part": [
+      "integrity",
+      "features"
+    ],
+    "static": [
+      "fit",
+      "use"
+    ]
+  },
+  "next_action": "Review next applicable static stage; physical qualification remains pending.",
+  "native_uri": "run://acc21f1e574946a1813846f720fd1a44/native-execution/candidate.blend"
+}

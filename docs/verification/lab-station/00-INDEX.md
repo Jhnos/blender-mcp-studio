@@ -21,3 +21,18 @@
 電極臂延伸：[13-electrode-arm](13-electrode-arm.md)。
 
 Claude存取v80交付件：[v80-claude-handoff](v80-claude-handoff.md)；管線輸入：[唯一版本宣告](../../../models/lab-station/model-spec.json)。
+
+外購探頭、DS18B20封裝與暫用滴管建模前，讀 [外購件基準](16-probe-hardware-basis.md)。
+
+[2026-11-22專案工程審查](17-project-engineering-audit.md)：產品／模型／製程／LLM／MCP差距快照與改善工作包；接續仍由任務索引管理。
+
+## 整機設計輸入（W1）
+
+| 文件 | 何時讀 |
+|---|---|
+| [18 整機設計基準](18-system-design-basis.md) | 先辨已定需求、原廠參考、候選名目及歷史假設 |
+| [19 模組介面](19-module-interfaces.md) | 建／換／刪件，或查固定／負載／線路責任 |
+| [20 材料製程](20-material-process-basis.md) | 選材料、公差、層向、板材、預埋或製造 |
+| [21 未知責任](21-unknowns-and-owners.md) | 查缺什麼、工程由誰補、何時算關閉 |
+| [22 驗證門檻](22-baseline-verification-plan.md) | 對回C需求、LLM觀察、測法及待凍結門檻 |
+| [23 來源帳](23-baseline-sources.md) | 檢查尺寸／限制的原始出處與行／頁 |
