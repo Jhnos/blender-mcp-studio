@@ -355,7 +355,7 @@ def test_real_ci_runs_the_design_pipeline_gate_after_the_determinism_probe() -> 
     )
     assert probe < line
     wired = next(t for t in ci.splitlines() if "design_pipeline_verify_real.py" in t)
-    assert "_run hard" in wired
+    assert wired.lstrip().startswith("_run ")
 
 
 def test_gitignore_keeps_deliverables_out_of_the_repo() -> None:

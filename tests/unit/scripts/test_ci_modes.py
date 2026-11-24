@@ -18,7 +18,10 @@ def drive(
         '#!/bin/bash\nprintf "%s\\n" "$*" >> "$TRACE"\n'
         'printf "gate output: %s\\n" "$*"\n'
         'printf "gate diagnostics\\n" >&2\n'
-        'if [[ -n "$FAIL_GATE" && "$*" == *"$FAIL_GATE"* ]]; then exit 1; fi\n'
+        'if [[ -n "$FAIL_GATE" && "$*" == *"$FAIL_GATE"* ]]; then\n'
+        '  for ((line=1; line<=20; line++)); do printf "failure detail %s\\n" "$line"; done\n'
+        "  exit 1\n"
+        "fi\n"
     )
     executable.chmod(0o755)
     for name in ("npm", "npx", "nc"):
@@ -47,9 +50,12 @@ def test_core_never_invokes_ollama_chat(tmp_path: Path, args: tuple[str, ...]) -
     assert result.returncode == 0, result.stdout
     assert "mcp_verify_chat.py" not in trace
     assert "-m pytest" in trace
+    assert "scripts/check_container_narrowing.py src api scripts" in trace
     if args:
         assert "mcp_verify_real.py" in trace
         assert "design_pipeline_current.json" in trace
+    else:
+        assert not (tmp_path / "logs").exists()
 
 
 def test_chat_is_independent_and_failure_is_fatal(tmp_path: Path) -> None:
@@ -105,6 +111,7 @@ def test_chat_requires_blender_instead_of_vacuous_success(tmp_path: Path) -> Non
 def test_core_failure_prevents_chat_from_mutating_shared_scene(tmp_path: Path) -> None:
     result, trace = drive(tmp_path, "--all", fail="mcp_verify_real.py")
     assert result.returncode == 1
+    assert "print_readiness_verify_real.py" not in trace
     assert "mcp_verify_chat.py" not in trace
 
 
@@ -117,7 +124,7 @@ def test_chat_can_pass_without_running_model_or_slicing_gates(tmp_path: Path) ->
 
 
 @pytest.mark.parametrize("mode", ["--real", "--all"])
-@pytest.mark.parametrize("failure", ["-m ruff check", "-m pytest"])
+@pytest.mark.parametrize("failure", ["scripts/check_container_narrowing.py", "-m pytest"])
 def test_static_failure_aggregates_checks_but_never_starts_real_suites(
     tmp_path: Path, mode: str, failure: str
 ) -> None:
@@ -129,6 +136,13 @@ def test_static_failure_aggregates_checks_but_never_starts_real_suites(
     assert "mcp_verify_rest.py" not in trace
     assert "mcp_verify_chat.py" not in trace
     assert "CI PASSED" not in result.stdout
+    logs = list((tmp_path / "logs").glob("*.log"))
+    assert len(logs) == 1
+    assert str(logs[0]) in result.stdout
+    log_contents = logs[0].read_text()
+    assert f"gate output: {failure}" in log_contents
+    assert "failure detail 20" in log_contents
+    assert f"gate output: {failure}" not in result.stdout
 
 
 @pytest.mark.parametrize("mode", ["--real", "--all"])

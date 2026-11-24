@@ -41,7 +41,7 @@ def test_current_contract_has_no_live_spec_copy():
     assert contract["selection"] == "current" and "spec" not in contract
     schema_source = (ROOT / "src/core/domain/model_spec_schema.py").read_text()
     assert "lab-station-v" not in schema_source
-    assert "models/lab-station" in (ROOT / "CLAUDE.md").read_text()
+    assert "models/lab-station/model-spec.json" in (ROOT / "AGENTS.md").read_text()
 
 
 def test_selected_delivery_is_complete_checksummed_and_admitted():

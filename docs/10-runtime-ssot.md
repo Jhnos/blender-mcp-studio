@@ -70,12 +70,12 @@ identity 語意。
 
 ## 環境變數
 
+API 綁定位址與埠由 LaunchAgent 或開發啟動腳本的 Uvicorn 參數設定。
+
 ```bash
 BLENDER_HOST=localhost
 BLENDER_PORT=9876
 BLENDER_TRANSPORT=socket
-API_HOST=127.0.0.1
-API_PORT=19505
 CORS_ORIGINS=https://bearmacminimac-mini.tail56c751.ts.net
 REQUIRE_TAILNET_IDENTITY=1
 BLENDER_MCP_URL=https://bearmacminimac-mini.tail56c751.ts.net/blender/mcp
@@ -130,8 +130,7 @@ Tailscale Serve 註冊的主機名，以及 api plist 的 `__PUBLIC_ORIGIN__`。
 （`tests/unit/core/test_no_hardcoded_hosts.py` 擋）。`BLENDER_BIN` 指定 Blender 執行檔
 （`scripts/run_blender.sh`、`install.sh`）。
 
-`BLENDER_MCP_URL` **只**設定選用的 stdio proxy 的上游；它不會改變 API runtime 的
-Blender adapter 或 socket 端點。
+`BLENDER_MCP_URL` 可指定 stdio proxy 的上游與使用同一變數的真機驗證腳本端點。API runtime 的 Blender adapter 與 socket 端點由各自的連線設定決定。
 
 ## 驗證載入狀態
 

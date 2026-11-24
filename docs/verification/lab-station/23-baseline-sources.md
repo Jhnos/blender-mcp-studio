@@ -6,7 +6,7 @@
 
 | SRC | 原文位置／查閱範圍 | 可支援及不可支援的主張 |
 |---|---|---|
-| S01 | [讀檔:任務16](../../tasks/16_lab-station.md#specification) L9–39；箱體歷史交接的板材方案段；原對話關於塑膠、板材、少冗餘、熱埋母與本輪文件優先的指示 | 使用者既有要求及工程範圍；約200mm、250mL、8共用連桿、PLA/0.4/0.2及免鑽磨已知。歷史候選3mm／8角件不是現版全機BOM或必須八角件 |
+| S01 | [讀檔:任務16](../../tasks/16_lab-station.md#specification) L9–39；[歷史交接的板材方案段](../../archive/2026-11-24-task-16-handoff-record.md#verified-facts)；原對話關於塑膠、板材、少冗餘、熱埋母與本輪文件優先的指示 | 使用者既有要求及工程範圍；約200mm、250mL、8共用連桿、PLA/0.4/0.2及免鑽磨已知。歷史候選3mm／8角件不是現版全機BOM或必須八角件 |
 | S02 | [讀檔:ModelSpec](../../../models/lab-station/model-spec.json) L4–17；[r4 README](../../../models/lab-station-ec78-r4/README.md) L3–5 | 正式r4／78 STL／3MF身份、初始列印設定；mechanism.suites空陣列不等於機構通過或不存在歷史試驗。正式README亦明示實印配合、鎖緊與承載待驗 |
 | S03 | [讀檔:scope](01-scope.md) L7–29；[研究矩陣](07-matrix.md) L3–7；[C需求](14-current-delivery-contract.md) L3–32 | 區分歷史V3／研究幾何與目前交付；OD70/ID66、Z110、直上100、長溫度桿是歷史條件。C05/C08/C12/C13的未知不可用歷史假設默認 |
 | S04 | [讀檔:外購基準](16-probe-hardware-basis.md) L7–22 | 使用者探頭種類、指定原廠款與實物未知；不是探頭完整BOM或現場量測 |

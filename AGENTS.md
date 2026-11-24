@@ -11,7 +11,7 @@ application services.
 1. Read `docs/tasks/00_INDEX.md`. Open the linked `ACTIVE` or `AWAITING-ACCEPTANCE` task if
    there is one. Follow the index for the next action and honour any explicit pause or
    wait. `WAITING-ON-USER` is outside active execution.
-2. Read that task's hand-off section, then run `git log --oneline -5`.
+2. Read the hand-off for the relevant task. Check `git status --short` and `git log --oneline -5` before editing.
 3. Before debugging, search `docs/LESSONS_LEARNED.md` and any project memory feedback
    for the failure class. Apply an existing prevention check first.
 4. Open `docs/README.md` and load only the topic files its "when to read" column
@@ -86,8 +86,8 @@ built bundle, and Vite HMR is for foreground development.
 - `docs/KNOWLEDGE.md` is a navigation map, not a second architecture or progress ledger.
 - Keep `AGENTS.md`/`CLAUDE.md` under 200 lines and project-authored `SKILL.md` near 150 lines;
   split or archive instead of compressing meaning.
-- Keep reusable failure classes in `docs/LESSONS_LEARNED.md`. Keep raw logs with their
-  verification run, and use the task index for current progress.
+- Keep failure mechanisms and actionable prevention in `docs/LESSONS_LEARNED.md`.
+  Keep run receipts with their evidence. Project agent memory points to current Git sources.
 - Keep generated caches, `web/dist`, runtime databases, `.env`, secrets and local agent
   settings out of Git. Follow the artifact cleanup rules in `docs/KNOWLEDGE.md`.
 - At a milestone: update the task hand-off, run the 5S scan and gates, bump `VERSION`, update

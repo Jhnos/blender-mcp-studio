@@ -1,6 +1,6 @@
 ---
 name: blender-mcp-studio
-description: Build and review native models, or develop, diagnose, deploy, or verify this repository's client-neutral Blender MCP Studio across its DDD application layer, Blender adapters, REST/MCP delivery, React WebUI, launchd services, and real-Blender gates. Use for changes involving Blender tools, scene operations, print readiness, exports, Web UI controls, MCP catalog or annotations, addon socket behavior, ports 19504/19505/9876, Tailscale `/blender`, or production service verification.
+description: Build and review native models, or develop, diagnose, deploy, or verify this repository's client-neutral Blender MCP Studio across its DDD application layer, Blender adapters, REST/MCP delivery, React WebUI, launchd services, and real-Blender gates. Use for changes involving Blender tools, scene operations, print readiness, exports, Web UI controls, MCP catalog or annotations, addon socket behavior, runtime configuration, or production service verification.
 ---
 
 # Blender MCP Studio workflow
@@ -8,18 +8,11 @@ description: Build and review native models, or develop, diagnose, deploy, or ve
 Use this skill only inside the Blender MCP Studio repository. Treat `AGENTS.md` as the
 binding repository policy and this skill as the task-specific execution path.
 
-## Orient without rescanning
+## Orient
 
-1. Read `docs/tasks/00_INDEX.md`.
-2. Read the linked `ACTIVE` or `AWAITING-ACCEPTANCE` task and its hand-off. `WAITING-ON-USER`
-   is not in progress; with no open task, the index's resume block is the hand-off.
-3. Run `git log --oneline -5` and `git status --short --branch`. Use the index to locate
-   the current evidence, and honour its wait state and any explicit user pause.
-4. Before debugging, search `docs/LESSONS_LEARNED.md` and project memory feedback
-   for the failure class. Apply an existing prevention check first.
-5. Open only the architecture or client document named by the task.
-
-Completed implementation plans live in `docs/archive/`; never infer active work from them.
+Follow the takeover steps in [AGENTS.md](../../../AGENTS.md). The active task points
+to its current engineering evidence. Use [the documentation map](../../../docs/README.md)
+to load only the relevant contract or workflow.
 
 ## Every model task
 
@@ -81,10 +74,8 @@ through existing typed actions, and test keyboard, accessibility, stale state, a
 Production services are LaunchAgents sourced from `deploy/launchd/`. Never edit installed
 plists directly and never substitute a detached dev process for production evidence.
 
-Install with `bash deploy/launchd/install.sh all`, then verify the *loaded* state rather
-than the plist text — the exact commands live in `AGENTS.md` and `docs/10-runtime-ssot.md`,
-which are the SSOT for ports and addresses. This skill deliberately does not repeat them:
-a copied command is a command that will drift.
+Follow [deployment](../../../docs/12-deployment.md) to install and verify loaded state.
+Find service addresses in [runtime configuration](../../../docs/10-runtime-ssot.md).
 
 The long-running Web service must load hashed production assets, not `/@vite/client`. Manual
 development uses `bash scripts/run_dev.sh`.
@@ -132,10 +123,10 @@ For tendon-hand work, follow [the instance workflow](references/hand-instances.m
 
 ## Record what you learned
 
-Capture the reusable failure class, trigger and missing check in
-`docs/LESSONS_LEARNED.md`. Attach a discriminating positive and negative control
-at the lowest effective layer. Keep raw transcripts and job details with the
-run evidence. Apply the placement and archive rules in `docs/KNOWLEDGE.md`.
+Find the existing failure mechanism in [reusable lessons](../../../docs/LESSONS_LEARNED.md)
+and extend its actionable check when the trigger changes. Attach distinguishing controls
+at the lowest effective layer. Save raw transcripts with the verification run. Follow
+[knowledge placement and 5S](../../../docs/KNOWLEDGE.md) for context and artifacts.
 
 For EC78 work, start with the active task's hand-off. Follow
 `docs/verification/lab-station/15-engineering-playbook.md` for same-source
@@ -149,4 +140,4 @@ physical evidence.
 - Do the 5S pass in `docs/KNOWLEDGE.md` (budgets, archive by moving, no silent deletes);
   archive accepted task/campaign material.
 - Update `VERSION` and `CHANGELOG.md` through the version-management tools.
-- Commit without unrelated files, run the checkpoint checker, then push without force.
+- Commit the verified scope and run the checkpoint checker.

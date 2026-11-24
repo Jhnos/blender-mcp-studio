@@ -15,7 +15,7 @@ Blender MCP Studio 的文件樹。**一檔一主題，互相 `[[wikilink]]` 指�
 | [[12-deployment]] | LaunchAgent 部署、identity、prefix 契約 | 部署或改服務設定 |
 | [[20-conventions]] | 程式碼風格、命名、DI、commit 慣例 | 寫 code 之前 |
 | [[30-verification]] | **CI 分層、驗證指令、什麼不算證據** | 宣告「完成」之前 |
-| [[LESSONS_LEARNED]] | 失效 class（新的在上） | **除錯動工前**，查同類教訓 |
+| [[LESSONS_LEARNED]] | 按機制分組的失效模式與防線 | **除錯動工前**，查同類教訓 |
 | [[DEFERRALS]] | 刻意延後的抽象化 + 觸發條件 | 覺得「這裡明明可以再抽象」時 |
 | [工程審查導航](engineering/README.md) | LLM 模型審查、技能盤點與 Lane A | 建模、開發、排查或準備交付時 |
 | [所有模型的建立路徑](engineering/model-building-workflow.md) | 共用SKILL／MCP流程、用途分支及新任務範本 | 任何新建、匯入、拆建或實質修改模型的第一個建模入口 |
@@ -45,16 +45,8 @@ Blender MCP Studio 的文件樹。**一檔一主題，互相 `[[wikilink]]` 指�
 2. **事實只寫在它的 SSOT 檔**。埠號與位址只在 [[10-runtime-ssot]]，驗證指令只在
    [[30-verification]]。其他地方要用就指過去。
 
-這兩條由 `tests/unit/core/test_docs_dcc.py` 機器強制，不是靠自律。
+`tests/unit/core/test_docs_dcc.py` 驗證導航、wiki 連結與埠號唯一來源。任務狀態歸位由交接及 5S 檢查。
 
-## 接手 SOP
+## 接手
 
-1. 讀 [[tasks/00_INDEX]] 找到 ACTIVE 或 AWAITING-ACCEPTANCE 的任務;`WAITING-ON-USER` 不是進行中。
-   一個都沒有時就是沒有進行中的工作——索引頂端的「接手」段寫著在等誰;不要捏造任務。
-2. 讀該任務檔的 hand-off 段，然後 `git log --oneline -5`。
-3. 除錯前先查 [[LESSONS_LEARNED]] 有無同 class 教訓。
-4. 依上表只載入這一步需要的檔；**不要重新掃描整個 repo** 去重建已完成的工作。
-
-DST端修正前先讀[整件補審](verification/lab-station/24-dst-end-audit.md)。
-
-受控建模MCP的非EC78試點：[規格與收據](verification/model-workflow-pilot/README.md)。
+接手流程以 [AGENTS.md](../AGENTS.md) 為準。

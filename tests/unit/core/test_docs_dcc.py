@@ -33,11 +33,6 @@ PORT_SSOT = "10-runtime-ssot.md"
 #: keep its original wording; ``verification/`` rubrics cite real fixture ports.
 EXCLUDED_DIRS = ("archive", "verification")
 
-#: Append-only files. The 5S hard line forbids rewriting recorded history, so a
-#: port quoted inside a past lesson stays as written; correct the present docs
-#: instead. Excluded from the fact-uniqueness rule only — links still apply.
-FROZEN_FILES = ("LESSONS_LEARNED.md",)
-
 WIKILINK = re.compile(r"\[\[([^\]|]+)")
 #: Relative markdown links, e.g. ``[label](02_task.md)``. Skips absolute URLs.
 MD_LINK = re.compile(r"\[[^\]]*\]\((?!https?://|#)([^)#]+)")
@@ -130,7 +125,7 @@ def find_duplicated_ports(root: Path) -> list[str]:
     """Return ``file:line`` strings where a port appears outside its SSOT."""
     offenders: list[str] = []
     for path in _live_docs(root):
-        if path.name == PORT_SSOT or path.name in FROZEN_FILES:
+        if path.name == PORT_SSOT:
             continue
         for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             for token in PORT_TOKENS:
@@ -244,13 +239,13 @@ def test_port_guard_ignores_archive(tmp_path: Path) -> None:
     assert find_duplicated_ports(tmp_path) == []
 
 
-def test_port_guard_ignores_append_only_lessons(tmp_path: Path) -> None:
+def test_port_guard_checks_live_lessons(tmp_path: Path) -> None:
     """A port quoted inside a recorded lesson is history, not a live restatement."""
     _clean_tree(tmp_path)
     (tmp_path / "LESSONS_LEARNED.md").write_text(
-        "# lessons\n\nCORS Origin=19504 was blocked under both configs.\n", encoding="utf-8"
+        "# lessons\n\nCORS Origin=19504 outside the runtime SSOT.\n", encoding="utf-8"
     )
-    assert find_duplicated_ports(tmp_path) == []
+    assert find_duplicated_ports(tmp_path) == ["LESSONS_LEARNED.md:3 (19504)"]
 
 
 def test_link_guard_ignores_syntax_documentation(tmp_path: Path) -> None:

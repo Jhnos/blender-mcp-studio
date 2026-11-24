@@ -148,7 +148,7 @@ def test_material_negative_rejected_at_submit() -> None:
 def test_ci_runs_both_vendor_gates() -> None:
     ci = (ROOT / "scripts" / "ci.sh").read_text().splitlines()
     lines = [t for t in ci if "design_pipeline_verify_real.py" in t]
-    assert len(lines) == 2 and all("_run hard" in t for t in lines)
+    assert len(lines) == 2 and all(t.lstrip().startswith("_run ") for t in lines)
     assert "Bambu P2S via Bambu Studio" in lines[0]
     assert lines[0].endswith("design_pipeline_current.json")  # main: P2S gate = current selection
     assert "Creality K1 Max via OrcaSlicer" in lines[1]

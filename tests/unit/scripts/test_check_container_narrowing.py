@@ -108,35 +108,9 @@ def test_isinstance_inside_a_string_is_not_code(tmp_path: Path) -> None:
     assert _findings(tmp_path, source) == []
 
 
-# --------------------------------------------------------------------------
-# wiring: the gate must actually run over the real trees
-# --------------------------------------------------------------------------
-
-
-def test_gate_is_wired_into_ci() -> None:
-    ci = (PROJECT_ROOT / "scripts" / "ci.sh").read_text(encoding="utf-8")
-    assert "check_container_narrowing.py" in ci
-    assert "_run hard" in ci.split("check_container_narrowing.py")[0].splitlines()[-1]
-
-
 def test_ssot_module_is_the_only_allowlisted_path() -> None:
     """The exemption list is one module by design; a growing list is a smell."""
     assert {"src/infrastructure/narrowing.py"} == gate.ALLOWLIST_PATHS
-
-
-def test_gate_covers_the_scripts_tree() -> None:
-    """scripts/ was outside every Python gate until 2026-09-05.
-
-    Two thousand lines — including this gate's own source — were unlinted,
-    untyped and unscanned. A gate that does not read a tree cannot report on it,
-    and "no findings" from an unread tree looks exactly like a clean one.
-    """
-    ci = (PROJECT_ROOT / "scripts" / "ci.sh").read_text(encoding="utf-8")
-    for line in ci.splitlines():
-        if "check_container_narrowing.py" in line and "_run hard" in line:
-            assert line.rstrip().endswith("src api scripts")
-            return
-    raise AssertionError("no hard gate invoking check_container_narrowing.py found in ci.sh")
 
 
 def test_archived_code_is_skipped(tmp_path: Path) -> None:

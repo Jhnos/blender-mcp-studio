@@ -146,8 +146,8 @@ Real tier 只變異帶 nonce 前綴的驗證物件，並在 `finally` 移除。�
 | `curl localhost` 通過 | 使用者走的是對外 FQDN；localhost 通過不代表對外可用（見 [[10-runtime-ssot]]） |
 | `/api/health` 回 `status: ok` | 只證明 API process 活著。要看 `blender` 欄位是否 `connected` |
 | LaunchAgent 狀態是 `running` | process 起來不等於它的相依服務已 ready |
-| 型別檢查器全綠 | `Any` 是靜音區；零錯誤可能等於零檢查（見 `LESSONS_LEARNED.md:129`） |
-| 某個 gate 綠燈 | 綠勾只涵蓋它實際跑到的子集；沒跑到的會靜默腐爛（`LESSONS_LEARNED.md:101`） |
+| 型別檢查器全綠 | `Any` 是靜音區；零錯誤可能等於零檢查，見[程式契約與驗證](LESSONS_LEARNED.md#程式契約與驗證) |
+| 某個 gate 綠燈 | 綠勾只涵蓋它實際跑到的子集；沒跑到的會靜默腐爛，見[程式契約與驗證](LESSONS_LEARNED.md#程式契約與驗證) |
 
 最後兩條是本專案反覆踩到的類別。設計任何新閘門時，先問「它宣稱涵蓋的範圍，
 和它實際比對的東西，是不是同一個集合」。
