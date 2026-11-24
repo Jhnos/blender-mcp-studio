@@ -196,3 +196,262 @@ async def test_changed_image_after_observation_blocks_review():
     port.image = corrupted_image
     with pytest.raises(ModelWorkflowError, match="image fingerprint"):
         await s.review(w["workflow_id"], w["revision"], review(w, "part", "a", "primary"))
+
+
+async def test_explicit_registered_recipe_uses_its_own_baseline_and_candidate():
+    """Given another declared recipe, never validate/build it as a bearing cup."""
+    from src.core.use_cases import model_workflow as module
+
+    cup, nest = Candidate(), Candidate()
+    checks = []
+
+    def validate(model_basis, source_rows):
+        checks.append((model_basis, source_rows))
+        if {f.name for f in model_basis.facts} != {"support_pitch_mm"}:
+            raise ModelWorkflowError("support_pitch_mm is required")
+
+    registration = module.RegisteredModelRecipe(
+        nest,
+        validate,
+        ("integrity", "support_faces", "relief"),
+        ("fit", "use", "orientation"),
+        contract_version="nest/v1",
+    )
+    service = ModelWorkflowService(Store(), cup, recipes={"insert-support-nest": registration})
+    state = await service.start("insert-support-nest", "Source-bound support nest concept")
+    assert state["criteria"]["part"] == ["integrity", "support_faces", "relief"]
+    state = await service.research(state["workflow_id"], state["revision"], sources())
+    with pytest.raises(ModelWorkflowError, match="support_pitch_mm"):
+        await service.basis(state["workflow_id"], state["revision"], basis())
+    support_basis = replace(
+        basis(),
+        facts=(
+            DesignFact(
+                "support_pitch_mm",
+                21,
+                "repo",
+                "reference",
+                "Pitch read from the selected native source.",
+            ),
+        ),
+    )
+    state = await service.basis(state["workflow_id"], state["revision"], support_basis)
+    state = await service.build(state["workflow_id"], state["revision"])
+    assert cup.builds == 0 and nest.builds == 1
+    assert len(checks) == 3  # invalid baseline, valid baseline, recheck before dispatch
+    assert state["stage"] == "part_review"
+    assert state["physical_qualification"] == "pending"
+
+
+async def test_unregistered_recipe_still_cannot_use_the_default_candidate():
+    port = Candidate()
+    service = ModelWorkflowService(Store(), port)
+    with pytest.raises(ModelWorkflowError, match="unsupported"):
+        await service.start("insert-support-nest", "No registered native adapter is present")
+    assert port.builds == 0
+
+
+async def test_recipe_specific_three_item_review_blocks_incomplete_and_pending():
+    from src.core.use_cases.model_workflow import RegisteredModelRecipe
+
+    cup, nest = Candidate(), Candidate()
+    registration = RegisteredModelRecipe(
+        nest,
+        lambda b, s: None,
+        ("integrity", "support", "relief"),
+        ("fit", "use", "tool"),
+        contract_version="nest/v1",
+    )
+    service = ModelWorkflowService(Store(), cup, recipes={"insert-support-nest": registration})
+    state = await service.start("insert-support-nest", "Three explicit review obligations")
+    state = await service.research(state["workflow_id"], state["revision"], sources())
+    state = await service.basis(state["workflow_id"], state["revision"], basis())
+    state = await service.build(state["workflow_id"], state["revision"])
+    for context, role in [("primary-nest", "primary"), ("independent-nest", "independent")]:
+        state = await service.open_evidence(
+            state["workflow_id"], state["revision"], "part", context
+        )
+        findings = tuple(
+            ReviewFinding(
+                c,
+                "pass",
+                "Native part was actually observed.",
+                "Check opposing view and the support interface.",
+                ("part-front",),
+            )
+            for c in registration.part_criteria
+        )
+        submission = ReviewSubmission("part", context, role, "b" * 64, findings)
+        with pytest.raises(ModelWorkflowError, match="criteria"):
+            await service.review(
+                state["workflow_id"], state["revision"], replace(submission, findings=findings[:2])
+            )
+        if role == "independent":
+            submission = replace(
+                submission, findings=(*findings[:2], replace(findings[2], verdict="pending"))
+            )
+        state = await service.review(state["workflow_id"], state["revision"], submission)
+    assert state["stage"] == "part_review"
+    assert cup.builds == 0 and nest.builds == 1
+
+
+@pytest.mark.parametrize(
+    "part,static",
+    [
+        ((), ("fit",)),
+        (("integrity", "integrity"), ("fit",)),
+        (("",), ("fit",)),
+        (("integrity",), ()),
+    ],
+)
+def test_recipe_registration_rejects_vacuous_or_ambiguous_criteria(part, static):
+    from src.core.use_cases.model_workflow import RegisteredModelRecipe
+
+    with pytest.raises(ModelWorkflowError, match="criteria"):
+        ModelWorkflowService(
+            Store(),
+            Candidate(),
+            recipes={
+                "insert-support-nest": RegisteredModelRecipe(
+                    Candidate(), lambda b, s: None, part, static, contract_version="nest/v1"
+                )
+            },
+        )
+
+
+async def test_recipe_contract_version_survives_restart_and_blocks_replacement():
+    from src.core.use_cases.model_workflow import RegisteredModelRecipe
+
+    store, cup, original, replacement = Store(), Candidate(), Candidate(), Candidate()
+    contract = RegisteredModelRecipe(
+        original, lambda b, s: None, ("integrity",), ("fit",), contract_version="nest/v1"
+    )
+    service = ModelWorkflowService(store, cup, recipes={"insert-support-nest": contract})
+    state = await service.start("insert-support-nest", "Persisted adapter contract identity")
+    state = await service.research(state["workflow_id"], state["revision"], sources())
+    state = await service.basis(state["workflow_id"], state["revision"], basis())
+    changed = ModelWorkflowService(
+        store,
+        cup,
+        recipes={
+            "insert-support-nest": replace(
+                contract, candidate=replacement, contract_version="nest/v2"
+            )
+        },
+    )
+    with pytest.raises(ModelWorkflowError, match="contract.*changed"):
+        await changed.build(state["workflow_id"], state["revision"])
+    assert replacement.builds == 0 and original.builds == 0
+    assert (await changed.get(state["workflow_id"]))["stage"] == "ready_to_build"
+    same = ModelWorkflowService(store, cup, recipes={"insert-support-nest": contract})
+    state = await same.build(state["workflow_id"], state["revision"])
+    assert state["stage"] == "part_review" and original.builds == 1
+
+
+@pytest.mark.parametrize("change", ["removed", "criteria"])
+async def test_restarted_recipe_contract_fails_before_dispatch(change):
+    from src.core.use_cases.model_workflow import RegisteredModelRecipe
+
+    store, cup, nest = Store(), Candidate(), Candidate()
+    registration = RegisteredModelRecipe(
+        nest, lambda b, s: None, ("integrity",), ("fit",), "nest/v1"
+    )
+    service = ModelWorkflowService(store, cup, recipes={"insert-support-nest": registration})
+    state = await service.start(
+        "insert-support-nest", "Restart must not change the declared recipe"
+    )
+    state = await service.research(state["workflow_id"], state["revision"], sources())
+    state = await service.basis(state["workflow_id"], state["revision"], basis())
+    recipes = (
+        {}
+        if change == "removed"
+        else {"insert-support-nest": replace(registration, part_criteria=("integrity", "support"))}
+    )
+    restarted = ModelWorkflowService(store, cup, recipes=recipes)
+    with pytest.raises(ModelWorkflowError, match="unavailable|contract changed"):
+        await restarted.build(state["workflow_id"], state["revision"])
+    assert nest.builds == cup.builds == 0
+
+
+async def test_historical_bearing_cup_without_version_remains_compatible():
+    import json
+
+    service, port, state = await prepared()
+    record = service._store.rows[state["workflow_id"]]
+    historical = json.loads(record.document)
+    del historical["recipe_contract_version"]
+    service._store.rows[state["workflow_id"]] = replace(record, document=json.dumps(historical))
+    state = await service.build(state["workflow_id"], state["revision"])
+    assert state["stage"] == "part_review" and port.builds == 1
+
+
+@pytest.mark.parametrize("operation", ["evidence", "image", "review"])
+async def test_changed_registration_version_blocks_old_evidence_and_review(operation):
+    from src.core.use_cases.model_workflow import RegisteredModelRecipe
+
+    store, cup, original = Store(), Candidate(), Candidate()
+    registration = RegisteredModelRecipe(
+        original, lambda b, s: None, ("integrity", "features"), ("fit", "use"), "nest/v1"
+    )
+    service = ModelWorkflowService(store, cup, recipes={"insert-support-nest": registration})
+    state = await service.start("insert-support-nest", "Version-bound observations and evidence")
+    state = await service.research(state["workflow_id"], state["revision"], sources())
+    state = await service.basis(state["workflow_id"], state["revision"], basis())
+    state = await service.build(state["workflow_id"], state["revision"])
+    state = await service.open_evidence(state["workflow_id"], state["revision"], "part", "first")
+    restarted = ModelWorkflowService(
+        store,
+        cup,
+        recipes={"insert-support-nest": replace(registration, contract_version="nest/v2")},
+    )
+    with pytest.raises(ModelWorkflowError, match="contract version changed"):
+        if operation == "evidence":
+            await restarted.open_evidence(state["workflow_id"], state["revision"], "part", "second")
+        elif operation == "image":
+            await restarted.image(state["workflow_id"], "part", "first", "part-front")
+        else:
+            await restarted.review(
+                state["workflow_id"], state["revision"], review(state, "part", "first", "primary")
+            )
+
+
+async def test_complete_recipe_specific_reviews_reach_digital_static_only():
+    from src.core.use_cases.model_workflow import RegisteredModelRecipe
+
+    cup, nest = Candidate(), Candidate()
+    registration = RegisteredModelRecipe(
+        nest,
+        lambda b, s: None,
+        ("integrity", "support", "relief"),
+        ("fit", "tool", "orientation"),
+        "nest/v1",
+    )
+    service = ModelWorkflowService(Store(), cup, recipes={"insert-support-nest": registration})
+    state = await service.start(
+        "insert-support-nest", "Complete three-item review positive control"
+    )
+    state = await service.research(state["workflow_id"], state["revision"], sources())
+    state = await service.basis(state["workflow_id"], state["revision"], basis())
+    state = await service.build(state["workflow_id"], state["revision"])
+    for stage, criteria in registration.criteria().items():
+        for role in ["primary", "independent"]:
+            context = stage + "-" + role
+            state = await service.open_evidence(
+                state["workflow_id"], state["revision"], stage, context
+            )
+            findings = tuple(
+                ReviewFinding(
+                    c,
+                    "pass",
+                    "Declared observation for this software fixture.",
+                    "Fixture checks transport and stage behavior only.",
+                    (("part-front" if stage == "part" else "static-front"),),
+                )
+                for c in criteria
+            )
+            submission = ReviewSubmission(stage, context, role, "b" * 64, findings)
+            state = await service.review(state["workflow_id"], state["revision"], submission)
+    assert state["stage"] == "static_reviewed"
+    assert state["qualification"] == "digital_static_candidate_only"
+    assert state["physical_qualification"] == "pending"
+    assert nest.builds == 1 and cup.builds == 0

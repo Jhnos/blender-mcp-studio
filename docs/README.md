@@ -55,4 +55,6 @@ Blender MCP Studio 的文件樹。**一檔一主題，互相 `[[wikilink]]` 指�
 3. 除錯前先查 [[LESSONS_LEARNED]] 有無同 class 教訓。
 4. 依上表只載入這一步需要的檔；**不要重新掃描整個 repo** 去重建已完成的工作。
 
+DST端修正前先讀[整件補審](verification/lab-station/24-dst-end-audit.md)。
+
 受控建模MCP的非EC78試點：[規格與收據](verification/model-workflow-pilot/README.md)。

@@ -36,3 +36,7 @@ Claude存取v80交付件：[v80-claude-handoff](v80-claude-handoff.md)；管線�
 | [21 未知責任](21-unknowns-and-owners.md) | 查缺什麼、工程由誰補、何時算關閉 |
 | [22 驗證門檻](22-baseline-verification-plan.md) | 對回C需求、LLM觀察、測法及待凍結門檻 |
 | [23 來源帳](23-baseline-sources.md) | 檢查尺寸／限制的原始出處與行／頁 |
+
+[DST端整件補審及未通過項](24-dst-end-audit.md)：修DST腕件／快換／夾具前讀。
+
+[DST熱埋治具設計輸入與配方契約](25-insert-fixture-basis.md)：處理裸件反力支承、定位、現成壓床重用與新增MCP配方前讀。

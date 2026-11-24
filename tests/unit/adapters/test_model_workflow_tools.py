@@ -147,3 +147,72 @@ async def test_rest_and_mcp_use_identical_persisted_service(tmp_path):
         w = (await client.call_tool("get_model_workflow", {"workflow_id": w["workflow_id"]})).data
         assert w["stage"] == "basis_required" and w["revision"] == 1
     assert candidate.builds == 0
+
+
+async def test_registered_recipe_is_shared_by_rest_and_mcp_without_default_dispatch(tmp_path):
+    from types import SimpleNamespace
+
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+
+    from api.routers.model_workflow import router
+    from src.core.use_cases.model_workflow import RegisteredModelRecipe
+
+    cup, support = Candidate(), Candidate()
+    registration = RegisteredModelRecipe(
+        support,
+        lambda b, s: None,
+        ("integrity", "support", "relief"),
+        ("fit", "tool", "use"),
+        contract_version="nest/v1",
+    )
+    service = ModelWorkflowService(
+        SQLiteModelWorkflowStore(tmp_path / "jobs.sqlite"),
+        cup,
+        recipes={"insert-support-nest": registration},
+    )
+    app = FastAPI()
+    app.state.runtime = SimpleNamespace(model_workflows=service)
+    app.include_router(router)
+    mcp = FastMCP("shared-registered-recipe")
+    register_model_workflow_tools(mcp, service)
+    async with Client(mcp) as client:
+        state = (
+            await client.call_tool(
+                "start_model_workflow",
+                {"recipe": "insert-support-nest", "brief": "Shared source-bound support contract"},
+            )
+        ).data
+    ident = state["workflow_id"]
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as http:
+        response = await http.post(
+            f"/api/model-workflows/{ident}/research",
+            json={"expected_revision": 0, "sources": [asdict(s) for s in sources()]},
+        )
+        assert response.status_code == 200
+        response = await http.post(
+            f"/api/model-workflows/{ident}/basis",
+            json={"expected_revision": 1, "basis": asdict(basis())},
+        )
+        assert response.status_code == 200
+    async with Client(mcp) as client:
+        state = (await client.call_tool("get_model_workflow", {"workflow_id": ident})).data
+        assert state["criteria"]["part"] == ["integrity", "support", "relief"]
+        state = (
+            await client.call_tool(
+                "build_model_candidate",
+                {"workflow_id": ident, "expected_revision": state["revision"]},
+            )
+        ).data
+        with pytest.raises(ToolError, match="part"):
+            await client.call_tool(
+                "get_model_evidence",
+                {
+                    "workflow_id": ident,
+                    "expected_revision": state["revision"],
+                    "stage": "static",
+                    "context_id": "early-review",
+                },
+            )
+    assert state["stage"] == "part_review"
+    assert cup.builds == 0 and support.builds == 1

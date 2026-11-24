@@ -6,7 +6,9 @@ import json
 import math
 import re
 import uuid
-from dataclasses import asdict
+from collections.abc import Callable, Mapping
+from dataclasses import asdict, dataclass
+from types import MappingProxyType
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -81,9 +83,72 @@ def checked_basis(basis: ModelBasis, sources: list[dict[str, Any]]) -> dict[str,
     return values
 
 
+@dataclass(frozen=True, slots=True)
+class RegisteredModelRecipe:
+    """Explicit application binding; neither paths nor executable code are client input."""
+
+    candidate: ModelCandidatePort
+    validate_basis: Callable[[ModelBasis, list[dict[str, Any]]], object]
+    part_criteria: tuple[str, ...]
+    static_criteria: tuple[str, ...]
+    contract_version: str
+
+    def __post_init__(self) -> None:
+        if (
+            type(self.contract_version) is not str
+            or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,127}", self.contract_version) is None
+        ):
+            raise ModelWorkflowError("recipe contract version must be an explicit bounded token")
+        for criteria in (self.part_criteria, self.static_criteria):
+            if (
+                not isinstance(criteria, tuple)  # narrow-ok: checks every element below
+                or not 1 <= len(criteria) <= 16
+                or any(
+                    type(item) is not str or not item.strip() or len(item) > 80 for item in criteria
+                )
+                or len(set(criteria)) != len(criteria)
+            ):
+                raise ModelWorkflowError("recipe criteria must be nonempty and unique")
+
+    def criteria(self) -> dict[str, list[str]]:
+        return {"part": list(self.part_criteria), "static": list(self.static_criteria)}
+
+
 class ModelWorkflowService:
-    def __init__(self, store: ModelWorkflowStorePort, candidate: ModelCandidatePort) -> None:
-        self._store, self._candidate = store, candidate
+    def __init__(
+        self,
+        store: ModelWorkflowStorePort,
+        candidate: ModelCandidatePort,
+        *,
+        recipes: Mapping[str, RegisteredModelRecipe] | None = None,
+    ) -> None:
+        self._store = store
+        bindings = {
+            "bearing-cup": RegisteredModelRecipe(
+                candidate, checked_basis, CRITERIA["part"], CRITERIA["static"], "bearing-cup/v1"
+            )
+        }
+        for name, registration in (recipes or {}).items():
+            if re.fullmatch(r"[a-z][a-z0-9-]{0,63}", name) is None:
+                raise ModelWorkflowError("invalid registered recipe name")
+            if name in bindings:
+                raise ModelWorkflowError("duplicate registered recipe")
+            bindings[name] = registration
+        self._recipes = MappingProxyType(bindings)
+
+    def _recipe(self, document: dict[str, Any]) -> RegisteredModelRecipe:
+        registration = self._recipes.get(document["recipe"])
+        if registration is None:
+            raise ModelWorkflowError("registered recipe adapter is unavailable")
+        version = document.get("recipe_contract_version")
+        # Before versioned registrations existed, bearing-cup/v1 was the only public recipe.
+        if version is None and document["recipe"] == "bearing-cup":
+            version = "bearing-cup/v1"
+        if version != registration.contract_version:
+            raise ModelWorkflowError("registered recipe contract version changed")
+        if document["criteria"] != registration.criteria():
+            raise ModelWorkflowError("registered recipe review contract changed")
+        return registration
 
     async def _load(self, ident: str, revision: int | None = None) -> dict[str, Any]:
         if re.fullmatch(r"[0-9a-f]{32}", ident) is None:
@@ -105,7 +170,7 @@ class ModelWorkflowService:
         return d
 
     async def start(self, recipe: str, brief: str) -> dict[str, Any]:
-        if recipe != "bearing-cup":
+        if recipe not in self._recipes:
             raise ModelWorkflowError("unsupported registered recipe; no generic code entry")
         _text(brief, "model brief", 8)
         ident = uuid.uuid4().hex
@@ -113,6 +178,7 @@ class ModelWorkflowService:
             "workflow_id": ident,
             "revision": 0,
             "recipe": recipe,
+            "recipe_contract_version": self._recipes[recipe].contract_version,
             "brief": brief,
             "stage": "research_required",
             "qualification": "digital_static_candidate_only",
@@ -122,7 +188,7 @@ class ModelWorkflowService:
             "artifact": None,
             "observations": [],
             "reviews": [],
-            "criteria": {k: list(v) for k, v in CRITERIA.items()},
+            "criteria": self._recipes[recipe].criteria(),
             "next_action": "Read skills, repo, manufacturer, industry and reuse sources; record consulted evidence.",
         }
         await self._store.create(WorkflowRecord(ident, 0, json.dumps(d)))
@@ -172,7 +238,7 @@ class ModelWorkflowService:
         d = await self._load(ident, revision)
         if d["stage"] != "basis_required":
             raise ModelWorkflowError("research must precede baseline")
-        checked_basis(basis, d["sources"])
+        self._recipe(d).validate_basis(basis, d["sources"])
         d["basis"] = asdict(basis)
         d["stage"] = "ready_to_build"
         d["next_action"] = "Build one isolated native static candidate; no motion or slicing."
@@ -195,11 +261,11 @@ class ModelWorkflowService:
             b["intended_use"],
             b["material_status"],
         )
-        checked_basis(basis, d["sources"])
+        self._recipe(d).validate_basis(basis, d["sources"])
         d["stage"] = "building"
         d = await self._save(d)
         # Persist BEFORE dispatch. Interruption never silently retries or manufactures an accepted result.
-        artifact = await self._candidate.build(basis, ident)
+        artifact = await self._recipe(d).candidate.build(basis, ident)
         d["artifact"] = asdict(artifact)
         d["native_uri"] = f"run://{artifact.run_id}/native-execution/candidate.blend"
         d["stage"] = "part_review"
@@ -222,7 +288,7 @@ class ModelWorkflowService:
         )
         if stage != current:
             raise ModelWorkflowError("part review must pass before static evidence is available")
-        proof = await self._candidate.evidence(self._artifact(d))
+        proof = await self._recipe(d).candidate.evidence(self._artifact(d))
         views = as_sequence(proof[stage + "_views"])
         if not views:
             raise ModelWorkflowError("empty native evidence")
@@ -230,7 +296,7 @@ class ModelWorkflowService:
             raise ModelWorkflowError("invalid evidence view name")
         views = [str(v) for v in views]
         for view in views:
-            await self._candidate.image(self._artifact(d), str(view))
+            await self._recipe(d).candidate.image(self._artifact(d), str(view))
         d["observations"].append(
             {
                 "stage": stage,
@@ -249,7 +315,7 @@ class ModelWorkflowService:
             for o in d["observations"]
         ):
             raise ModelWorkflowError("image is outside this context evidence receipt")
-        return await self._candidate.image(self._artifact(d), name)
+        return await self._recipe(d).candidate.image(self._artifact(d), name)
 
     async def review(self, ident: str, revision: int, review: ReviewSubmission) -> dict[str, Any]:
         d = await self._load(ident, revision)
@@ -258,7 +324,7 @@ class ModelWorkflowService:
         if d["stage"] != review.stage + "_review":
             raise ModelWorkflowError("review stage precondition not satisfied")
         artifact = self._artifact(d)
-        await self._candidate.evidence(artifact)
+        await self._recipe(d).candidate.evidence(artifact)
         if review.candidate_sha256 != artifact.candidate_sha256:
             raise ModelWorkflowError("wrong candidate fingerprint")
         observations = [
@@ -273,9 +339,9 @@ class ModelWorkflowService:
             raise ModelWorkflowError(
                 "each review role requires a separate fresh context; failed review needs a new candidate"
             )
-        if {f.criterion for f in review.findings} != set(CRITERIA[review.stage]) or len(
-            review.findings
-        ) != 2:
+        if {f.criterion for f in review.findings} != set(
+            self._recipe(d).criteria()[review.stage]
+        ) or len(review.findings) != len(self._recipe(d).criteria()[review.stage]):
             raise ModelWorkflowError("all stage criteria must be reviewed exactly once")
         allowed = {v for o in observations for v in o["views"]}
         for f in review.findings:
@@ -286,7 +352,7 @@ class ModelWorkflowService:
             if not f.views or not set(f.views) <= allowed:
                 raise ModelWorkflowError("review cites unseen or wrong-stage views")
             for name in f.views:
-                await self._candidate.image(artifact, name)
+                await self._recipe(d).candidate.image(artifact, name)
         d["reviews"].append(asdict(review))
         same = [r for r in d["reviews"] if r["stage"] == review.stage]
         if {r["role"] for r in same} == {"primary", "independent"} and all(

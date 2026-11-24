@@ -69,6 +69,14 @@
 
 ### Verified facts
 
+- 2026-11-24 共用ModelWorkflowService新增RegisteredModelRecipe明示綁定：每配方validator／candidate／必驗清冊及contract_version，保留bearing-cup/v1舊資料。獨立程式審查曾重現重啟後換適配器未擋的P1，已加版本收據並以同版／換版、移除／改項、影像／審查拒絕驗證；26項聚焦測試。這不是實際治具生成能力，來源契約與原生適配器仍需接續。
+
+- 通訊紀錄AgQ#1／AgA#1：使用者確認執行設備為(@M4) Mac mini M4（UPIA／MHH主機），已補主機名對應並重跑context成功；此紀錄不成為建模或服務選版的條件。
+
+- 2026-11-23 裸件預埋治具設計輸入見[反力面／避空與MCP契約](../verification/lab-station/25-insert-fixture-basis.md)：三面432/432材料見證，卡匣燕尾高出反力面5.6mm，已拒絕直接平托板。正式MCP未註冊配方拒絕收據保留；沒有治具原生生成或新模型資格，r12仍為最新產品候選。
+
+- DST最新工具／工法候選r12：[整件稽核與後續](../verification/lab-station/24-dst-end-audit.md)，入口 `tmp/EC78-r12-dst-fastener-access/README.md`，SHA `182c6ae56e138b410f689bc94e1d776fc18995f49e50a180368060c780a17165`。完整整機找到r11c兩內側工具碰HMI／下臂，實改兩夾緊點為外側+Y、卡匣背面埋母、夾蓋頭座加2mm；兩M3x20及一M3x25，三名目咬合3.7／外端餘量2mm。194產品與25工具原生讀回，188原角色local表面及8共母件保留。雙LLM共用32張初圖及補件，獨立核完EC線漏分類與20原面配對，有限通過單件及第1格冷工具名目靜態；三整機熱裝都失敗，只支持裸件先預埋幾何工法，實物治具／溫控／熱安全、強度／夾力、動作及首次GUI仍待驗，不稱整端／Lane A。單runtime原r7工作scene不變，未動作／切片；正式仍r4。
+
 - 2026-11-22 共用建模路徑已接正式MCP七工具及同一AppRuntime的REST服務。非EC78 608數位尺寸杯座由查證→基準→單件雙LLM→靜態雙LLM推進到static_reviewed；公開缺資料／錯來源／未觀察／漏項／偽獨立／跳級均拒絕。原Blender工作scene/window/frame/view保持相同，未跑動作或切片。實物資格及首次GUI開檔試用pending；[規格、量測、答卷及重跑](../verification/model-workflow-pilot/results.md)，不改EC78 ModelSpec及其未決事項。
 
 - 正式交付來源由 [ModelSpec](../../models/lab-station/model-spec.json) 選定，操作與列印方式見[本檔操作索引](#ec78-r4-操作與列印)。
@@ -119,6 +127,12 @@
 實印、直接裝配、保持力與載重仍缺實體證據。試片與最近的 P2S 探索結果見[任務索引](00_INDEX.md#接手)。整機拆建候選的網格、裝配、整／半格全行程及新切片已有數位證據，實體接口和載重仍待驗。
 
 ### Next step
+
+先完成治具來源artifact／SHA／角色／基準的typed契約及解析窄port，再實作並註冊insert-support-nest原生適配器。接共用NativeRunner、單runtime保存重讀與共用取證，補錯來源／錯角色／缺前置及實際同版雙LLM；不能以已完成的配方註冊軟體替身當成原生治具已生成。W1實物／材料等未知仍依原責任表收斂。
+
+### r5靜態配對歷史收據
+
+以下為歷史候選，不是目前接續選版；目前版本與下一步依任務索引及本節上方交接。
 
 上輪整件重建r3及兩階段複核的第1級證據保留於 `tmp/EC78-wrist-whole-rebuild/README.md`。本輪依第2／3級把r3與原銷、M5五金和快換固定座實際靜態配對，原對向座與腕件齒面同向、旋鈕離座，對向座／螺帽對r3有約123.646／19.254mm³穿透。最初靜態試案r4再因局部承靠環懸空2.53549mm及圓形銷頭對原六角沉孔的局部承靠退回，原檔及答卷保留。
 

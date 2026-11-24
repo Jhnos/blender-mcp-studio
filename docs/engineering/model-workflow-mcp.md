@@ -22,3 +22,11 @@
 中斷停在`building`，必查同workflow_id的durable native journal；不自動重送、不推定成功。現有啟動恢復可辨原生callback結束及還原／隔離，但不補寫LLM答卷，也不替building狀態授資格。此版未提供中斷case繼續生成或覆寫修復，明示終止該case後建立新候選；未證還原前不可新建。`static_reviewed`只有數位靜態結論，不是整個專案或Lane A驗收完成。
 
 [非EC78試點規格、來源及收據](../verification/model-workflow-pilot/README.md)。
+
+## 配方註冊與持久契約
+
+共用服務接受組裝層明確注入的`RegisteredModelRecipe`：各配方自己的基準驗證器、候選窄port、單件／靜態必驗項，以及非空的`contract_version`。client只能選已註冊名稱，不能送validator、程式碼或主機路徑。預設及目前正式原生能力仍只有bearing-cup；測試注入support替身不等於治具配方已上線。
+
+工作流建立時保存契約版本及完整審查項。服務重建後，配方移除、版本或審查項改變都在候選／影像／審查port使用前拒絕；缺項、重複項或待驗不能升級。每個階段依本配方非空清冊計數，不再固定兩項。唯一歷史相容：版本欄位引入前的bearing-cup視為bearing-cup/v1；其他無版本工作流不能推定相容。
+
+`contract_version`是組裝方明示的穩定契約標記，不是自動程式雜湊；修改validator、adapter或相關設定的語意時必須換版本。原生exact-program/journal的程式與產物指紋仍另外生效。新治具還須完成來源角色／工件基準契約、實際原生適配器及同runtime雙LLM證據，才能登記到正式AppRuntime，不能以共用服務單元測試授予新模型資格。
