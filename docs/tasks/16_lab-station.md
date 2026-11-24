@@ -2,7 +2,7 @@
 
 **Status:** ACTIVE
 
-導航：[目標](#goal) · [規格](#specification) · [驗收](#acceptance-checks) · [現行接手](#hand-off) · [執行收據](#durable-native-execution-contract) · [歷史驗證](../archive/2026-10-27-lab-station-handoff-history.md)
+導航：[目標](#goal) · [規格](#specification) · [驗收](#acceptance-checks) · [現行接手](#hand-off) · [執行收據](#durable-native-execution-contract) · [歷史驗證索引](../archive/2026-10-27-lab-station-handoff-history.md)
 
 ## Goal
 
