@@ -33,6 +33,8 @@ FastMCP 的嚴格 Host/Origin 保護只允許 loopback 與設定過的 CORS host
 
 ## LaunchAgent 安裝
 
+首次安裝外掛時，執行 `bash scripts/install_blender_addon.sh` 取得固定上游版本。腳本驗證 SHA-256 後，顯示可從 Blender Add-ons 安裝的 `blender_mcp.py` 路徑。後續可重用已驗證的下載。
+
 `deploy/launchd/` 下的模板是 SSOT。`~/Library/LaunchAgents/` 裡安裝好的檔案是**衍生狀態**。
 
 ```bash

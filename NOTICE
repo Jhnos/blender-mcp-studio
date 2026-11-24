@@ -9,6 +9,15 @@ Nothing listed here is redistributed inside this repository. Where a design is
 printed or measured, it is downloaded from its own upstream source at use time.
 
 
+Blender MCP addon
+-----------------
+Author:   Siddharth Ahuja
+Source:   https://github.com/ahujasid/mcp-for-blender/tree/7636d13bded82eca58eb93c3f4cd8708dfdfbe8b
+Licence:  MIT, Copyright (c) 2025 Siddharth Ahuja
+Used for: Blender's socket execution boundary. The installer downloads the
+          pinned upstream addon without modifying its contents.
+
+
 InMoov
 ------
 Author:   Gaël Langevin

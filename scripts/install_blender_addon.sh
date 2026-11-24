@@ -1,22 +1,32 @@
 #!/usr/bin/env bash
-# install_blender_addon.sh — 下載並安裝 ahujasid/blender-mcp addon
+# Prepare the pinned upstream addon for manual installation in Blender.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(dirname "$SCRIPT_DIR")"
-ADDON_DIR="$ROOT/blender_addon"
+ADDON_DIR="$ROOT/tmp/blender-addon"
 
-ADDON_URL="https://raw.githubusercontent.com/ahujasid/blender-mcp/main/addon.py"
-ADDON_FILE="$ADDON_DIR/addon.py"
+ADDON_REVISION=7636d13bded82eca58eb93c3f4cd8708dfdfbe8b
+ADDON_SHA256=8a95c52fd0141a0e90943e96804845bd25b76c944f7355e422b96db971f50050
+ADDON_URL="https://raw.githubusercontent.com/ahujasid/mcp-for-blender/$ADDON_REVISION/addon.py"
+ADDON_FILE="$ADDON_DIR/blender_mcp.py"
 
-echo "⬇️  下載 blender-mcp addon..."
-curl -fsSL "$ADDON_URL" -o "$ADDON_FILE"
+matches_checksum() {
+  local checksum
+  checksum="$(shasum -a 256 < "$1")" && [[ "${checksum%% *}" == "$ADDON_SHA256" ]]
+}
 
-echo ""
-echo "✅ Addon 已下載至: $ADDON_FILE"
-echo ""
-echo "接下來在 Blender 中安裝："
-echo "  1. Edit > Preferences > Add-ons > Install..."
-echo "  2. 選擇: $ADDON_FILE"
-echo "  3. 啟用 'Interface: Blender MCP'"
-echo "  4. 3D View 側欄 (N) > BlenderMCP > Connect to Claude"
+mkdir -p "$ADDON_DIR"
+if [[ ! -f "$ADDON_FILE" ]] || ! matches_checksum "$ADDON_FILE"; then
+  staging="$(mktemp "$ADDON_DIR/.download.XXXXXXXX")"
+  trap 'rm -f "$staging"' EXIT
+  curl -fsSL --proto '=https' "$ADDON_URL" -o "$staging"
+  if ! matches_checksum "$staging"; then
+    printf 'Blender MCP addon SHA-256 verification failed.\n' >&2
+    exit 1
+  fi
+  mv -f "$staging" "$ADDON_FILE"
+fi
+
+printf '已校驗的 Blender MCP 外掛：%s\n' "$ADDON_FILE"
+printf '%s\n' '在 Blender 的 Preferences > Add-ons 選擇 Install from Disk，選取上述檔案，再啟用 Blender MCP。'
