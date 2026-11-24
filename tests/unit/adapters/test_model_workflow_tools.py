@@ -216,3 +216,155 @@ async def test_registered_recipe_is_shared_by_rest_and_mcp_without_default_dispa
             )
     assert state["stage"] == "part_review"
     assert cup.builds == 0 and support.builds == 1
+
+
+async def test_source_binding_roundtrips_between_mcp_rest_and_rejects_frame_swap(tmp_path):
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+
+    from api.routers.model_workflow import router
+    from src.adapters.artifacts.model_source_catalog import FileModelSourceCatalog
+    from src.core.domain.model_source import ModelSourceDefinition
+    from src.core.use_cases.model_workflow import RegisteredModelRecipe
+
+    native = tmp_path / "input.blend"
+    native.write_bytes(b"fixture-only-source-not-Blender-qualified")
+    catalog = FileModelSourceCatalog(tmp_path / "catalog", approved_roots=(tmp_path,))
+    reference = await catalog.register(
+        native,
+        ModelSourceDefinition(
+            "source-a",
+            "Declared static scene",
+            1,
+            (("host", "PART_host"),),
+            "datum-a",
+            (
+                (1.0, 0.0, 0.0, 0.0),
+                (0.0, 1.0, 0.0, 0.0),
+                (0.0, 0.0, 1.0, 0.0),
+                (0.0, 0.0, 0.0, 1.0),
+            ),
+        ),
+    )
+    cup, support = Candidate(), Candidate()
+    service = ModelWorkflowService(
+        SQLiteModelWorkflowStore(tmp_path / "jobs.sqlite"),
+        cup,
+        recipes={
+            "source-nest": RegisteredModelRecipe(
+                support,
+                lambda b, s: None,
+                ("integrity",),
+                ("fit",),
+                "source-nest/v1",
+                source_catalog=catalog,
+            )
+        },
+    )
+    app = FastAPI()
+    app.state.runtime = SimpleNamespace(model_workflows=service)
+    app.include_router(router)
+    # Identity must stay strict even when the embedding host allows ordinary coercion.
+    mcp = FastMCP("source-shared", strict_input_validation=False)
+    register_model_workflow_tools(mcp, service)
+    async with Client(mcp) as client:
+        w = (
+            await client.call_tool(
+                "start_model_workflow",
+                {
+                    "recipe": "source-nest",
+                    "brief": "Source binding across the normal deliveries",
+                },
+            )
+        ).data
+        ident = w["workflow_id"]
+        w = (
+            await client.call_tool(
+                "record_model_research",
+                {
+                    "workflow_id": ident,
+                    "expected_revision": 0,
+                    "sources": [asdict(s) for s in sources()],
+                },
+            )
+        ).data
+        payload = asdict(replace(basis(), native_source=replace(reference, frame=2)))
+        with pytest.raises(ToolError, match="pose|datum"):
+            await client.call_tool(
+                "record_model_basis",
+                {
+                    "workflow_id": ident,
+                    "expected_revision": 1,
+                    "basis": payload,
+                },
+            )
+        for key, value in [
+            ("frame", True),
+            ("frame", "1"),
+            ("frame", 1.0),
+            ("native_sha256", 13),
+            ("path", "/private/source.blend"),
+        ]:
+            invalid = asdict(replace(basis(), native_source=reference))
+            invalid["native_source"][key] = value
+            with pytest.raises(ToolError):
+                await client.call_tool(
+                    "record_model_basis",
+                    {
+                        "workflow_id": ident,
+                        "expected_revision": 1,
+                        "basis": invalid,
+                    },
+                )
+        assert support.builds == cup.builds == 0
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as http:
+        response = await http.post(
+            f"/api/model-workflows/{ident}/basis",
+            json={
+                "expected_revision": 1,
+                "basis": asdict(replace(basis(), native_source=reference)),
+            },
+        )
+        assert response.status_code == 200, response.text
+        assert response.json()["basis"]["native_source"] == {
+            **asdict(reference),
+            "roles": list(reference.roles),
+        }
+    async with Client(mcp) as client:
+        w = (await client.call_tool("get_model_workflow", {"workflow_id": ident})).data
+        assert w["basis"]["native_source"]["native_sha256"] == reference.native_sha256
+        w = (
+            await client.call_tool(
+                "build_model_candidate",
+                {
+                    "workflow_id": ident,
+                    "expected_revision": w["revision"],
+                },
+            )
+        ).data
+        assert w["stage"] == "part_review"
+        assert support.builds == 1 and cup.builds == 0
+
+
+@pytest.mark.parametrize("frame", [True, "1", 1.0])
+def test_rest_source_frame_does_not_coerce_boolean_to_frame_one(frame):
+    from pydantic import ValidationError
+
+    from api.routers.model_workflow import Basis
+
+    payload = asdict(basis())
+    payload["native_source"] = {
+        "source_id": "source-a",
+        "manifest_sha256": "a" * 64,
+        "native_sha256": "b" * 64,
+        "scene": "Static",
+        "frame": frame,
+        "roles": ["host"],
+        "datum": "datum-a",
+        "units": "mm",
+    }
+    with pytest.raises(ValidationError):
+        Basis.model_validate({"expected_revision": 1, "basis": payload})

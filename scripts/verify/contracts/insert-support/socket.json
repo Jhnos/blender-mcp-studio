@@ -1,0 +1,90 @@
+{
+  "recipe": "insert-support-nest",
+  "brief": "Bare DST host supported at insert reaction surfaces for static design review",
+  "sources": [
+    {
+      "source_id": "spirol",
+      "kind": "manufacturer",
+      "uri": "https://uk.spirol.com/assets/files/ins-threaded-inserts-design-guide-uk.pdf",
+      "consulted_at": "2026-11-23",
+      "observation": "Manufacturer design guide page 17 identifies alignment and axial stop requirements."
+    },
+    {
+      "source_id": "alignment",
+      "kind": "industry",
+      "uri": "https://uk.spirol.com/assets/files/ins-threaded-inserts-design-guide-uk.pdf",
+      "consulted_at": "2026-11-23",
+      "observation": "Same guide gives installation practice. Physical temperature and force remain unqualified."
+    },
+    {
+      "source_id": "press",
+      "kind": "reuse",
+      "uri": "https://github.com/Barbatronic/Heat-Set-Insert-Press",
+      "consulted_at": "2026-11-23",
+      "observation": "MIT press design considered. Only a workpiece nest is required for this prototype."
+    },
+    {
+      "source_id": "r12",
+      "kind": "repo",
+      "uri": "repo://docs/verification/lab-station/25-insert-fixture-basis.md",
+      "consulted_at": "2026-11-23",
+      "observation": "Saved r12 surfaces establish the backing plane, reaction rings and dovetail exclusion."
+    }
+  ],
+  "basis": {
+    "facts": [
+      {
+        "name": "inner_mm",
+        "value_mm": 2.4,
+        "source_id": "r12",
+        "classification": "design",
+        "rationale": "Clear the bore inside the measured backing annulus."
+      },
+      {
+        "name": "outer_mm",
+        "value_mm": 4.7,
+        "source_id": "r12",
+        "classification": "design",
+        "rationale": "Stay inside the observed annular material support."
+      },
+      {
+        "name": "base_mm",
+        "value_mm": 5.0,
+        "source_id": "r12",
+        "classification": "design",
+        "rationale": "Prototype plate for digital static inspection."
+      },
+      {
+        "name": "rise_mm",
+        "value_mm": 8.0,
+        "source_id": "r12",
+        "classification": "design",
+        "rationale": "Provide clearance beyond the 5.6 mm dovetail projection."
+      },
+      {
+        "name": "margin_mm",
+        "value_mm": 6.0,
+        "source_id": "r12",
+        "classification": "design",
+        "rationale": "Extend footprint beyond the measured host envelope."
+      }
+    ],
+    "unknowns": [
+      "Press interface, printed fit, thermal exposure and physical stability pending."
+    ],
+    "intended_use": "Static geometric support review for bare parts.",
+    "material_status": "Plastic and press qualification pending.",
+    "native_source": {
+      "source_id": "ec78-r12-dst-static-v1",
+      "manifest_sha256": "bb8b78ed31bfa1021559a62aa2ed2cb3be82c88fdf1057fd45ebda5410beac04",
+      "native_sha256": "182c6ae56e138b410f689bc94e1d776fc18995f49e50a180368060c780a17165",
+      "scene": "01 r12完整整機｜第1格",
+      "frame": 1,
+      "roles": [
+        "fixed-socket"
+      ],
+      "datum": "original-socket-C",
+      "units": "mm"
+    }
+  }
+}

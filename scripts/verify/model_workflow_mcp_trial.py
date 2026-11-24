@@ -80,12 +80,12 @@ async def run(args: argparse.Namespace) -> None:
         )
         incomplete = {
             **data["basis"],
-            "facts": [f for f in data["basis"]["facts"] if f["name"] != "bearing_width_mm"],
+            "facts": data["basis"]["facts"][:-1],
         }
         await reject(
             "record_model_basis",
             {"workflow_id": ident, "expected_revision": state["revision"], "basis": incomplete},
-            "04-missing-width-blocked",
+            "04-missing-dimension-blocked",
         )
         state = await call(
             "record_model_basis",

@@ -455,3 +455,87 @@ async def test_complete_recipe_specific_reviews_reach_digital_static_only():
     assert state["qualification"] == "digital_static_candidate_only"
     assert state["physical_qualification"] == "pending"
     assert nest.builds == 1 and cup.builds == 0
+
+
+async def test_source_bound_recipe_rechecks_native_identity_before_dispatch(tmp_path):
+    from src.adapters.artifacts.model_source_catalog import FileModelSourceCatalog
+    from src.core.domain.model_source import ModelSourceDefinition
+    from src.core.use_cases.model_workflow import RegisteredModelRecipe
+
+    root = tmp_path / "approved"
+    root.mkdir()
+    native = root / "source.blend"
+    native.write_bytes(b"unit-fixture-only-not-qualified-Blender-data")
+    catalog = FileModelSourceCatalog(tmp_path / "catalog", approved_roots=(root,))
+    reference = await catalog.register(
+        native,
+        ModelSourceDefinition(
+            "source-a",
+            "Static source",
+            1,
+            (("host", "PART_host"),),
+            "datum-a",
+            (
+                (1.0, 0.0, 0.0, 0.0),
+                (0.0, 1.0, 0.0, 0.0),
+                (0.0, 0.0, 1.0, 0.0),
+                (0.0, 0.0, 0.0, 1.0),
+            ),
+        ),
+    )
+    cup, nest = Candidate(), Candidate()
+    registration = RegisteredModelRecipe(
+        nest,
+        lambda b, s: None,
+        ("integrity",),
+        ("fit",),
+        "source-nest/v1",
+        source_catalog=catalog,
+    )
+    store = Store()
+    service = ModelWorkflowService(store, cup, recipes={"source-nest": registration})
+    state = await service.start("source-nest", "Source-bound workflow positive control")
+    state = await service.research(state["workflow_id"], state["revision"], sources())
+    with pytest.raises(ModelWorkflowError, match="source"):
+        await service.basis(state["workflow_id"], state["revision"], basis())
+    model_basis = replace(basis(), native_source=reference)
+    with pytest.raises(ModelWorkflowError, match="pose|datum"):
+        await service.basis(
+            state["workflow_id"],
+            state["revision"],
+            replace(model_basis, native_source=replace(reference, frame=2)),
+        )
+    state = await service.basis(state["workflow_id"], state["revision"], model_basis)
+    published = tmp_path / "catalog" / "source-a" / "source.blend"
+    published.write_bytes(b"wrong revision")
+    with pytest.raises(ModelWorkflowError, match="fingerprint|SHA"):
+        await service.build(state["workflow_id"], state["revision"])
+    assert nest.builds == cup.builds == 0
+    assert (await service.get(state["workflow_id"]))["stage"] == "ready_to_build"
+    published.write_bytes(native.read_bytes())
+    received = []
+    original_build = nest.build
+
+    async def capture(model_basis, workflow_id):
+        received.append(model_basis.native_source)
+        return await original_build(model_basis, workflow_id)
+
+    nest.build = capture
+    restarted = ModelWorkflowService(store, cup, recipes={"source-nest": registration})
+    state = await restarted.build(state["workflow_id"], state["revision"])
+    assert state["stage"] == "part_review" and received == [reference]
+
+
+async def test_recipe_without_source_capability_rejects_unused_source_reference():
+    from src.core.domain.model_source import ModelSourceReference
+
+    service = ModelWorkflowService(Store(), Candidate())
+    state = await service.start("bearing-cup", "Cup cannot ignore a native source binding")
+    state = await service.research(state["workflow_id"], state["revision"], sources())
+    reference = ModelSourceReference(
+        "source-a", "a" * 64, "b" * 64, "Static", 1, ("host",), "datum-a"
+    )
+    with pytest.raises(ModelWorkflowError, match="source"):
+        await service.basis(
+            state["workflow_id"], state["revision"], replace(basis(), native_source=reference)
+        )

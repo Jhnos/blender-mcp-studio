@@ -5,6 +5,10 @@ class DomainError(Exception):
     """Base domain error."""
 
 
+class ModelWorkflowError(DomainError):
+    """A workflow precondition, identity or review contract was not satisfied."""
+
+
 class SceneCreationError(DomainError):
     """Raised when a scene operation fails."""
 

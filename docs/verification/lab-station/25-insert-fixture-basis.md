@@ -64,3 +64,24 @@ VOC：延續DST三M3熱熔埋母的安裝進路、螺長、工具與整機干涉
 | V06 熱裝製程 | 試片先校溫、時間、壓入與冷卻，量齊平、偏斜、拉拔／扭矩 | 真正材料、設備、樣本與限值須另凍結；未執行 | 不將有限數位接觸外推實物強度 |
 
 Lane A分母包含本輪所選分支的必驗項，pending不剔除；目前不可寫100%治具驗收。只有設計輸入量測與未註冊拒絕有收據，沒有新模型、獨立治具目視或實物資格。
+
+## 來源身份與軟體重用決策
+
+治具適配器的原生來源引用依[共用身份契約](../../engineering/model-workflow-mcp.md#已登錄原生來源的身份契約)：r12來源邏輯ID為`ec78-r12-dst-static-v1`，角色`cartridge`／`fixed-socket`各對應`R12__V87_cap_cartridge`／`R12__V87_cap_fixed_socket`；datum為`original-socket-C`、保存scene為`01 r12完整整機｜第1格`、frame1。宣告矩陣從同版saved-surfaces的腕件W與design.json的socket_to_wrist L換算W×L取得；L平移先由mm轉m。身份登錄不代替原生重讀確認。
+
+軟體重用查詢：`site.github.com python content addressed artifact storage sha256 manifest`及`site.github.com heat set insert support fixture press FreeCAD`。比對[content-addressed-store](https://github.com/Akhenaten-Sama/content-addressed-store)、[artifact-seal](https://github.com/ranaaryandev/artifact-seal)、[FreeCAD Fasteners](https://github.com/shaise/FreeCAD_FastenersWB)與[Adafruit熱熔壓床範例](https://github.com/adafruit/Adafruit_Learning_System_Guides/tree/master/Heat_Insert_Press)。前兩者是額外儲存／清單套件，後兩者涵蓋另一CAD工作台或壓床主機，均不是共用Blender runtime的來源窄介面；本輪不取code／CAD、不引新依賴，其版本與授權未完成採用審核，不能轉作可複製依賴。採用既有repo `native_source`的受限路徑／SHA讀取、現有journal與Python標準庫，新增的catalog只負責身份快照，沒有第二套Blender執行器。
+
+來源登錄、正反例與獨立程式審查見[身份防線收據](../../../tmp/insert-support-source-workflow/README.md)。這是軟體身份證據；新治具原生生成、視覺審查及實物支承資格仍依本文件V01–V06逐項驗證，不能拿身份測試數目填作模型驗收分子。
+
+## 定位治具的實際驗證與重跑
+
+以上 v0.1 表格保留設計時點。後續從公開 MCP 取得定位版卡匣與固定座。各有四個一體擋面。獨立 LLM 檢視同批單件與靜態八視圖，確認環墊、厚壁定位與下方避空。三個 r12 熱工具與手部參考包絡對治具的交集均為零。熱頭或入口參考包絡對工件約有 0.000012–0.000020 mm³ 微量交集，均位於入口面，軸向厚度 0.0000098–0.0000119 mm。實物熱裝、施力及首次 GUI 試用待驗。[候選與操作說明](../../../tmp/EC78-DST-r12-定位治具/README.md)
+
+初版卡匣在正裝上方 0.02 mm 與擋面交疊 12.65 mm³，即使環面與擋面的材料取樣都通過。修正版把擋面移到工件外側厚壁。配方 v4 在保存重讀之後檢查十一個靜態姿態。四個正裝高度需要零交集，四向偏移、兩向偏轉與反裝需要正交集。這組姿態與模型拓樸的單元反例可在未啟動 Blender 的 checkout 重跑。
+
+```bash
+python -m pytest tests/unit/core/test_insert_support_mesh.py -q --no-cov
+python -m scripts.verify.insert_support_static <同一輪的native-execution目錄>
+```
+
+從登錄來源生成時，用 [工件來源宣告](../../../scripts/verify/contracts/insert-support/r12-source-definition.json) 比對 r12 候選。依[來源登錄與共用入口](../../engineering/model-workflow-mcp.md)登錄一次。用 `scripts/verify/model_workflow_mcp_trial.py` 指定服務的 MCP endpoint，並以 `--input` 選[卡匣基準](../../../scripts/verify/contracts/insert-support/cartridge.json)或[固定座基準](../../../scripts/verify/contracts/insert-support/socket.json)，以 `--output` 指定新的收據目錄。來源快照及服務需可用。升級配方版本後，以新 workflow 取得對應契約的收據。

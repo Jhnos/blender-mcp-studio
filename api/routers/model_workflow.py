@@ -5,7 +5,8 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from src.core.domain.model_workflow import ModelBasis, ResearchSource, ReviewSubmission
+from src.adapters.model_workflow_input import ModelBasisInput
+from src.core.domain.model_workflow import ResearchSource, ReviewSubmission
 from src.core.use_cases.model_workflow import ModelWorkflowService
 
 router = APIRouter(prefix="/api/model-workflows", tags=["model-workflows"])
@@ -34,7 +35,7 @@ class Research(Revision):
 
 
 class Basis(Revision):
-    basis: ModelBasis
+    basis: ModelBasisInput
 
 
 class Evidence(Revision):

@@ -6,12 +6,13 @@ import json
 import math
 import re
 import uuid
-from collections.abc import Callable, Mapping
-from dataclasses import asdict, dataclass
+from collections.abc import Mapping
+from dataclasses import asdict
 from types import MappingProxyType
 from typing import Any
 from urllib.parse import urlsplit
 
+from src.core.domain.model_source import ModelSourceReference
 from src.core.domain.model_workflow import (
     DesignFact,
     ModelArtifact,
@@ -21,7 +22,11 @@ from src.core.domain.model_workflow import (
     ReviewSubmission,
     WorkflowRecord,
 )
-from src.core.ports.model_workflow_port import ModelCandidatePort, ModelWorkflowStorePort
+from src.core.ports.model_workflow_port import (
+    ModelCandidatePort,
+    ModelWorkflowStorePort,
+)
+from src.core.use_cases.model_recipe import RegisteredModelRecipe as RegisteredModelRecipe
 from src.infrastructure.narrowing import as_sequence
 
 REQUIRED_FACTS = (
@@ -81,37 +86,6 @@ def checked_basis(basis: ModelBasis, sources: list[dict[str, Any]]) -> dict[str,
     for unknown in basis.unknowns:
         _text(unknown, "unknown", 8)
     return values
-
-
-@dataclass(frozen=True, slots=True)
-class RegisteredModelRecipe:
-    """Explicit application binding; neither paths nor executable code are client input."""
-
-    candidate: ModelCandidatePort
-    validate_basis: Callable[[ModelBasis, list[dict[str, Any]]], object]
-    part_criteria: tuple[str, ...]
-    static_criteria: tuple[str, ...]
-    contract_version: str
-
-    def __post_init__(self) -> None:
-        if (
-            type(self.contract_version) is not str
-            or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,127}", self.contract_version) is None
-        ):
-            raise ModelWorkflowError("recipe contract version must be an explicit bounded token")
-        for criteria in (self.part_criteria, self.static_criteria):
-            if (
-                not isinstance(criteria, tuple)  # narrow-ok: checks every element below
-                or not 1 <= len(criteria) <= 16
-                or any(
-                    type(item) is not str or not item.strip() or len(item) > 80 for item in criteria
-                )
-                or len(set(criteria)) != len(criteria)
-            ):
-                raise ModelWorkflowError("recipe criteria must be nonempty and unique")
-
-    def criteria(self) -> dict[str, list[str]]:
-        return {"part": list(self.part_criteria), "static": list(self.static_criteria)}
 
 
 class ModelWorkflowService:
@@ -238,11 +212,21 @@ class ModelWorkflowService:
         d = await self._load(ident, revision)
         if d["stage"] != "basis_required":
             raise ModelWorkflowError("research must precede baseline")
-        self._recipe(d).validate_basis(basis, d["sources"])
+        await self._validate_basis(d, basis)
         d["basis"] = asdict(basis)
         d["stage"] = "ready_to_build"
         d["next_action"] = "Build one isolated native static candidate; no motion or slicing."
         return await self._save(d)
+
+    async def _validate_basis(self, d: dict[str, Any], basis: ModelBasis) -> None:
+        recipe = self._recipe(d)
+        if recipe.source_catalog is not None:
+            if basis.native_source is None:
+                raise ModelWorkflowError("registered recipe requires a native source binding")
+            await recipe.source_catalog.validate(basis.native_source)
+        elif basis.native_source is not None:
+            raise ModelWorkflowError("recipe does not accept a native source binding")
+        recipe.validate_basis(basis, d["sources"])
 
     @staticmethod
     def _artifact(d: dict[str, Any]) -> ModelArtifact:
@@ -260,8 +244,13 @@ class ModelWorkflowService:
             tuple(b["unknowns"]),
             b["intended_use"],
             b["material_status"],
+            ModelSourceReference(
+                **{**b["native_source"], "roles": tuple(b["native_source"]["roles"])}
+            )
+            if b.get("native_source") is not None
+            else None,
         )
-        self._recipe(d).validate_basis(basis, d["sources"])
+        await self._validate_basis(d, basis)
         d["stage"] = "building"
         d = await self._save(d)
         # Persist BEFORE dispatch. Interruption never silently retries or manufactures an accepted result.

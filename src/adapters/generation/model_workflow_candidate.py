@@ -53,10 +53,13 @@ class NativeModelCandidate:
     async def build(self, basis: ModelBasis, workflow_id: str) -> ModelArtifact:
         return await run_to_completion(self._build(basis, workflow_id))
 
+    async def _parameters(self, basis: ModelBasis) -> dict[str, Any]:
+        return {f.name: f.value_mm for f in basis.facts}
+
     async def _build(self, basis: ModelBasis, ident: str) -> ModelArtifact:
         async with self._lease.hold("model-workflow"):
             folder = self._directory(ident)
-            values = {f.name: f.value_mm for f in basis.facts}
+            values = await self._parameters(basis)
             source_sha = hashlib.sha256(
                 json.dumps(asdict(basis), sort_keys=True).encode()
             ).hexdigest()
@@ -131,7 +134,7 @@ execute({str(folder)!r}, {values!r}, {source_sha!r}, _native_program_sha256)
             raise ModelWorkflowError("evidence source or restoration mismatch")
         return data
 
-    def _check_geometry(self, artifact: ModelArtifact, values: dict[str, float]) -> None:
+    def _check_geometry(self, artifact: ModelArtifact, values: dict[str, Any]) -> None:
         proof = self._read(artifact)
         if set(proof["surfaces"]) != {"holder", "bearing_reference"}:
             raise ModelWorkflowError("native part identity set changed")

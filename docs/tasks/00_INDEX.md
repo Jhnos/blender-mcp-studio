@@ -6,7 +6,7 @@ Read this file first after a new conversation, compaction, or terminal restart.
 
 - **工程任務**　[16｜雙探頭工作站](16_lab-station.md#hand-off)。正式列印來源由[模型清單](../../models/lab-station/model-spec.json)選定，[操作與列印](16_lab-station.md#ec78-r4-操作與列印)提供入口。
 - **目前候選**　[DST r12](../verification/lab-station/24-dst-end-audit.md)有單件與首格冷工具的數位靜態證據。整機熱裝反例仍失敗，裸件預埋列為工法方向。溫度端、共用件及先前候選的收據見任務交接。
-- **下一步**　依[治具設計輸入](../verification/lab-station/25-insert-fixture-basis.md)，先完成來源 artifact／SHA／角色／基準契約與解析 port，再註冊治具原生適配器，取得相同候選的原生與獨立審查證據。現有版本化配方註冊屬共用軟體基礎。
+- **下一步**　[兩款定位治具與同版靜態量測](../../tmp/EC78-DST-r12-定位治具/README.md)已由正式 MCP 生成。依[設計輸入](../verification/lab-station/25-insert-fixture-basis.md)核對實際熱工具與行程、首次開檔操作及實體工法。r12 三孔參考包絡對兩治具的交集皆為零，六筆微量交集已定位於三孔入口面。
 - **並行設計輸入與驗收**　按[未知責任表](../verification/lab-station/21-unknowns-and-owners.md)收斂 U01–U06／U14 的容器、探頭、LCD、材料與載荷，安排 U18 實體測試。實印、免修裝配、保持力及載重仍待驗。
 - **共用工作流**　新模型先走[共用建模流程](../engineering/model-building-workflow.md)。非 EC78 杯座[試點](../verification/model-workflow-pilot/results.md)已有數位單件與靜態審查，首次 GUI／無作者試用待驗。
 

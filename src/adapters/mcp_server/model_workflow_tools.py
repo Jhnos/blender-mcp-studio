@@ -11,8 +11,8 @@ from fastmcp.utilities.types import Image
 from mcp.types import TextContent
 from pydantic import Field
 
+from src.adapters.model_workflow_input import ModelBasisInput
 from src.core.domain.model_workflow import (
-    ModelBasis,
     ModelWorkflowError,
     ResearchSource,
     ReviewSubmission,
@@ -32,7 +32,7 @@ def register_model_workflow_tools(mcp: FastMCP, service: ModelWorkflowService) -
 
     @mcp.tool()
     async def start_model_workflow(recipe: str, brief: str) -> dict[str, Any]:
-        """Start a source-first digital-static workflow. Only registered bearing-cup is supported.
+        """Start a source-first digital-static workflow. Select a registered recipe such as bearing-cup or insert-support-nest.
 
         Read project skills; consult manufacturer, industry, GitHub reuse and repo before
         recording research. No arbitrary script, motion or slicing is accepted.
@@ -53,7 +53,7 @@ def register_model_workflow_tools(mcp: FastMCP, service: ModelWorkflowService) -
 
     @mcp.tool()
     async def record_model_basis(
-        workflow_id: str, expected_revision: Revision, basis: ModelBasis
+        workflow_id: str, expected_revision: Revision, basis: ModelBasisInput
     ) -> dict[str, Any]:
         """Seal source-linked dimensions, explicit design choices and unresolved physical unknowns."""
         return await invoke("basis", workflow_id, expected_revision, basis)

@@ -5,11 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-from src.core.domain.exceptions import DomainError
-
-
-class ModelWorkflowError(DomainError):
-    """A workflow precondition, identity or review contract was not satisfied."""
+from src.core.domain.exceptions import ModelWorkflowError as ModelWorkflowError
+from src.core.domain.model_source import ModelSourceReference
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,6 +33,7 @@ class ModelBasis:
     unknowns: tuple[str, ...]
     intended_use: str
     material_status: str
+    native_source: ModelSourceReference | None = None
 
 
 @dataclass(frozen=True, slots=True)

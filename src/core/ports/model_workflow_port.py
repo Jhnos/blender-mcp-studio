@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
+from src.core.domain.model_source import ModelSourceReference
 from src.core.domain.model_workflow import ModelArtifact, ModelBasis, WorkflowRecord
 
 
@@ -17,3 +18,7 @@ class ModelCandidatePort(Protocol):
     async def build(self, basis: ModelBasis, workflow_id: str) -> ModelArtifact: ...
     async def evidence(self, artifact: ModelArtifact) -> dict[str, object]: ...
     async def image(self, artifact: ModelArtifact, name: str) -> bytes: ...
+
+
+class ModelSourceCatalogPort(Protocol):
+    async def validate(self, reference: ModelSourceReference) -> None: ...

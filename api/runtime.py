@@ -170,12 +170,19 @@ def build_runtime(env_file: Path | None = None) -> AppRuntime:
         limits=tools.import_limits,
         artifacts=artifacts,
     )
+    from src.adapters.artifacts.model_source_catalog import FileModelSourceCatalog
+    from src.adapters.generation.insert_support_candidate import InsertSupportCandidate
     from src.adapters.generation.model_workflow_candidate import NativeModelCandidate
     from src.adapters.jobs.sqlite_model_workflow import SQLiteModelWorkflowStore
 
+    source_catalog = FileModelSourceCatalog(
+        tools.design_runs_dir / "model-sources", approved_roots=tools.artifact_roots
+    )
+    nest = InsertSupportCandidate(blender, lease, authority, tools.design_runs_dir, source_catalog)
     model_workflows = ModelWorkflowService(
         SQLiteModelWorkflowStore(tools.design_jobs_db),
         NativeModelCandidate(blender, lease, authority, tools.design_runs_dir),
+        recipes={"insert-support-nest": nest.registration()},
     )
     return AppRuntime(
         blender=blender,
