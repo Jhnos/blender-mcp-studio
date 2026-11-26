@@ -1,0 +1,30 @@
+{
+  "source_sha256": "fcd7eae61ef53caef1e378325ded7988cb0880da8ff686aba3d218f2fbf103a1",
+  "frame": 1,
+  "E_reference_MPa": 1000,
+  "poisson_reference": 0.3,
+  "load_N": -1,
+  "max_tet_volume_mm3": [
+    8,
+    2,
+    0.5,
+    0.25,
+    0.125
+  ],
+  "force_balance_N": 0.0001,
+  "benchmark_tip_relative_error_max": 0.05,
+  "successive_displacement_relative_change_max": 0.05,
+  "successive_band_stress_relative_change_max": 0.1,
+  "M5_axis_yz_mm": {
+    "EC78-DST-044": [
+      44.56302634,
+      5.25481014
+    ],
+    "EC78-TRI-036": [
+      34.2459753,
+      15.7743618
+    ]
+  },
+  "surfaces_sha256": "eaa1577c549f84d7ec6995d894403220352f4ddf8e79b6c6b97d5ec341a05342",
+  "moment_balance_Nmm": 0.001
+}
