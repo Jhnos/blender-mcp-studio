@@ -1,0 +1,33 @@
+{
+  "formal_sha256": "3a14d770b467f13fe221900aa04ddb9a648b47ccf1e927b10ed0b27011b4597d",
+  "candidate_sha256": "2eba786b04aeb5094b5ee6e61f3e9da35f960bd9f405cf9e94afe562fed361dc",
+  "assemblies": {
+    "DST": [
+      "REF_Capillary_Offset_Neck",
+      "REF_Capillary_Raised_Sleeve",
+      "S_capillary_clamp_0_bolt",
+      "S_capillary_clamp_0_nut",
+      "S_capillary_clamp_1_bolt",
+      "S_capillary_clamp_1_nut",
+      "S_capillary_clamp_cap",
+      "S_capillary_clamp_liner_0",
+      "S_capillary_clamp_liner_1",
+      "S_capillary_probe_0",
+      "V87_cap_cartridge",
+      "V87_cap_fixed_socket"
+    ],
+    "three-probe": [
+      "EC81_REF_EC_probe",
+      "S_pH_temp_probe_-7",
+      "S_pH_temp_probe_7",
+      "V85_EC_liner",
+      "V85_EC_module",
+      "V85_T_liner",
+      "V85_T_module",
+      "V85_pH_liner",
+      "V85_pH_module",
+      "V87_tri_cartridge",
+      "V87_tri_fixed_socket"
+    ]
+  }
+}

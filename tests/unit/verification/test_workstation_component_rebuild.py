@@ -90,3 +90,28 @@ def test_wrist_coverage_rejects_omitted_assembly_with_all_scene_objects_present(
     require_assembly_coverage(expected, rebuilt)
     with pytest.raises(ValueError, match=r"DST: cap, cartridge, socket"):
         require_assembly_coverage(expected, rebuilt - expected["DST"])
+
+
+def test_wrist_fit_covers_nested_probe_and_rejects_a_missing_root() -> None:
+    from scripts.verify.workstation_wrist_fit import cartridge_roles
+
+    parents = {"cartridge": "wrist", "probe": "cartridge", "neck": "probe", "socket": "wrist"}
+    assert cartridge_roles(parents, "cartridge") == ["cartridge", "probe", "neck"]
+    with pytest.raises(ValueError, match="missing cartridge root"):
+        cartridge_roles(parents, "absent")
+
+
+def test_wrist_fit_requires_seating_and_the_unreleased_latch_control() -> None:
+    from scripts.verify.workstation_wrist_fit import TRAVEL_MM, verify_pair
+
+    cartridge = dict.fromkeys(TRAVEL_MM, 0.0)
+    cartridge.update({0.5: 0.12, 1: 0.47, 2: 0.55})
+    other = dict.fromkeys(TRAVEL_MM, 0.0)
+    roles = ["cartridge", "probe"]
+    verify_pair(roles, {"cartridge": cartridge, "probe": other})
+    with pytest.raises(ValueError, match="probe"):
+        verify_pair(roles, {"cartridge": cartridge})
+    with pytest.raises(ValueError, match="0 mm"):
+        verify_pair(roles, {"cartridge": cartridge, "probe": {**other, 0: 0.2}})
+    with pytest.raises(ValueError, match="stop"):
+        verify_pair(roles, {"cartridge": other, "probe": other})
