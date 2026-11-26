@@ -1,0 +1,196 @@
+{
+  "model": "DST三孔熱裝行程.blend",
+  "on_disk_sha256": "ae6535838d0d95b87825dc2a4ba67c39bcfe5233cf86659cef15717fead78232",
+  "modified_before_capture": true,
+  "pid": 1509,
+  "window_count": 1,
+  "final_scene": "A｜過孔軸剖面",
+  "final_frame": 41,
+  "source_directory": "tmp/EC78-DST-M3-stroke/gui-live-FYIgnC",
+  "screenshots": [
+    {
+      "file": "A-cut-F01.png",
+      "scene": "A｜過孔軸剖面",
+      "frame": 1,
+      "z_offset_mm": {
+        "insert": 5.7,
+        "pilot": 35.0
+      },
+      "sha256": "f9fe66ef07afe4fad830452a7a8ede8a9edf923e8898b8276a9f8a5ffccaa6ef"
+    },
+    {
+      "file": "A-cut-F21.png",
+      "scene": "A｜過孔軸剖面",
+      "frame": 21,
+      "z_offset_mm": {
+        "insert": 5.7,
+        "pilot": 5.7
+      },
+      "sha256": "4b969efc3a9cc5dd4fb4b8d47c3150e1b5ef0f1f1e0a381581b198f671ee62f5"
+    },
+    {
+      "file": "A-cut-F41.png",
+      "scene": "A｜過孔軸剖面",
+      "frame": 41,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 0.0
+      },
+      "sha256": "373c0fabb59b941a63eb59708df46044092a9dedf91d17c1fcb0f761f3165c06"
+    },
+    {
+      "file": "A-cut-F71.png",
+      "scene": "A｜過孔軸剖面",
+      "frame": 71,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 5.7
+      },
+      "sha256": "ec41f2468fd7c9133e076f809c415dd2d590813e430117151cde9cc4e9259494"
+    },
+    {
+      "file": "A-cut-F91.png",
+      "scene": "A｜過孔軸剖面",
+      "frame": 91,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 35.0
+      },
+      "sha256": "51d97ca2acdde34774d8a881553c98f85cb12d573500e15aea8a060eb2e8a514"
+    },
+    {
+      "file": "A-full-F41.png",
+      "scene": "A｜完整工具",
+      "frame": 41,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 0.0
+      },
+      "sha256": "744d9e9599b216704fc6330d1e26e1c8659d1f52de3bb9921acd83d27648550f"
+    },
+    {
+      "file": "B-cut-F01.png",
+      "scene": "B｜過孔軸剖面",
+      "frame": 1,
+      "z_offset_mm": {
+        "insert": 5.7,
+        "pilot": 35.0
+      },
+      "sha256": "4908f13a45caf368bc4978ed8b8726ba99915c84fe23e275837eef5ce151234e"
+    },
+    {
+      "file": "B-cut-F21.png",
+      "scene": "B｜過孔軸剖面",
+      "frame": 21,
+      "z_offset_mm": {
+        "insert": 5.7,
+        "pilot": 5.7
+      },
+      "sha256": "ff2158e715591271fc056484d41357e4616ef411d5d781550acd0054b500c0d1"
+    },
+    {
+      "file": "B-cut-F41.png",
+      "scene": "B｜過孔軸剖面",
+      "frame": 41,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 0.0
+      },
+      "sha256": "6727fbc996d4bbbc1358afd0cbc3f20ebdad617024c7f3e35bd52350636e365b"
+    },
+    {
+      "file": "B-cut-F71.png",
+      "scene": "B｜過孔軸剖面",
+      "frame": 71,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 5.7
+      },
+      "sha256": "98dd401f58f048b09c812b472b5af2aaabfe116e1f782c897f768e418cd38e2c"
+    },
+    {
+      "file": "B-cut-F91.png",
+      "scene": "B｜過孔軸剖面",
+      "frame": 91,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 35.0
+      },
+      "sha256": "73878ee523d6057dc2e77c122f00212e4577f7da90b8aac8374d69b67f72ad6a"
+    },
+    {
+      "file": "B-full-F41.png",
+      "scene": "B｜完整工具",
+      "frame": 41,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 0.0
+      },
+      "sha256": "cdd274d70aee473e150513113a42bc4d5ca8a5b47f5925fb1cb41b892fab0024"
+    },
+    {
+      "file": "C-cut-F01.png",
+      "scene": "C｜過孔軸剖面",
+      "frame": 1,
+      "z_offset_mm": {
+        "insert": 5.7,
+        "pilot": 35.0
+      },
+      "sha256": "1b323abe54c460ce6650340b4990944299e7ad7f71ea3e52c9652066b5f13bd6"
+    },
+    {
+      "file": "C-cut-F21.png",
+      "scene": "C｜過孔軸剖面",
+      "frame": 21,
+      "z_offset_mm": {
+        "insert": 5.7,
+        "pilot": 5.7
+      },
+      "sha256": "bd3b5d71ed47c51c319634f8e2a980f9c774830821f9234d22c598063f1c0e6e"
+    },
+    {
+      "file": "C-cut-F41.png",
+      "scene": "C｜過孔軸剖面",
+      "frame": 41,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 0.0
+      },
+      "sha256": "6276bd605278ea931cb67b4a2776174c250a91cdbf65433e6bf467e187c2d57b"
+    },
+    {
+      "file": "C-cut-F71.png",
+      "scene": "C｜過孔軸剖面",
+      "frame": 71,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 5.7
+      },
+      "sha256": "01d431d8227181432c57e6412a0c93398931a81fd835af8f0bf3d86db05dffd2"
+    },
+    {
+      "file": "C-cut-F91.png",
+      "scene": "C｜過孔軸剖面",
+      "frame": 91,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 35.0
+      },
+      "sha256": "b0c15a7acfaf80fbb4168fd3578d5d0ef75fd20be351fbbec118630ce63aae80"
+    },
+    {
+      "file": "C-full-F41.png",
+      "scene": "C｜完整工具",
+      "frame": 41,
+      "z_offset_mm": {
+        "insert": 0.0,
+        "pilot": 0.0
+      },
+      "sha256": "4e991b0bc05813d4c37938aab691cfa4850f36ea530fe674f9d3d0649b937e9b"
+    }
+  ],
+  "overview_sha256": {
+    "key.jpg": "d481d440b982dd0d4d4d03e811eebafe45d72775404458aefff271cc552663cc",
+    "grip.jpg": "9fc48a97f26e88e1e4ef2176cc7f58a830fdb93813efa9d50971177b29dd18c8"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "native_sha": "3a14d770b467f13fe221900aa04ddb9a648b47ccf1e927b10ed0b27011b4597d",
+  "input_sha": "c39491000778d216e7cb4b610ed78db55a92ca49a547eaf652f2fad37eb129ab",
+  "output_sha": "8f59543fb3c20ab4c00c40361a25d761842a3d61bbc812b7071af6bbb127a00f",
+  "scenes": {
+    "4 DST on three-probe seat": {
+      "frame": 1,
+      "count": 11,
+      "ref_matrix_max_abs": {
+        "S_capillary_probe_0": 1.1920928955078125e-07,
+        "REF_Capillary_Offset_Neck": 7.748603820800781e-07,
+        "REF_Capillary_Raised_Sleeve": 7.748603820800781e-07
+      }
+    },
+    "3 three-probe on three-probe seat": {
+      "frame": 1,
+      "count": 10,
+      "ref_matrix_max_abs": {}
+    },
+    "2 three-probe on DST seat": {
+      "frame": 1,
+      "count": 10,
+      "ref_matrix_max_abs": {}
+    },
+    "1 DST on DST seat": {
+      "frame": 1,
+      "count": 11,
+      "ref_matrix_max_abs": {
+        "S_capillary_probe_0": 1.1920928955078125e-07,
+        "REF_Capillary_Offset_Neck": 8.046627044677734e-07,
+        "REF_Capillary_Raised_Sleeve": 8.046627044677734e-07
+      }
+    }
+  },
+  "window": [
+    1509,
+    1,
+    "DST三孔熱裝行程.blend",
+    "A｜過孔軸剖面",
+    41
+  ],
+  "restored": true
+}
