@@ -8,7 +8,7 @@ Read this file first after a new conversation, compaction, or terminal restart.
 - **目前候選**　[DST r12](../verification/lab-station/24-dst-end-audit.md)有單件與首格冷工具的數位靜態證據。整機熱裝反例仍失敗，裸件預埋列為工法方向。溫度端、共用件及先前候選的收據見任務交接。
 - **下一步**　[goot M3 三孔行程與可操作原生檔](../verification/lab-station/26-m3-hot-tool-stroke.md)已完成裸件直線進退及指定握姿的數位檢查。依[實物試片驗證單](../verification/lab-station/27-m3-coupon-test.md)安排材料試片確認齊平熱印、退出帶起與冷卻後抗拔。三孔已開檔的獨立 GUI 試用辨識 9/9 個姿態，錯選後 3 步復原，最後停在 A41。
 - **並行設計輸入與驗收**　按[未知責任表](../verification/lab-station/21-unknowns-and-owners.md)收斂 U01–U06／U14 的容器、探頭、LCD、材料與載荷，安排 U18 實體測試。實印、免修裝配、保持力及載重仍待驗。
-- **共用工作流**　新模型先走[共用建模流程](../engineering/model-building-workflow.md)。非 EC78 杯座[試點](../verification/model-workflow-pilot/results.md)已通過數位單件、靜態審查與[無作者救援的 GUI 試用](../verification/model-workflow-pilot/gui-trial.md)，實物配合與承載待驗。
+- **共用工作流**　EC78 與 Web Inspector 已完成[兩個 Lane A 流程試點](../engineering/pilots.md#採用判定)。新模型先走[共用建模流程](../engineering/model-building-workflow.md)。非 EC78 杯座[試點](../verification/model-workflow-pilot/results.md)已通過數位單件、靜態審查與[無作者救援的 GUI 試用](../verification/model-workflow-pilot/gui-trial.md)，實物配合與承載待驗。
 
 | State | Task | Priority |
 |---|---|---|

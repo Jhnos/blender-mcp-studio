@@ -1,0 +1,84 @@
+{
+  "native_file": "EC78-r4-wrist-fit-review.blend",
+  "native_sha256": "d46538924ca8959983d17e977e5d8c218d6c10a5b67aae460f7ce573ebe7c5ee",
+  "time_zone": "Asia/Taipei",
+  "end": "2026-11-27T07:14:39,467214000+08:00",
+  "elapsed_seconds": 22.643,
+  "action_count": 10,
+  "recovery_steps": [
+    7,
+    8
+  ],
+  "author_assists": 0,
+  "actions": [
+    "2026-11-27T07:14:16,824457000+08:00 01-open click 1558 76",
+    "2026-11-27T07:14:19,328732000+08:00 02-1962 click 1620 188",
+    "2026-11-27T07:14:22,575719000+08:00 03-hover move 721 411",
+    "2026-11-27T07:14:23,302944000+08:00 04-1962-framed key 115",
+    "2026-11-27T07:14:26,005625000+08:00 05-open click 1538 76",
+    "2026-11-27T07:14:28,570342000+08:00 06-wrong click 1590 147",
+    "2026-11-27T07:14:31,347917000+08:00 07-reopen click 1579 76",
+    "2026-11-27T07:14:34,753768000+08:00 08-2320 click 1650 207",
+    "2026-11-27T07:14:37,741924000+08:00 09-open click 1538 76",
+    "2026-11-27T07:14:38,601334000+08:00 10-return click 1590 107"
+  ],
+  "operator_screenshots": {
+    "tmp/wrist-timed-A41/operator/01-open.png": "a8a3c8badc8665df476f8b6208932ce925960c983b8c03e35920c7233b958eef",
+    "tmp/wrist-timed-A41/operator/02-1962.png": "4fb0838b1965d8ce7d27e878efba68e38f574b9542b570ee0027ea678fcc5b1f",
+    "tmp/wrist-timed-A41/operator/03-hover.png": "649c96ccbc6be8c66297b4665a52b5dc84686ca0cca9e97e084f2d4b378267ba",
+    "tmp/wrist-timed-A41/operator/04-1962-framed.png": "07f1df4e6267c8658826b5fda484c572cafdb154a8b44fa17c3bdf50b6e9da80",
+    "tmp/wrist-timed-A41/operator/05-open.png": "7ceab23ef228f1e4606a132568fe0496792c106824af788b3fed2247f406cd58",
+    "tmp/wrist-timed-A41/operator/06-wrong.png": "e5f8469f02150c0940f866fc55aec6fa207fc3ead13e379ab1ffc522bfe9ecc3",
+    "tmp/wrist-timed-A41/operator/07-reopen.png": "1c93bb51214b6256e29ad6da23db2565de2fe5d4c9b816c7a239ef74dd175cfd",
+    "tmp/wrist-timed-A41/operator/08-2320.png": "48d8602651a6a37be6653205c272d3aeb87209a7ccac04f85839308f59659c03",
+    "tmp/wrist-timed-A41/operator/09-open.png": "9f246931687edd4f5389fdad7167e0d30f3945af321ab22227ac4d5608d5f8d1",
+    "tmp/wrist-timed-A41/operator/10-return.png": "908e52c17afec294aa7a5d94347c70187e2fc741f3b3a564667446a901822c76"
+  },
+  "scene_readbacks": [
+    {
+      "epoch": 1795734848.129086,
+      "pid": 1509,
+      "scene": "01 整機操作｜板材箱體",
+      "frame": 1
+    },
+    {
+      "epoch": 1795734859.713963,
+      "pid": 1509,
+      "scene": "06 三探頭腕端剖面｜1962",
+      "frame": 1962
+    },
+    {
+      "epoch": 1795734869.011033,
+      "pid": 1509,
+      "scene": "04 框體與底盤拆裝",
+      "frame": 115
+    },
+    {
+      "epoch": 1795734875.10672,
+      "pid": 1509,
+      "scene": "06 三探頭腕端剖面｜2320",
+      "frame": 2320
+    },
+    {
+      "epoch": 1795734879.0101829,
+      "pid": 1509,
+      "scene": "01 整機操作｜板材箱體",
+      "frame": 1
+    }
+  ],
+  "restoration": {
+    "file": "/Users/bearmacmini/Blender_MCP_drawer/tmp/608-first-open/DST三孔-A41-工作副本.blend",
+    "scene": "A｜過孔軸剖面",
+    "frame": 41,
+    "object_names_match": true,
+    "views_match": true,
+    "pid": 1509,
+    "windows": 1,
+    "original_sha": "a0e70da67124e64f0b1f078920f0d57b78944420c348563265fac215cbd3a048",
+    "seconds": 1.4469478130340576,
+    "pass": true
+  },
+  "restored_screenshot": {
+    "tmp/wrist-timed-A41/A41.png": "13b1bbb8fc8a1fd348402bdd86f29edbd6df04a13794e9c7fd2bd875fb1ef722"
+  }
+}
