@@ -1,0 +1,12 @@
+{
+  "source_sha256": "2462e792c124301950f5f0a233afc82c7debfea3ae21582a32a1f2e3ef370732",
+  "numbered_sha256": "3946f5e90aa98aed6043ea887f605c8c9a93dd0a78c7aeb7d10383e64af464ad",
+  "positions": 181,
+  "geometries": 111,
+  "scene_object_counts": [
+    181,
+    21
+  ],
+  "working_frame": 41,
+  "working_state_preserved": true
+}
