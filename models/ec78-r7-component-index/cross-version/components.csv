@@ -1,0 +1,11 @@
+position_id,name_zh,source_role,r4,r7,r12
+EC78-DST-033,毛細管 C 銷,TE_capillary_C_pin,EC78-G070,EC78-G070,EC78-G070
+EC78-DST-035,毛細管 D 銷,TE_capillary_D_pin,EC78-G071,EC78-G071,EC78-G071
+EC78-DST-044,毛細管腕件,TE_capillary_three_point_wrist,EC78-G076,EC78-G076,EC78-G114
+EC78-DST-045,毛細管卡匣,V87_cap_cartridge,EC78-G077,EC78-G077,EC78-G115
+EC78-DST-046,毛細管固定座,V87_cap_fixed_socket,EC78-G078,EC78-G078,EC78-G116
+EC78-TRI-025,三探頭 C 銷,TE_pH_temp_C_pin,EC78-G070,EC78-G101,EC78-G101
+EC78-TRI-027,三探頭 D 銷,TE_pH_temp_D_pin,EC78-G102,EC78-G102,EC78-G102
+EC78-TRI-036,三探頭腕件,TE_pH_temp_three_point_wrist,EC78-G112,EC78-G104,EC78-G104
+EC78-TRI-043,三探頭卡匣,V87_tri_cartridge,EC78-G110,EC78-G110,EC78-G110
+EC78-TRI-044,三探頭 固定座,V87_tri_fixed_socket,EC78-G113,EC78-G111,EC78-G111
