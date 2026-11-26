@@ -1,0 +1,54 @@
+{
+  "source_sha256": "3a14d770b467f13fe221900aa04ddb9a648b47ccf1e927b10ed0b27011b4597d",
+  "frame": 1,
+  "coordinate_frame": "V87_cap_cartridge local, mm",
+  "sections_y_mm": 0.001,
+  "end_faces": [
+    {
+      "role": "S_capillary_probe_0",
+      "z_mm": -109.50000626980189,
+      "cap_triangles": 46,
+      "end_area_mm2": 28.193658577678374
+    },
+    {
+      "role": "S_capillary_probe_0",
+      "z_mm": -9.499998290104765,
+      "cap_triangles": 46,
+      "end_area_mm2": 28.19365857767837
+    },
+    {
+      "role": "REF_Capillary_Offset_Neck",
+      "z_mm": -9.500008484203562,
+      "cap_triangles": 46,
+      "end_area_mm2": 23.690437298304175
+    },
+    {
+      "role": "REF_Capillary_Offset_Neck",
+      "z_mm": 26.49999881319303,
+      "cap_triangles": 46,
+      "end_area_mm2": 28.193581889742397
+    },
+    {
+      "role": "REF_Capillary_Raised_Sleeve",
+      "z_mm": 18.499991919366778,
+      "cap_triangles": 112,
+      "end_area_mm2": 32.31324394748607
+    },
+    {
+      "role": "REF_Capillary_Raised_Sleeve",
+      "z_mm": 34.69999073464086,
+      "cap_triangles": 112,
+      "end_area_mm2": 32.31324394748607
+    }
+  ],
+  "overlap_mm3": {
+    "S_capillary_probe_0 / REF_Capillary_Offset_Neck": 0.00020114944831968904,
+    "REF_Capillary_Offset_Neck / REF_Capillary_Raised_Sleeve": 0.0,
+    "S_capillary_probe_0 / S_capillary_clamp_liner_0": 0.0,
+    "S_capillary_probe_0 / S_capillary_clamp_liner_1": 0.0
+  },
+  "minimum_in_plane_clearance_mm_at_neck_rings": {
+    "18.5": 0.14659646626995368,
+    "26.5": 0.14659646626826925
+  }
+}
