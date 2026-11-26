@@ -1,0 +1,20 @@
+{
+  "source_sha256": {
+    "r7": "3946f5e90aa98aed6043ea887f605c8c9a93dd0a78c7aeb7d10383e64af464ad",
+    "r4": "3a14d770b467f13fe221900aa04ddb9a648b47ccf1e927b10ed0b27011b4597d",
+    "r12": "182c6ae56e138b410f689bc94e1d776fc18995f49e50a180368060c780a17165"
+  },
+  "numbered_copy_sha256": {
+    "r4": "2e9eb0929ab1c8ad20a8376a331c340d51adfc43470378e222a5684c3819d3db",
+    "r12": "0d0968ddf0b8592fc3b1be64b5d079936bb1e4860f027fafc836e17bc2a22317"
+  },
+  "counts": {
+    "r7": 181,
+    "r4": 128,
+    "r12": 194
+  },
+  "method": "First-frame main-scene evaluated meshes including curves. Compare ordered vertex correspondences and oriented loop triangles modulo cyclic start and face order. Maximum residual after proper rigid transform <= 0.0001 mm. Original version-locked ten IDs retained.",
+  "comparison_scope": "mesh and curve main-scene roles including reference envelopes; r4 has 63 EMPTY, 2 CAMERA excluded; r12 has 1 CAMERA in main and tools in auxiliary scenes excluded",
+  "readback": "all numbered object names, IDs, evaluated local vertex and triangle digests, world matrices checked on native reread",
+  "working_state_preserved": true
+}

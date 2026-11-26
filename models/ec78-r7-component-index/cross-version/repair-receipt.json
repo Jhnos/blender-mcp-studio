@@ -1,0 +1,163 @@
+{
+  "updates": {
+    "EC78-TRI-012": {
+      "source": "r7",
+      "role": "S_pH_temp_tip_bolt",
+      "geometry": "EC78-G096",
+      "parent": "EC78-TRI-036",
+      "max_world_vertex_error_mm": 3.5679373538902008e-06
+    },
+    "EC78-TRI-013": {
+      "source": "r7",
+      "role": "S_pH_temp_tip_knob",
+      "geometry": "EC78-G097",
+      "parent": "EC78-TRI-036",
+      "max_world_vertex_error_mm": 3.802957904586074e-06
+    },
+    "EC78-TRI-014": {
+      "source": "r7",
+      "role": "S_pH_temp_tip_nut",
+      "geometry": "EC78-G098",
+      "parent": "EC78-TRI-036",
+      "max_world_vertex_error_mm": 3.532393309692742e-06
+    },
+    "EC78-TRI-025": {
+      "source": "r7",
+      "role": "TE_pH_temp_C_pin",
+      "geometry": "EC78-G101",
+      "parent": "EC78-TRI-036",
+      "max_world_vertex_error_mm": 8.220897990806513e-06
+    },
+    "EC78-TRI-036": {
+      "source": "r7",
+      "role": "TE_pH_temp_three_point_wrist",
+      "geometry": "EC78-G104",
+      "parent": "V45_pH_temp_wrist_counter",
+      "max_world_vertex_error_mm": 9.781130894129103e-06
+    },
+    "EC78-TRI-044": {
+      "source": "r7",
+      "role": "V87_tri_fixed_socket",
+      "geometry": "EC78-G111",
+      "parent": "EC78-TRI-036",
+      "max_world_vertex_error_mm": 1.0038580831220998e-05
+    },
+    "EC78-DST-007": {
+      "source": "r12",
+      "role": "S_capillary_clamp_0_bolt",
+      "geometry": "EC78-G124",
+      "parent": "EC78-DST-045",
+      "max_world_vertex_error_mm": 8.758270144532867e-06
+    },
+    "EC78-DST-008": {
+      "source": "r12",
+      "role": "DST_M3_heat_insert_0",
+      "geometry": "EC78-G121",
+      "parent": "EC78-DST-045",
+      "max_world_vertex_error_mm": 8.86216386523707e-06
+    },
+    "EC78-DST-009": {
+      "source": "r12",
+      "role": "S_capillary_clamp_1_bolt",
+      "geometry": "EC78-G124",
+      "parent": "EC78-DST-045",
+      "max_world_vertex_error_mm": 8.571542429962746e-06
+    },
+    "EC78-DST-010": {
+      "source": "r12",
+      "role": "DST_M3_heat_insert_1",
+      "geometry": "EC78-G121",
+      "parent": "EC78-DST-045",
+      "max_world_vertex_error_mm": 8.564098234525288e-06
+    },
+    "EC78-DST-011": {
+      "source": "r12",
+      "role": "S_capillary_clamp_cap",
+      "geometry": "EC78-G125",
+      "parent": "EC78-DST-045",
+      "max_world_vertex_error_mm": 8.859357356037454e-06
+    },
+    "EC78-DST-012": {
+      "source": "r12",
+      "role": "S_capillary_clamp_liner_0",
+      "geometry": "EC78-G126",
+      "parent": "EC78-DST-045",
+      "max_world_vertex_error_mm": 8.68342938194908e-06
+    },
+    "EC78-DST-013": {
+      "source": "r12",
+      "role": "S_capillary_clamp_liner_1",
+      "geometry": "EC78-G127",
+      "parent": "EC78-DST-045",
+      "max_world_vertex_error_mm": 8.71033921025626e-06
+    },
+    "EC78-DST-016": {
+      "source": "r12",
+      "role": "S_capillary_probe_0",
+      "geometry": "EC78-G128",
+      "parent": "EC78-DST-045",
+      "max_world_vertex_error_mm": 9.412108080526858e-06
+    },
+    "EC78-DST-020": {
+      "source": "r12",
+      "role": "S_capillary_tip_bolt",
+      "geometry": "EC78-G059",
+      "parent": "EC78-DST-044",
+      "max_world_vertex_error_mm": 5.6043260594898955e-06
+    },
+    "EC78-DST-021": {
+      "source": "r12",
+      "role": "S_capillary_tip_knob",
+      "geometry": "EC78-G129",
+      "parent": "EC78-DST-044",
+      "max_world_vertex_error_mm": 5.576765524356992e-06
+    },
+    "EC78-DST-022": {
+      "source": "r12",
+      "role": "S_capillary_tip_nut",
+      "geometry": "EC78-G061",
+      "parent": "EC78-DST-044",
+      "max_world_vertex_error_mm": 5.506810052504112e-06
+    },
+    "EC78-DST-044": {
+      "source": "r12",
+      "role": "TE_capillary_three_point_wrist",
+      "geometry": "EC78-G114",
+      "parent": "V45_capillary_wrist_counter",
+      "max_world_vertex_error_mm": 1.1824373519586377e-05
+    },
+    "EC78-DST-045": {
+      "source": "r12",
+      "role": "V87_cap_cartridge",
+      "geometry": "EC78-G115",
+      "parent": "EC78-DST-044",
+      "max_world_vertex_error_mm": 8.346507067252381e-06
+    },
+    "EC78-DST-046": {
+      "source": "r12",
+      "role": "V87_cap_fixed_socket",
+      "geometry": "EC78-G116",
+      "parent": "EC78-DST-044",
+      "max_world_vertex_error_mm": 8.304870691761625e-06
+    },
+    "EC78-DST-049": {
+      "source": "r12",
+      "role": "DST_cartridge_M3_heat_insert",
+      "geometry": "EC78-G121",
+      "parent": "EC78-DST-046",
+      "max_world_vertex_error_mm": 8.229631067496493e-06
+    },
+    "EC78-DST-050": {
+      "source": "r12",
+      "role": "DST_cartridge_M3x25_lock",
+      "geometry": "EC78-G122",
+      "parent": "EC78-DST-046",
+      "max_world_vertex_error_mm": 8.400870104963441e-06
+    }
+  },
+  "positions": 130,
+  "retained_r4_parent_bindings": 128,
+  "source_sha256": "2e9eb0929ab1c8ad20a8376a331c340d51adfc43470378e222a5684c3819d3db",
+  "candidate_sha256": "e6c7cccaa10692187c2c00bfc29524fcd9cbfb48c88fdff8539645324f538ae1",
+  "frame": 1
+}

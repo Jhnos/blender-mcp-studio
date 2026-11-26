@@ -1,0 +1,69 @@
+{
+  "frame": 1,
+  "method": "world-space evaluated triangle surface intersections; pair counts, no containment or clearance test",
+  "intersections": {
+    "r4": {
+      "EC78-DST-001 EC78-DST-016": 114
+    },
+    "修訂": {
+      "EC78-TRI-036 EC78-TRI-044": 750,
+      "EC78-TRI-014 EC78-TRI-036": 135,
+      "EC78-DST-049 EC78-DST-050": 438,
+      "EC78-DST-046 EC78-DST-050": 593,
+      "EC78-DST-009 EC78-DST-010": 515,
+      "EC78-DST-010 EC78-DST-045": 1243,
+      "EC78-DST-007 EC78-DST-008": 499,
+      "EC78-DST-008 EC78-DST-045": 1095,
+      "EC78-DST-007 EC78-DST-011": 588,
+      "EC78-DST-009 EC78-DST-011": 591,
+      "EC78-DST-045 EC78-DST-046": 107,
+      "EC78-DST-044 EC78-DST-046": 1007,
+      "EC78-DST-046 EC78-DST-049": 838,
+      "EC78-DST-021 EC78-DST-046": 1931,
+      "EC78-DST-020 EC78-DST-021": 206,
+      "EC78-DST-001 EC78-DST-016": 362
+    },
+    "r7": {
+      "EC78-TRI-036 EC78-TRI-044": 285,
+      "EC78-TRI-014 EC78-TRI-036": 102,
+      "EC78-DST-001 EC78-DST-016": 114
+    },
+    "r12": {
+      "EC78-TRI-036 EC78-TRI-044": 282,
+      "EC78-TRI-014 EC78-TRI-036": 110,
+      "EC78-DST-046 EC78-DST-050": 550,
+      "EC78-DST-049 EC78-DST-050": 560,
+      "EC78-DST-009 EC78-DST-010": 402,
+      "EC78-DST-010 EC78-DST-045": 1230,
+      "EC78-DST-007 EC78-DST-008": 408,
+      "EC78-DST-008 EC78-DST-045": 1289,
+      "EC78-DST-007 EC78-DST-011": 524,
+      "EC78-DST-009 EC78-DST-011": 553,
+      "EC78-DST-045 EC78-DST-046": 107,
+      "EC78-DST-044 EC78-DST-046": 248,
+      "EC78-DST-022 EC78-DST-044": 227,
+      "EC78-DST-021 EC78-DST-046": 2120,
+      "EC78-DST-046 EC78-DST-049": 840,
+      "EC78-DST-020 EC78-DST-021": 200,
+      "EC78-DST-001 EC78-DST-016": 362
+    }
+  },
+  "new_pairs_relative_to_r4": [
+    "EC78-DST-007 EC78-DST-008",
+    "EC78-DST-007 EC78-DST-011",
+    "EC78-DST-008 EC78-DST-045",
+    "EC78-DST-009 EC78-DST-010",
+    "EC78-DST-009 EC78-DST-011",
+    "EC78-DST-010 EC78-DST-045",
+    "EC78-DST-020 EC78-DST-021",
+    "EC78-DST-021 EC78-DST-046",
+    "EC78-DST-044 EC78-DST-046",
+    "EC78-DST-045 EC78-DST-046",
+    "EC78-DST-046 EC78-DST-049",
+    "EC78-DST-046 EC78-DST-050",
+    "EC78-DST-049 EC78-DST-050",
+    "EC78-TRI-014 EC78-TRI-036",
+    "EC78-TRI-036 EC78-TRI-044"
+  ],
+  "new_pairs_absent_from_both_donors": []
+}

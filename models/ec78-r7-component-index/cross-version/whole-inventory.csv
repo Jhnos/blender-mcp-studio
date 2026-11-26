@@ -1,0 +1,196 @@
+位置號,中文名,r4原角色,r4幾何,r7原角色,r7幾何,r12原角色,r12幾何,r4→r7,r7→r12,r4雙面鄰接異常邊數,r4逐件圖版與格位,r4外觀初篩,r4→r12
+EC78-BOX-001,螢幕背框,LS_FIT_lcd_back,EC78-G001,LS_FIT_lcd_back,EC78-G001,LS_FIT_lcd_back,EC78-G001,沿用,沿用,0,visual-audit/r4-1.jpg 格01,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-002,螢幕前框,LS_FIT_lcd_front,EC78-G002,LS_FIT_lcd_front,EC78-G002,LS_FIT_lcd_front,EC78-G002,沿用,沿用,0,visual-audit/r4-1.jpg 格02,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-003,上蓋,LS_FIT_lid,EC78-G003,LS_FIT_lid,EC78-G003,LS_FIT_lid,EC78-G003,沿用,沿用,0,visual-audit/r4-1.jpg 格03,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-004,樣品托盤,LS_FIT_sample_tray,EC78-G004,LS_FIT_sample_tray,EC78-G004,LS_FIT_sample_tray,EC78-G004,沿用,沿用,0,visual-audit/r4-1.jpg 格04,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-005,集液盤,LS_FIT_spill_dish,EC78-G005,LS_FIT_spill_dish,EC78-G005,LS_FIT_spill_dish,EC78-G005,沿用,沿用,0,visual-audit/r4-1.jpg 格05,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-006,螢幕電路板,LS_REF_lcd_pcb,EC78-G006,LS_REF_lcd_pcb,EC78-G006,LS_REF_lcd_pcb,EC78-G006,沿用,沿用,0,visual-audit/r4-1.jpg 格06,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-007,觸控玻璃,LS_REF_touch_glass,EC78-G007,LS_REF_touch_glass,EC78-G007,LS_REF_touch_glass,EC78-G007,沿用,沿用,0,visual-audit/r4-1.jpg 格07,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-008,M3 右後鉸鏈座 1 底盤 1,,,M3 右後鉸鏈座 1｜後蓋原定位件 底盤 1.001,EC78-G008,M3 右後鉸鏈座 1｜後蓋原定位件 底盤 1.001,EC78-G008,新增,沿用,,,,新增
+EC78-BOX-009,M3 右後鉸鏈座 1 底盤 2,,,M3 右後鉸鏈座 1｜後蓋原定位件 底盤 2.001,EC78-G009,M3 右後鉸鏈座 1｜後蓋原定位件 底盤 2.001,EC78-G009,新增,沿用,,,,新增
+EC78-BOX-010,M3 右後鉸鏈座 1 底盤 3,,,M3 右後鉸鏈座 1｜後蓋原定位件 底盤 3.001,EC78-G010,M3 右後鉸鏈座 1｜後蓋原定位件 底盤 3.001,EC78-G010,新增,沿用,,,,新增
+EC78-BOX-011,M3 右後鉸鏈座 2 底盤 1,,,M3 右後鉸鏈座 2｜後蓋原定位件 底盤 1.001,EC78-G008,M3 右後鉸鏈座 2｜後蓋原定位件 底盤 1.001,EC78-G008,新增,沿用,,,,新增
+EC78-BOX-012,M3 右後鉸鏈座 2 底盤 2,,,M3 右後鉸鏈座 2｜後蓋原定位件 底盤 2.001,EC78-G009,M3 右後鉸鏈座 2｜後蓋原定位件 底盤 2.001,EC78-G009,新增,沿用,,,,新增
+EC78-BOX-013,M3 右後鉸鏈座 2 底盤 3,,,M3 右後鉸鏈座 2｜後蓋原定位件 底盤 3.001,EC78-G010,M3 右後鉸鏈座 2｜後蓋原定位件 底盤 3.001,EC78-G010,新增,沿用,,,,新增
+EC78-BOX-014,M3 左後鉸鏈座 1 底盤 1,,,M3 左後鉸鏈座 1｜後蓋原定位件 底盤 1.001,EC78-G008,M3 左後鉸鏈座 1｜後蓋原定位件 底盤 1.001,EC78-G008,新增,沿用,,,,新增
+EC78-BOX-015,M3 左後鉸鏈座 1 底盤 2,,,M3 左後鉸鏈座 1｜後蓋原定位件 底盤 2.001,EC78-G009,M3 左後鉸鏈座 1｜後蓋原定位件 底盤 2.001,EC78-G009,新增,沿用,,,,新增
+EC78-BOX-016,M3 左後鉸鏈座 1 底盤 3,,,M3 左後鉸鏈座 1｜後蓋原定位件 底盤 3.001,EC78-G010,M3 左後鉸鏈座 1｜後蓋原定位件 底盤 3.001,EC78-G010,新增,沿用,,,,新增
+EC78-BOX-017,M3 左後鉸鏈座 2 底盤 1,,,M3 左後鉸鏈座 2｜後蓋原定位件 底盤 1.001,EC78-G008,M3 左後鉸鏈座 2｜後蓋原定位件 底盤 1.001,EC78-G008,新增,沿用,,,,新增
+EC78-BOX-018,M3 左後鉸鏈座 2 底盤 2,,,M3 左後鉸鏈座 2｜後蓋原定位件 底盤 2.001,EC78-G009,M3 左後鉸鏈座 2｜後蓋原定位件 底盤 2.001,EC78-G009,新增,沿用,,,,新增
+EC78-BOX-019,M3 左後鉸鏈座 2 底盤 3,,,M3 左後鉸鏈座 2｜後蓋原定位件 底盤 3.001,EC78-G010,M3 左後鉸鏈座 2｜後蓋原定位件 底盤 3.001,EC78-G010,新增,沿用,,,,新增
+EC78-BOX-020,M3 螺桿 右前下,,,M3 螺桿 右前下,EC78-G011,M3 螺桿 右前下,EC78-G011,新增,沿用,,,,新增
+EC78-BOX-021,M3 螺桿 右後下,,,M3 螺桿 右後下,EC78-G011,M3 螺桿 右後下,EC78-G011,新增,沿用,,,,新增
+EC78-BOX-022,M3 螺桿 左前下,,,M3 螺桿 左前下,EC78-G011,M3 螺桿 左前下,EC78-G011,新增,沿用,,,,新增
+EC78-BOX-023,M3 螺桿 左後下,,,M3 螺桿 左後下,EC78-G011,M3 螺桿 左後下,EC78-G011,新增,沿用,,,,新增
+EC78-BOX-024,後蓋 -101 M3 螺帽,RH_-101_M3_nut,EC78-G012,RH_-101_M3_nut,EC78-G012,RH_-101_M3_nut,EC78-G012,沿用,沿用,0,visual-audit/r4-1.jpg 格08,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-025,後蓋 -101 M3 螺絲,RH_-101_M3_screw,EC78-G013,RH_-101_M3_screw,EC78-G013,RH_-101_M3_screw,EC78-G013,沿用,沿用,0,visual-audit/r4-1.jpg 格09,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-026,後蓋 -101 手旋鈕,RH_-101_thumb_knob,EC78-G014,RH_-101_thumb_knob,EC78-G014,RH_-101_thumb_knob,EC78-G014,沿用,沿用,0,visual-audit/r4-1.jpg 格10,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-027,後蓋 -75 扣片,RH_-75_clip,EC78-G015,RH_-75_clip,EC78-G015,RH_-75_clip,EC78-G015,沿用,沿用,0,visual-audit/r4-1.jpg 格11,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-028,後蓋 -75 銷,RH_-75_pin,EC78-G016,RH_-75_pin,EC78-G016,RH_-75_pin,EC78-G016,沿用,沿用,0,visual-audit/r4-1.jpg 格12,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-029,後蓋 101 M3 螺帽,RH_101_M3_nut,EC78-G012,RH_101_M3_nut,EC78-G012,RH_101_M3_nut,EC78-G012,沿用,沿用,0,visual-audit/r4-1.jpg 格13,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-030,後蓋 101 M3 螺絲,RH_101_M3_screw,EC78-G013,RH_101_M3_screw,EC78-G013,RH_101_M3_screw,EC78-G013,沿用,沿用,0,visual-audit/r4-1.jpg 格14,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-031,後蓋 101 手旋鈕,RH_101_thumb_knob,EC78-G014,RH_101_thumb_knob,EC78-G014,RH_101_thumb_knob,EC78-G014,沿用,沿用,0,visual-audit/r4-1.jpg 格15,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-032,後蓋 75 扣片,RH_75_clip,EC78-G015,RH_75_clip,EC78-G015,RH_75_clip,EC78-G015,沿用,沿用,0,visual-audit/r4-1.jpg 格16,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-033,後蓋 75 銷,RH_75_pin,EC78-G017,RH_75_pin,EC78-G017,RH_75_pin,EC78-G017,沿用,沿用,0,visual-audit/r4-2.jpg 格01,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-034,後蓋,RH_rear_cover,EC78-G018,RH_rear_cover,EC78-G018,RH_rear_cover,EC78-G018,沿用,沿用,0,visual-audit/r4-2.jpg 格02,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-035,螢幕 螺栓 -1,S_SCREEN_bolt_-1,EC78-G019,S_SCREEN_bolt_-1,EC78-G019,S_SCREEN_bolt_-1,EC78-G019,沿用,沿用,0,visual-audit/r4-2.jpg 格03,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-036,螢幕 螺栓 1,S_SCREEN_bolt_1,EC78-G020,S_SCREEN_bolt_1,EC78-G020,S_SCREEN_bolt_1,EC78-G020,沿用,沿用,0,visual-audit/r4-2.jpg 格04,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-037,螢幕 螺帽 -1,S_SCREEN_nut_-1,EC78-G021,S_SCREEN_nut_-1,EC78-G021,S_SCREEN_nut_-1,EC78-G021,沿用,沿用,0,visual-audit/r4-2.jpg 格05,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-038,螢幕 螺帽 1,S_SCREEN_nut_1,EC78-G022,S_SCREEN_nut_1,EC78-G022,S_SCREEN_nut_1,EC78-G022,沿用,沿用,0,visual-audit/r4-2.jpg 格06,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-BOX-039,電源開關 空間量規,TE_power_switch_REVIEW_ENVELOPE,EC78-G023,TE_power_switch_REVIEW_ENVELOPE,EC78-G023,TE_power_switch_REVIEW_ENVELOPE,EC78-G023,沿用,沿用,0,visual-audit/r4-2.jpg 格07,參考包絡；物件位置可辨識,沿用
+EC78-BOX-040,上框與前後結構,,,上框與前後結構,EC78-G024,上框與前後結構,EC78-G024,新增,沿用,,,,新增
+EC78-BOX-041,側板熱熔埋母 右上 L 角材 Y-58,,,側板熱熔埋母 右上 L 角材 Y-58,EC78-G025,側板熱熔埋母 右上 L 角材 Y-58,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-042,側板熱熔埋母 右上 L 角材 Y53,,,側板熱熔埋母 右上 L 角材 Y53,EC78-G025,側板熱熔埋母 右上 L 角材 Y53,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-043,側板熱熔埋母 右下 L 角材 Y-58,,,側板熱熔埋母 右下 L 角材 Y-58,EC78-G025,側板熱熔埋母 右下 L 角材 Y-58,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-044,側板熱熔埋母 右下 L 角材 Y53,,,側板熱熔埋母 右下 L 角材 Y53,EC78-G025,側板熱熔埋母 右下 L 角材 Y53,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-045,側板熱熔埋母 左上 L 角材 Y-58,,,側板熱熔埋母 左上 L 角材 Y-58,EC78-G025,側板熱熔埋母 左上 L 角材 Y-58,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-046,側板熱熔埋母 左上 L 角材 Y53,,,側板熱熔埋母 左上 L 角材 Y53,EC78-G025,側板熱熔埋母 左上 L 角材 Y53,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-047,側板熱熔埋母 左下 L 角材 Y-58,,,側板熱熔埋母 左下 L 角材 Y-58,EC78-G025,側板熱熔埋母 左下 L 角材 Y-58,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-048,側板熱熔埋母 左下 L 角材 Y53,,,側板熱熔埋母 左下 L 角材 Y53,EC78-G025,側板熱熔埋母 左下 L 角材 Y53,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-049,右上 L 角材,,,右上 L 角材,EC78-G026,右上 L 角材,EC78-G026,新增,沿用,,,,新增
+EC78-BOX-050,右上 側板 M3 -58,,,右上 側板 M3 -58,EC78-G027,右上 側板 M3 -58,EC78-G027,新增,沿用,,,,新增
+EC78-BOX-051,右上 側板 M3 53,,,右上 側板 M3 53,EC78-G027,右上 側板 M3 53,EC78-G027,新增,沿用,,,,新增
+EC78-BOX-052,右上 角材 M3 -45,,,右上 角材 M3 -45,EC78-G028,右上 角材 M3 -45,EC78-G028,新增,沿用,,,,新增
+EC78-BOX-053,右上 角材 M3 49,,,右上 角材 M3 49,EC78-G028,右上 角材 M3 49,EC78-G028,新增,沿用,,,,新增
+EC78-BOX-054,右下 L 角材,,,右下 L 角材,EC78-G029,右下 L 角材,EC78-G029,新增,沿用,,,,新增
+EC78-BOX-055,右下 側板 M3 -58,,,右下 側板 M3 -58,EC78-G027,右下 側板 M3 -58,EC78-G027,新增,沿用,,,,新增
+EC78-BOX-056,右下 側板 M3 53,,,右下 側板 M3 53,EC78-G027,右下 側板 M3 53,EC78-G027,新增,沿用,,,,新增
+EC78-BOX-057,右下 角材 M3 -45,,,右下 角材 M3 -45,EC78-G030,右下 角材 M3 -45,EC78-G030,新增,沿用,,,,新增
+EC78-BOX-058,右下 角材 M3 49,,,右下 角材 M3 49,EC78-G030,右下 角材 M3 49,EC78-G030,新增,沿用,,,,新增
+EC78-BOX-059,右側板 138.5 × 51.5 × 3,,,右側板 138.5 × 51.5 × 3,EC78-G031,右側板 138.5 × 51.5 × 3,EC78-G031,新增,沿用,,,,新增
+EC78-BOX-060,右後鉸鏈座 1,,,右後鉸鏈座 1｜後蓋原定位件.001,EC78-G032,右後鉸鏈座 1｜後蓋原定位件.001,EC78-G032,新增,沿用,,,,新增
+EC78-BOX-061,右後鉸鏈座 2,,,右後鉸鏈座 2｜後蓋原定位件.001,EC78-G033,右後鉸鏈座 2｜後蓋原定位件.001,EC78-G033,新增,沿用,,,,新增
+EC78-BOX-062,左上 L 角材,,,左上 L 角材,EC78-G034,左上 L 角材,EC78-G034,新增,沿用,,,,新增
+EC78-BOX-063,左上 側板 M3 -58,,,左上 側板 M3 -58,EC78-G035,左上 側板 M3 -58,EC78-G035,新增,沿用,,,,新增
+EC78-BOX-064,左上 側板 M3 53,,,左上 側板 M3 53,EC78-G035,左上 側板 M3 53,EC78-G035,新增,沿用,,,,新增
+EC78-BOX-065,左上 角材 M3 -45,,,左上 角材 M3 -45,EC78-G028,左上 角材 M3 -45,EC78-G028,新增,沿用,,,,新增
+EC78-BOX-066,左上 角材 M3 49,,,左上 角材 M3 49,EC78-G028,左上 角材 M3 49,EC78-G028,新增,沿用,,,,新增
+EC78-BOX-067,左下 L 角材,,,左下 L 角材,EC78-G036,左下 L 角材,EC78-G036,新增,沿用,,,,新增
+EC78-BOX-068,左下 側板 M3 -58,,,左下 側板 M3 -58,EC78-G035,左下 側板 M3 -58,EC78-G035,新增,沿用,,,,新增
+EC78-BOX-069,左下 側板 M3 53,,,左下 側板 M3 53,EC78-G035,左下 側板 M3 53,EC78-G035,新增,沿用,,,,新增
+EC78-BOX-070,左下 角材 M3 -45,,,左下 角材 M3 -45,EC78-G030,左下 角材 M3 -45,EC78-G030,新增,沿用,,,,新增
+EC78-BOX-071,左下 角材 M3 49,,,左下 角材 M3 49,EC78-G030,左下 角材 M3 49,EC78-G030,新增,沿用,,,,新增
+EC78-BOX-072,左側板 138.5 × 51.5 × 3,,,左側板 138.5 × 51.5 × 3,EC78-G037,左側板 138.5 × 51.5 × 3,EC78-G037,新增,沿用,,,,新增
+EC78-BOX-073,左後鉸鏈座 1,,,左後鉸鏈座 1｜後蓋原定位件.001,EC78-G038,左後鉸鏈座 1｜後蓋原定位件.001,EC78-G038,新增,沿用,,,,新增
+EC78-BOX-074,左後鉸鏈座 2,,,左後鉸鏈座 2｜後蓋原定位件.001,EC78-G039,左後鉸鏈座 2｜後蓋原定位件.001,EC78-G039,新增,沿用,,,,新增
+EC78-BOX-075,底盤與原內部安裝柱,LS_FIT_chassis,EC78-G117,底盤與原內部安裝柱,EC78-G040,底盤與原內部安裝柱,EC78-G040,改件,沿用,0,visual-audit/r4-2.jpg 格08,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-BOX-076,熱熔埋母 M3 X-87 Y-56,,,熱熔埋母 M3 X-87 Y-56,EC78-G025,熱熔埋母 M3 X-87 Y-56,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-077,熱熔埋母 M3 X-87 Y49,,,熱熔埋母 M3 X-87 Y49,EC78-G025,熱熔埋母 M3 X-87 Y49,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-078,熱熔埋母 M3 X87 Y-56,,,熱熔埋母 M3 X87 Y-56,EC78-G025,熱熔埋母 M3 X87 Y-56,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-079,熱熔埋母 M3 X87 Y49,,,熱熔埋母 M3 X87 Y49,EC78-G025,熱熔埋母 M3 X87 Y49,EC78-G025,新增,沿用,,,,新增
+EC78-BOX-080,端子預留空間,LS_REF_terminal_allowance,EC78-G118,,,,,移除,—,0,visual-audit/r4-2.jpg 格09,參考包絡；物件位置可辨識,移除
+EC78-BOX-081,共杯 ID70 參考,LS_REF_vessel_250ml_ENVELOPE,EC78-G119,,,REF_shared_cup_ID70,EC78-G123,移除,新增,0,visual-audit/r4-2.jpg 格10,參考包絡；物件位置可辨識,改件
+EC78-DST-001,毛細管偏置頸,REF_Capillary_Offset_Neck,EC78-G041,REF_Capillary_Offset_Neck,EC78-G041,REF_Capillary_Offset_Neck,EC78-G041,沿用,沿用,0,visual-audit/r4-2.jpg 格11,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-002,毛細管加高套筒,REF_Capillary_Raised_Sleeve,EC78-G042,REF_Capillary_Raised_Sleeve,EC78-G042,REF_Capillary_Raised_Sleeve,EC78-G042,沿用,沿用,0,visual-audit/r4-2.jpg 格12,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-003,KQ2E06 00A1 本體,REF_KQ2E06_00A1_body,EC78-G043,REF_KQ2E06_00A1_body,EC78-G043,REF_KQ2E06_00A1_body,EC78-G043,沿用,沿用,0,visual-audit/r4-2.jpg 格13,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-004,KQ2E06 00A1 內側 螺帽,REF_KQ2E06_00A1_inside_nut,EC78-G044,REF_KQ2E06_00A1_inside_nut,EC78-G044,REF_KQ2E06_00A1_inside_nut,EC78-G044,沿用,沿用,0,visual-audit/r4-2.jpg 格14,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-005,KQ2E06 00A1 外側 螺帽,REF_KQ2E06_00A1_outside_nut,EC78-G044,REF_KQ2E06_00A1_outside_nut,EC78-G044,REF_KQ2E06_00A1_outside_nut,EC78-G044,沿用,沿用,0,visual-audit/r4-2.jpg 格15,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-006,毛細管 基座,S_capillary_base,EC78-G045,S_capillary_base,EC78-G045,S_capillary_base,EC78-G045,沿用,沿用,0,visual-audit/r4-2.jpg 格16,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-007,毛細管 夾具 0 螺栓,S_capillary_clamp_0_bolt,EC78-G046,S_capillary_clamp_0_bolt,EC78-G046,S_capillary_clamp_0_bolt,EC78-G124,沿用,改件,0,visual-audit/r4-3.jpg 格01,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-008,毛細管夾具 0 熱熔埋母,S_capillary_clamp_0_nut,EC78-G047,S_capillary_clamp_0_nut,EC78-G047,DST_M3_heat_insert_0,EC78-G121,沿用,改件,0,visual-audit/r4-3.jpg 格02,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-009,毛細管 夾具 1 螺栓,S_capillary_clamp_1_bolt,EC78-G048,S_capillary_clamp_1_bolt,EC78-G048,S_capillary_clamp_1_bolt,EC78-G124,沿用,改件,0,visual-audit/r4-3.jpg 格03,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-010,毛細管夾具 1 熱熔埋母,S_capillary_clamp_1_nut,EC78-G049,S_capillary_clamp_1_nut,EC78-G049,DST_M3_heat_insert_1,EC78-G121,沿用,改件,0,visual-audit/r4-3.jpg 格04,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-011,毛細管 夾具 壓蓋,S_capillary_clamp_cap,EC78-G050,S_capillary_clamp_cap,EC78-G050,S_capillary_clamp_cap,EC78-G125,沿用,改件,0,visual-audit/r4-3.jpg 格05,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-012,毛細管 夾具 襯套 0,S_capillary_clamp_liner_0,EC78-G051,S_capillary_clamp_liner_0,EC78-G051,S_capillary_clamp_liner_0,EC78-G126,沿用,改件,0,visual-audit/r4-3.jpg 格06,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-013,毛細管 夾具 襯套 1,S_capillary_clamp_liner_1,EC78-G052,S_capillary_clamp_liner_1,EC78-G052,S_capillary_clamp_liner_1,EC78-G127,沿用,改件,0,visual-audit/r4-3.jpg 格07,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-014,毛細管 從動肩軸 扣片,S_capillary_follower_shoulder_clip,EC78-G053,S_capillary_follower_shoulder_clip,EC78-G053,S_capillary_follower_shoulder_clip,EC78-G053,沿用,沿用,0,visual-audit/r4-3.jpg 格08,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-015,毛細管 從動肩軸 銷,S_capillary_follower_shoulder_pin,EC78-G054,S_capillary_follower_shoulder_pin,EC78-G054,S_capillary_follower_shoulder_pin,EC78-G054,沿用,沿用,0,visual-audit/r4-3.jpg 格09,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-016,毛細管 探頭 0,S_capillary_probe_0,EC78-G055,S_capillary_probe_0,EC78-G055,S_capillary_probe_0,EC78-G128,沿用,改件,0,visual-audit/r4-3.jpg 格10,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-017,毛細管 肩部 螺栓,S_capillary_shoulder_bolt,EC78-G056,S_capillary_shoulder_bolt,EC78-G056,S_capillary_shoulder_bolt,EC78-G056,沿用,沿用,0,visual-audit/r4-3.jpg 格11,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-018,毛細管 肩部 旋鈕,S_capillary_shoulder_knob,EC78-G057,S_capillary_shoulder_knob,EC78-G057,S_capillary_shoulder_knob,EC78-G057,沿用,沿用,0,visual-audit/r4-3.jpg 格12,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-019,毛細管 肩部 螺帽,S_capillary_shoulder_nut,EC78-G058,S_capillary_shoulder_nut,EC78-G058,S_capillary_shoulder_nut,EC78-G058,沿用,沿用,0,visual-audit/r4-3.jpg 格13,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-020,毛細管 腕端 螺栓,S_capillary_tip_bolt,EC78-G059,S_capillary_tip_bolt,EC78-G059,S_capillary_tip_bolt,EC78-G059,沿用,沿用,0,visual-audit/r4-3.jpg 格14,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-021,毛細管 腕端 旋鈕,S_capillary_tip_knob,EC78-G060,S_capillary_tip_knob,EC78-G060,S_capillary_tip_knob,EC78-G129,沿用,改件,0,visual-audit/r4-3.jpg 格15,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-022,毛細管 腕端 螺帽,S_capillary_tip_nut,EC78-G061,S_capillary_tip_nut,EC78-G061,S_capillary_tip_nut,EC78-G061,沿用,沿用,0,visual-audit/r4-3.jpg 格16,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-023,毛細管 上段連桿,S_capillary_upper,EC78-G062,S_capillary_upper,EC78-G062,S_capillary_upper,EC78-G062,沿用,沿用,0,visual-audit/r4-4.jpg 格01,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-024,毛細管 上從動連桿,S_capillary_upper_follower,EC78-G062,S_capillary_upper_follower,EC78-G062,S_capillary_upper_follower,EC78-G062,沿用,沿用,0,visual-audit/r4-4.jpg 格02,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-025,毛細管 迴轉 螺栓,S_capillary_yaw_bolt,EC78-G063,S_capillary_yaw_bolt,EC78-G063,S_capillary_yaw_bolt,EC78-G063,沿用,沿用,0,visual-audit/r4-4.jpg 格03,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-026,毛細管 迴轉 螺帽,S_capillary_yaw_nut,EC78-G064,S_capillary_yaw_nut,EC78-G064,S_capillary_yaw_nut,EC78-G064,沿用,沿用,0,visual-audit/r4-4.jpg 格04,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-027,毛細管 A 螺栓,TE_capillary_A_bolt,EC78-G065,TE_capillary_A_bolt,EC78-G065,TE_capillary_A_bolt,EC78-G065,沿用,沿用,0,visual-audit/r4-4.jpg 格05,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-028,毛細管 A 旋鈕,TE_capillary_A_knob,EC78-G066,TE_capillary_A_knob,EC78-G066,TE_capillary_A_knob,EC78-G066,沿用,沿用,0,visual-audit/r4-4.jpg 格06,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-029,毛細管 A 螺帽,TE_capillary_A_nut,EC78-G067,TE_capillary_A_nut,EC78-G067,TE_capillary_A_nut,EC78-G067,沿用,沿用,0,visual-audit/r4-4.jpg 格07,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-030,毛細管 B 扣片,TE_capillary_B_clip,EC78-G068,TE_capillary_B_clip,EC78-G068,TE_capillary_B_clip,EC78-G068,沿用,沿用,0,visual-audit/r4-4.jpg 格08,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-031,毛細管 B 銷,TE_capillary_B_pin,EC78-G069,TE_capillary_B_pin,EC78-G069,TE_capillary_B_pin,EC78-G069,沿用,沿用,0,visual-audit/r4-4.jpg 格09,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-032,毛細管 C 扣片,TE_capillary_C_clip,EC78-G053,TE_capillary_C_clip,EC78-G053,TE_capillary_C_clip,EC78-G053,沿用,沿用,0,visual-audit/r4-4.jpg 格10,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-033,毛細管 C 銷,TE_capillary_C_pin,EC78-G070,TE_capillary_C_pin,EC78-G070,TE_capillary_C_pin,EC78-G070,沿用,沿用,0,visual-audit/r4-4.jpg 格11,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-034,毛細管 D 扣片,TE_capillary_D_clip,EC78-G068,TE_capillary_D_clip,EC78-G068,TE_capillary_D_clip,EC78-G068,沿用,沿用,0,visual-audit/r4-4.jpg 格12,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-035,毛細管 D 銷,TE_capillary_D_pin,EC78-G071,TE_capillary_D_pin,EC78-G071,TE_capillary_D_pin,EC78-G071,沿用,沿用,0,visual-audit/r4-4.jpg 格13,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-036,毛細管 P 螺栓,TE_capillary_P_bolt,EC78-G072,TE_capillary_P_bolt,EC78-G072,TE_capillary_P_bolt,EC78-G072,沿用,沿用,0,visual-audit/r4-4.jpg 格14,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-037,毛細管 P 旋鈕,TE_capillary_P_knob,EC78-G073,TE_capillary_P_knob,EC78-G073,TE_capillary_P_knob,EC78-G073,沿用,沿用,0,visual-audit/r4-4.jpg 格15,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-038,毛細管 P 螺帽,TE_capillary_P_nut,EC78-G074,TE_capillary_P_nut,EC78-G074,TE_capillary_P_nut,EC78-G074,沿用,沿用,0,visual-audit/r4-4.jpg 格16,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-039,毛細管 R 扣片,TE_capillary_R_clip,EC78-G053,TE_capillary_R_clip,EC78-G053,TE_capillary_R_clip,EC78-G053,沿用,沿用,0,visual-audit/r4-5.jpg 格01,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-040,毛細管 R 銷,TE_capillary_R_pin,EC78-G054,TE_capillary_R_pin,EC78-G054,TE_capillary_R_pin,EC78-G054,沿用,沿用,0,visual-audit/r4-5.jpg 格02,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-041,毛細管 下從動連桿,TE_capillary_follower,EC78-G062,TE_capillary_follower,EC78-G062,TE_capillary_follower,EC78-G062,沿用,沿用,0,visual-audit/r4-5.jpg 格03,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-042,毛細管 下段連桿,TE_capillary_lower,EC78-G062,TE_capillary_lower,EC78-G062,TE_capillary_lower,EC78-G062,沿用,沿用,0,visual-audit/r4-5.jpg 格04,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-043,毛細管 肘件,TE_capillary_three_point_elbow,EC78-G075,TE_capillary_three_point_elbow,EC78-G075,TE_capillary_three_point_elbow,EC78-G075,沿用,沿用,0,visual-audit/r4-5.jpg 格05,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-044,毛細管腕件,TE_capillary_three_point_wrist,EC78-G076,TE_capillary_three_point_wrist,EC78-G076,TE_capillary_three_point_wrist,EC78-G114,沿用,改件,0,visual-audit/r4-5.jpg 格06,第三軸座呈鉤形；多向確認，另件修訂,改件
+EC78-DST-045,毛細管卡匣,V87_cap_cartridge,EC78-G077,V87_cap_cartridge,EC78-G077,V87_cap_cartridge,EC78-G115,沿用,改件,0,visual-audit/r4-5.jpg 格07,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-046,毛細管固定座,V87_cap_fixed_socket,EC78-G078,V87_cap_fixed_socket,EC78-G078,V87_cap_fixed_socket,EC78-G116,沿用,改件,0,visual-audit/r4-5.jpg 格08,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-DST-047,毛細管 肘部 定位齒盤,V89_capillary_elbow_keyed_disk,EC78-G079,V89_capillary_elbow_keyed_disk,EC78-G079,V89_capillary_elbow_keyed_disk,EC78-G079,沿用,沿用,0,visual-audit/r4-5.jpg 格09,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-048,毛細管 肩部 定位齒盤,V89_capillary_shoulder_keyed_disk,EC78-G079,V89_capillary_shoulder_keyed_disk,EC78-G079,V89_capillary_shoulder_keyed_disk,EC78-G079,沿用,沿用,0,visual-audit/r4-5.jpg 格10,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-DST-049,卡匣鎖銷埋母,,,,,DST_cartridge_M3_heat_insert,EC78-G121,—,新增,,,,新增
+EC78-DST-050,卡匣鎖銷 M3×25,,,,,DST_cartridge_M3x25_lock,EC78-G122,—,新增,,,,新增
+EC78-RTE-001,毛細管 外露軟管,CANDIDATE_capillary_hose_exposed,EC78-G080,CANDIDATE_capillary_hose_exposed,EC78-G080,CANDIDATE_capillary_hose_exposed,EC78-G080,沿用,沿用,24,visual-audit/r4-5.jpg 格11,管線形；端面開放，僅作路徑參考,沿用
+EC78-RTE-002,線路 EC,CANDIDATE_wire_EC,EC78-G081,CANDIDATE_wire_EC,EC78-G081,CANDIDATE_wire_EC,EC78-G081,沿用,沿用,56,visual-audit/r4-5.jpg 格12,管線形；端面開放，僅作路徑參考,沿用
+EC78-RTE-003,線槽 1,CANDIDATE_wire_channel_1,EC78-G082,CANDIDATE_wire_channel_1,EC78-G082,CANDIDATE_wire_channel_1,EC78-G120,沿用,改件,56,visual-audit/r4-5.jpg 格13,管線形；端面開放，僅作路徑參考,改件
+EC78-RTE-004,線槽 2,CANDIDATE_wire_channel_2,EC78-G083,CANDIDATE_wire_channel_2,EC78-G083,CANDIDATE_wire_channel_2,EC78-G083,沿用,沿用,56,visual-audit/r4-5.jpg 格14,管線形；端面開放，僅作路徑參考,沿用
+EC78-RTE-005,線路 毛細管 下段,LS_ROUTE_capillary_lower,EC78-G084,LS_ROUTE_capillary_lower,EC78-G084,LS_ROUTE_capillary_lower,EC78-G084,沿用,沿用,0,visual-audit/r4-5.jpg 格15,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-RTE-006,線路 毛細管 上段,LS_ROUTE_capillary_upper,EC78-G085,LS_ROUTE_capillary_upper,EC78-G085,LS_ROUTE_capillary_upper,EC78-G085,沿用,沿用,0,visual-audit/r4-5.jpg 格16,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-RTE-007,線路 三探頭 下段,LS_ROUTE_pH_temp_lower,EC78-G086,LS_ROUTE_pH_temp_lower,EC78-G086,LS_ROUTE_pH_temp_lower,EC78-G086,沿用,沿用,0,visual-audit/r4-6.jpg 格01,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-RTE-008,線路 三探頭 上段,LS_ROUTE_pH_temp_upper,EC78-G087,LS_ROUTE_pH_temp_upper,EC78-G087,LS_ROUTE_pH_temp_upper,EC78-G087,沿用,沿用,0,visual-audit/r4-6.jpg 格02,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-001,EC 下段 扣片,CANDIDATE_EC_lower_clip,EC78-G088,CANDIDATE_EC_lower_clip,EC78-G088,CANDIDATE_EC_lower_clip,EC78-G088,沿用,沿用,0,visual-audit/r4-6.jpg 格03,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-002,EC 上段 扣片,CANDIDATE_EC_upper_clip,EC78-G085,CANDIDATE_EC_upper_clip,EC78-G085,CANDIDATE_EC_upper_clip,EC78-G085,沿用,沿用,0,visual-audit/r4-6.jpg 格04,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-003,EC 探頭,EC81_REF_EC_probe,EC78-G089,EC81_REF_EC_probe,EC78-G089,EC81_REF_EC_probe,EC78-G089,沿用,沿用,0,visual-audit/r4-6.jpg 格05,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-004,三探頭 基座,S_pH_temp_base,EC78-G090,S_pH_temp_base,EC78-G090,S_pH_temp_base,EC78-G090,沿用,沿用,0,visual-audit/r4-6.jpg 格06,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-005,三探頭 從動肩軸 扣片,S_pH_temp_follower_shoulder_clip,EC78-G053,S_pH_temp_follower_shoulder_clip,EC78-G053,S_pH_temp_follower_shoulder_clip,EC78-G053,沿用,沿用,0,visual-audit/r4-6.jpg 格07,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-006,三探頭 從動肩軸 銷,S_pH_temp_follower_shoulder_pin,EC78-G054,S_pH_temp_follower_shoulder_pin,EC78-G054,S_pH_temp_follower_shoulder_pin,EC78-G054,沿用,沿用,0,visual-audit/r4-6.jpg 格08,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-007,三探頭 探頭 -7,S_pH_temp_probe_-7,EC78-G091,S_pH_temp_probe_-7,EC78-G091,S_pH_temp_probe_-7,EC78-G091,沿用,沿用,0,visual-audit/r4-6.jpg 格09,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-008,三探頭 探頭 7,S_pH_temp_probe_7,EC78-G092,S_pH_temp_probe_7,EC78-G092,S_pH_temp_probe_7,EC78-G130,沿用,改件,0,visual-audit/r4-6.jpg 格10,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-TRI-009,三探頭 肩部 螺栓,S_pH_temp_shoulder_bolt,EC78-G093,S_pH_temp_shoulder_bolt,EC78-G093,S_pH_temp_shoulder_bolt,EC78-G093,沿用,沿用,0,visual-audit/r4-6.jpg 格11,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-010,三探頭 肩部 旋鈕,S_pH_temp_shoulder_knob,EC78-G094,S_pH_temp_shoulder_knob,EC78-G094,S_pH_temp_shoulder_knob,EC78-G094,沿用,沿用,0,visual-audit/r4-6.jpg 格12,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-011,三探頭 肩部 螺帽,S_pH_temp_shoulder_nut,EC78-G095,S_pH_temp_shoulder_nut,EC78-G095,S_pH_temp_shoulder_nut,EC78-G095,沿用,沿用,0,visual-audit/r4-6.jpg 格13,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-012,三探頭 腕端 螺栓,S_pH_temp_tip_bolt,EC78-G096,S_pH_temp_tip_bolt,EC78-G096,S_pH_temp_tip_bolt,EC78-G096,沿用,沿用,0,visual-audit/r4-6.jpg 格14,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-013,三探頭 腕端 旋鈕,S_pH_temp_tip_knob,EC78-G060,S_pH_temp_tip_knob,EC78-G097,S_pH_temp_tip_knob,EC78-G097,改件,沿用,0,visual-audit/r4-6.jpg 格15,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-TRI-014,三探頭 腕端 螺帽,S_pH_temp_tip_nut,EC78-G098,S_pH_temp_tip_nut,EC78-G098,S_pH_temp_tip_nut,EC78-G098,沿用,沿用,0,visual-audit/r4-6.jpg 格16,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-015,三探頭 上段連桿,S_pH_temp_upper,EC78-G062,S_pH_temp_upper,EC78-G062,S_pH_temp_upper,EC78-G062,沿用,沿用,0,visual-audit/r4-7.jpg 格01,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-016,三探頭 上從動連桿,S_pH_temp_upper_follower,EC78-G062,S_pH_temp_upper_follower,EC78-G062,S_pH_temp_upper_follower,EC78-G062,沿用,沿用,0,visual-audit/r4-7.jpg 格02,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-017,三探頭 迴轉 螺栓,S_pH_temp_yaw_bolt,EC78-G099,S_pH_temp_yaw_bolt,EC78-G099,S_pH_temp_yaw_bolt,EC78-G099,沿用,沿用,0,visual-audit/r4-7.jpg 格03,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-018,三探頭 迴轉 螺帽,S_pH_temp_yaw_nut,EC78-G100,S_pH_temp_yaw_nut,EC78-G100,S_pH_temp_yaw_nut,EC78-G100,沿用,沿用,0,visual-audit/r4-7.jpg 格04,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-019,三探頭 A 螺栓,TE_pH_temp_A_bolt,EC78-G065,TE_pH_temp_A_bolt,EC78-G065,TE_pH_temp_A_bolt,EC78-G065,沿用,沿用,0,visual-audit/r4-7.jpg 格05,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-020,三探頭 A 旋鈕,TE_pH_temp_A_knob,EC78-G066,TE_pH_temp_A_knob,EC78-G066,TE_pH_temp_A_knob,EC78-G066,沿用,沿用,0,visual-audit/r4-7.jpg 格06,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-021,三探頭 A 螺帽,TE_pH_temp_A_nut,EC78-G067,TE_pH_temp_A_nut,EC78-G067,TE_pH_temp_A_nut,EC78-G067,沿用,沿用,0,visual-audit/r4-7.jpg 格07,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-022,三探頭 B 扣片,TE_pH_temp_B_clip,EC78-G068,TE_pH_temp_B_clip,EC78-G068,TE_pH_temp_B_clip,EC78-G068,沿用,沿用,0,visual-audit/r4-7.jpg 格08,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-023,三探頭 B 銷,TE_pH_temp_B_pin,EC78-G069,TE_pH_temp_B_pin,EC78-G069,TE_pH_temp_B_pin,EC78-G069,沿用,沿用,0,visual-audit/r4-7.jpg 格09,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-024,三探頭 C 扣片,TE_pH_temp_C_clip,EC78-G053,TE_pH_temp_C_clip,EC78-G053,TE_pH_temp_C_clip,EC78-G053,沿用,沿用,0,visual-audit/r4-7.jpg 格10,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-025,三探頭 C 銷,TE_pH_temp_C_pin,EC78-G070,TE_pH_temp_C_pin,EC78-G101,TE_pH_temp_C_pin,EC78-G101,改件,沿用,0,visual-audit/r4-7.jpg 格11,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-TRI-026,三探頭 D 扣片,TE_pH_temp_D_clip,EC78-G068,TE_pH_temp_D_clip,EC78-G068,TE_pH_temp_D_clip,EC78-G068,沿用,沿用,0,visual-audit/r4-7.jpg 格12,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-027,三探頭 D 銷,TE_pH_temp_D_pin,EC78-G102,TE_pH_temp_D_pin,EC78-G102,TE_pH_temp_D_pin,EC78-G102,沿用,沿用,0,visual-audit/r4-7.jpg 格13,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-028,三探頭 P 螺栓,TE_pH_temp_P_bolt,EC78-G072,TE_pH_temp_P_bolt,EC78-G072,TE_pH_temp_P_bolt,EC78-G072,沿用,沿用,0,visual-audit/r4-7.jpg 格14,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-029,三探頭 P 旋鈕,TE_pH_temp_P_knob,EC78-G073,TE_pH_temp_P_knob,EC78-G073,TE_pH_temp_P_knob,EC78-G073,沿用,沿用,0,visual-audit/r4-7.jpg 格15,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-030,三探頭 P 螺帽,TE_pH_temp_P_nut,EC78-G074,TE_pH_temp_P_nut,EC78-G074,TE_pH_temp_P_nut,EC78-G074,沿用,沿用,0,visual-audit/r4-7.jpg 格16,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-031,三探頭 R 扣片,TE_pH_temp_R_clip,EC78-G053,TE_pH_temp_R_clip,EC78-G053,TE_pH_temp_R_clip,EC78-G053,沿用,沿用,0,visual-audit/r4-8.jpg 格01,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-032,三探頭 R 銷,TE_pH_temp_R_pin,EC78-G054,TE_pH_temp_R_pin,EC78-G054,TE_pH_temp_R_pin,EC78-G054,沿用,沿用,0,visual-audit/r4-8.jpg 格02,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-033,三探頭 下從動連桿,TE_pH_temp_follower,EC78-G062,TE_pH_temp_follower,EC78-G062,TE_pH_temp_follower,EC78-G062,沿用,沿用,0,visual-audit/r4-8.jpg 格03,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-034,三探頭 下段連桿,TE_pH_temp_lower,EC78-G062,TE_pH_temp_lower,EC78-G062,TE_pH_temp_lower,EC78-G062,沿用,沿用,0,visual-audit/r4-8.jpg 格04,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-035,三探頭 肘件,TE_pH_temp_three_point_elbow,EC78-G103,TE_pH_temp_three_point_elbow,EC78-G103,TE_pH_temp_three_point_elbow,EC78-G103,沿用,沿用,0,visual-audit/r4-8.jpg 格05,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-036,三探頭腕件,TE_pH_temp_three_point_wrist,EC78-G112,TE_pH_temp_three_point_wrist,EC78-G104,TE_pH_temp_three_point_wrist,EC78-G104,改件,沿用,0,visual-audit/r4-8.jpg 格06,第三軸座呈鉤形；多向確認，另件修訂,改件
+EC78-TRI-037,EC 襯套,V85_EC_liner,EC78-G105,V85_EC_liner,EC78-G105,V85_EC_liner,EC78-G105,沿用,沿用,0,visual-audit/r4-8.jpg 格07,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-038,EC 模組,V85_EC_module,EC78-G106,V85_EC_module,EC78-G106,V85_EC_module,EC78-G106,沿用,沿用,0,visual-audit/r4-8.jpg 格08,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-039,溫度襯套,V85_T_liner,EC78-G107,V85_T_liner,EC78-G107,V85_T_liner,EC78-G140,沿用,改件,0,visual-audit/r4-8.jpg 格09,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-TRI-040,溫度模組,V85_T_module,EC78-G108,V85_T_module,EC78-G108,V85_T_module,EC78-G141,沿用,改件,0,visual-audit/r4-8.jpg 格10,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-TRI-041,pH 襯套,V85_pH_liner,EC78-G105,V85_pH_liner,EC78-G105,V85_pH_liner,EC78-G105,沿用,沿用,0,visual-audit/r4-8.jpg 格11,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-042,pH 模組,V85_pH_module,EC78-G109,V85_pH_module,EC78-G109,V85_pH_module,EC78-G109,沿用,沿用,0,visual-audit/r4-8.jpg 格12,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-043,三探頭卡匣,V87_tri_cartridge,EC78-G110,V87_tri_cartridge,EC78-G110,V87_tri_cartridge,EC78-G110,沿用,沿用,0,visual-audit/r4-8.jpg 格13,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-044,三探頭 固定座,V87_tri_fixed_socket,EC78-G113,V87_tri_fixed_socket,EC78-G111,V87_tri_fixed_socket,EC78-G111,改件,沿用,0,visual-audit/r4-8.jpg 格14,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,改件
+EC78-TRI-045,三探頭 肘部 定位齒盤,V89_pH_temp_elbow_keyed_disk,EC78-G079,V89_pH_temp_elbow_keyed_disk,EC78-G079,V89_pH_temp_elbow_keyed_disk,EC78-G079,沿用,沿用,0,visual-audit/r4-8.jpg 格15,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-046,三探頭 肩部 定位齒盤,V89_pH_temp_shoulder_keyed_disk,EC78-G079,V89_pH_temp_shoulder_keyed_disk,EC78-G079,V89_pH_temp_shoulder_keyed_disk,EC78-G079,沿用,沿用,0,visual-audit/r4-8.jpg 格16,單向隔離外觀已檢視；遮蔽面與功能待分項驗證,沿用
+EC78-TRI-047,溫度探頭可調滑座,,,,,T_adjustable_carriage,EC78-G131,—,新增,,,,新增
+EC78-TRI-048,溫度夾緊螺絲 −9.2,,,,,T_clamp_M3x16_-9.2,EC78-G132,—,新增,,,,新增
+EC78-TRI-049,溫度夾緊螺絲 +9.2,,,,,T_clamp_M3x16_9.2,EC78-G132,—,新增,,,,新增
+EC78-TRI-050,溫度夾緊埋母 −9.2,,,,,T_clamp_insert_-9.2,EC78-G133,—,新增,,,,新增
+EC78-TRI-051,溫度夾緊埋母 +9.2,,,,,T_clamp_insert_9.2,EC78-G134,—,新增,,,,新增
+EC78-TRI-052,溫度高度調節埋母,,,,,T_height_M3_insert,EC78-G135,—,新增,,,,新增
+EC78-TRI-053,溫度高度定位銷 M3×20,,,,,T_height_M3x20_pin,EC78-G136,—,新增,,,,新增
+EC78-TRI-054,溫度金屬頭夾蓋,,,,,T_steel_head_clamp_cap,EC78-G137,—,新增,,,,新增
+EC78-TRI-055,溫度頭下襯套,,,,,T_steel_soft_liner_lower,EC78-G138,—,新增,,,,新增
+EC78-TRI-056,溫度頭上襯套,,,,,T_steel_soft_liner_upper,EC78-G139,—,新增,,,,新增
