@@ -96,7 +96,9 @@ function ObjectRow({ obj, dispatch, onChanged, checked, onToggle }: {
   )
 }
 
-function SelectAllCheckbox({ checked, indeterminate, onChange }: {
+function SelectAllCheckbox({ checked, indeterminate, onChange, label, disabled }: {
+  label: string
+  disabled: boolean
   checked: boolean
   indeterminate: boolean
   onChange: () => void
@@ -109,7 +111,8 @@ function SelectAllCheckbox({ checked, indeterminate, onChange }: {
     <input
       ref={ref}
       type="checkbox"
-      aria-label="全選場景物件"
+      aria-label={label}
+      disabled={disabled}
       checked={checked}
       onChange={onChange}
       className="size-3.5 accent-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -118,6 +121,8 @@ function SelectAllCheckbox({ checked, indeterminate, onChange }: {
 }
 
 export function ObjectListNode({ dispatch }: NodeProps) {
+  const [filter, setFilter] = useState('')
+  const filterRef = useRef<HTMLInputElement>(null)
   const [objects, setObjects] = useState<SceneObject[]>([])
   const [error, setError] = useState<string | null>(null)
   const sceneRefreshTick = useChatStore((s) => s.sceneRefreshTick)
@@ -152,15 +157,49 @@ export function ObjectListNode({ dispatch }: NodeProps) {
   if (objects.length === 0) {
     return <EmptyState icon="scene" title="場景是空的" hint="用左側對話描述你想建立的物件" />
   }
-  const allSelected = selectedNames.length === objects.length
-  const partiallySelected = selectedNames.length > 0 && !allSelected
+  const query = filter.trim().toLowerCase()
+  const visible = query ? objects.filter((object) => object.name.toLowerCase().includes(query)) : objects
+  const visibleNames = new Set(visible.map((object) => object.name))
+  const visibleSelected = selectedNames.filter((name) => visibleNames.has(name)).length
+  const hiddenSelected = selectedNames.length - visibleSelected
+  const allSelected = visible.length > 0 && visibleSelected === visible.length
+  const partiallySelected = visibleSelected > 0 && !allSelected
+  const toggleVisible = () => {
+    if (allSelected) {
+      replace(selectedNames.filter((name) => !visibleNames.has(name)))
+    } else {
+      replace([...selectedNames, ...visibleNames])
+    }
+  }
   return (
     <div id="scene-object-list" tabIndex={-1} className="px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+      <div className="mb-2 flex items-center gap-2">
+        <input
+          ref={filterRef}
+          type="search"
+          aria-label="篩選物件名稱"
+          placeholder="篩選物件名稱"
+          value={filter}
+          onChange={(event) => setFilter(event.target.value)}
+          className="min-w-0 flex-1 rounded border border-border bg-transparent px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        />
+        {filter && (
+          <button
+            type="button"
+            onClick={() => { setFilter(''); filterRef.current?.focus() }}
+            className="shrink-0 rounded px-1 py-1 text-xs text-fg-subtle hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            清除篩選
+          </button>
+        )}
+      </div>
       <div className="mb-1.5 flex items-center gap-2 border-b border-border px-2 pb-2">
         <SelectAllCheckbox
           checked={allSelected}
           indeterminate={partiallySelected}
-          onChange={() => allSelected ? clear() : replace(objects.map((object) => object.name))}
+          onChange={toggleVisible}
+          label={query ? '全選篩選結果' : '全選場景物件'}
+          disabled={visible.length === 0}
         />
         <span className="text-[10px] font-medium text-fg-muted">批次目標</span>
         <span className="flex-1" />
@@ -178,8 +217,14 @@ export function ObjectListNode({ dispatch }: NodeProps) {
           </>
         )}
       </div>
+      {query && (
+        <p role="status" className="mb-1 px-2 text-xs text-fg-subtle">
+          {visible.length > 0 ? `找到 ${visible.length} 個物件` : '找不到符合的物件'}
+          {hiddenSelected > 0 && <span className="block">另有 {hiddenSelected} 個不在篩選結果中</span>}
+        </p>
+      )}
       <div className="space-y-0.5">
-        {objects.map((obj) => (
+        {visible.map((obj) => (
           <ObjectRow
             key={obj.name}
             obj={obj}

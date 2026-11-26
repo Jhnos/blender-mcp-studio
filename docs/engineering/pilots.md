@@ -57,7 +57,11 @@
 
 [實測] 在部署的 Inspector 使用正常的場景請求，從現有 Blender 讀到 246 個物件。以小寫搜尋 `RH_CONTROL_open_angle` 得 1 筆，勾選後顯示「已選 1 個」。未配對字串得 0 筆並顯示「找不到符合的物件」。清除篩選恢復 246 筆且保留選取，清除批次目標後取消勾選。前後兩份唯讀場景回應逐位元相同。證據為本機 `tmp/inspector-live-match.png`、`tmp/inspector-live-empty.png`、`tmp/inspector-live-restored.png`。沒有使用攔截或受控後端。
 
-[讀檔] 這次在現有 MDR 物件列表擴充。模糊比對忽略輸入首尾空白及大小寫。篩選期間全選只影響可見結果，清除批次目標才清除全部選取。篩選不送出 Blender 修改，選取跨篩選保留，畫面會顯示藏在篩選結果外的選取數。
+[讀檔] 這次在現有 MDR 物件列表擴充。名稱子字串比對忽略輸入首尾空白及大小寫。篩選期間全選只影響可見結果，清除批次目標才清除全部選取。篩選不送出 Blender 修改，選取跨篩選保留，畫面會顯示藏在篩選結果外的選取數。
+
+2026-11-26 補驗來源可重建性。前一提交僅加入回歸測試時，六項中一項失敗，定位到搜尋框缺失。補入原已部署的 MDR 節點後六項通過。在部署頁搜尋 DST 場景的「A 治具 cut」，勾選後輸入無匹配名稱，頁面同時顯示空結果與隱藏選取 1 筆。清除篩選恢復 11 筆，保留勾選；清除批次目標後取消勾選。前後場景回應相同，期間場景寫入請求 0 次。[空結果畫面](../../tmp/inspector-release/empty.png) · [恢復清單](../../tmp/inspector-release/restored.png)
+
+在乾淨 checkout 進入 `web`，執行 `npm ci`、`npm test -- src/mdr/inspector.dummyrun.test.tsx`、`npm run build`。本輪編出的 JavaScript SHA-256 為 `0041519e69d12f1b0e03136644846e61a4d8428f45695d536f57b24a7e8ece19`，與部署服務實際回傳的檔案相同。
 
 ### 採用判定
 

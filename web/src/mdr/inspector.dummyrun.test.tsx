@@ -84,6 +84,35 @@ describe('dummy run — real engine, dummy backend input', () => {
     }
   })
 
+  it('filters by name without losing selections and recovers from no results', async () => {
+    render(<InspectorShell />)
+    fireEvent.click(await screen.findByRole('checkbox', { name: '選取 Sun' }))
+    const filter = screen.getByRole('searchbox', { name: '篩選物件名稱' })
+
+    fireEvent.change(filter, { target: { value: '  cuB  ' } })
+    expect(screen.getByRole('button', { name: 'Cube' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Sun' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('checkbox', { name: '全選篩選結果' }))
+    expect(screen.getByText('已選 2 個')).toBeVisible()
+    expect(screen.getByText('另有 1 個不在篩選結果中')).toBeVisible()
+    fireEvent.click(screen.getByRole('checkbox', { name: '全選篩選結果' }))
+    expect(screen.getByText('已選 1 個')).toBeVisible()
+    fireEvent.click(screen.getByRole('checkbox', { name: '選取 Cube' }))
+    expect(screen.getByText('已選 2 個')).toBeVisible()
+
+    fireEvent.change(filter, { target: { value: 'not-found' } })
+    expect(screen.getByText('找不到符合的物件')).toBeVisible()
+    expect(screen.getByRole('checkbox', { name: '全選篩選結果' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: '清除篩選' }))
+    expect(filter).toHaveFocus()
+    expect(screen.getByRole('checkbox', { name: '選取 Cube' })).toBeChecked()
+    expect(screen.getByRole('checkbox', { name: '選取 Sun' })).toBeChecked()
+    expect(screen.getByRole('button', { name: 'Table_Top' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '清除批次目標' }))
+    expect(screen.getByRole('checkbox', { name: '選取 Cube' })).not.toBeChecked()
+    expect(screen.getByRole('checkbox', { name: '選取 Sun' })).not.toBeChecked()
+  })
+
   it('progressive disclosure: basic hides the advanced Log section', async () => {
     useChatStore.setState({ uiMode: 'basic' })
     render(<InspectorShell />)
