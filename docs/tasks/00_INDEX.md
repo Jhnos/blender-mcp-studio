@@ -6,7 +6,7 @@ Read this file first after a new conversation, compaction, or terminal restart.
 
 - **工程任務**　[16｜雙探頭工作站](16_lab-station.md#hand-off)。正式列印來源由[模型清單](../../models/lab-station/model-spec.json)選定，[操作與列印](16_lab-station.md#ec78-r4-操作與列印)提供入口。
 - **目前候選**　[DST r12](../verification/lab-station/24-dst-end-audit.md)有單件與首格冷工具的數位靜態證據。整機熱裝反例仍失敗，裸件預埋列為工法方向。溫度端、共用件及先前候選的收據見任務交接。
-- **下一步**　[goot M3 三孔行程與可操作原生檔](../verification/lab-station/26-m3-hot-tool-stroke.md)已完成裸件直線進退及指定握姿的數位檢查。依[實物試片驗證單](../verification/lab-station/27-m3-coupon-test.md)安排材料試片確認齊平熱印、退出帶起與冷卻後抗拔，再完成首次開檔試用。
+- **下一步**　[goot M3 三孔行程與可操作原生檔](../verification/lab-station/26-m3-hot-tool-stroke.md)已完成裸件直線進退及指定握姿的數位檢查。依[實物試片驗證單](../verification/lab-station/27-m3-coupon-test.md)安排材料試片確認齊平熱印、退出帶起與冷卻後抗拔。三孔 GUI 開檔與逐孔操作已驗；無作者指引試用待驗。
 - **並行設計輸入與驗收**　按[未知責任表](../verification/lab-station/21-unknowns-and-owners.md)收斂 U01–U06／U14 的容器、探頭、LCD、材料與載荷，安排 U18 實體測試。實印、免修裝配、保持力及載重仍待驗。
 - **共用工作流**　新模型先走[共用建模流程](../engineering/model-building-workflow.md)。非 EC78 杯座[試點](../verification/model-workflow-pilot/results.md)已有數位單件與靜態審查，首次 GUI／無作者試用待驗。
 
