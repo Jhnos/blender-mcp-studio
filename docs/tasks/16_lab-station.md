@@ -72,6 +72,7 @@
 - 正式交付由 [ModelSpec](../../models/lab-station/model-spec.json) 選版，候選由[任務索引](00_INDEX.md#接手)指引。
 - 共用建模服務已有版本化配方註冊，治具設計基準見[反力面與配方契約](../verification/lab-station/25-insert-fixture-basis.md)。
 - 配方 v4 的兩次公開 MCP 重跑均通過單件雙審，保存重讀後的兩組工件與治具網格與定位修正版一致，各十六視圖的解碼像素一致。當時的工具全行程待驗。[重跑與來源契約](../verification/lab-station/25-insert-fixture-basis.md#定位治具的實際驗證與重跑)
+- HMI 參考板的原廠尺寸圖與 STEP 已取回。正式 r4 前框的實際 STL 與舊量測收據的窗孔成品雜湊相同；玻璃、PCB 孔距、可視區及實裝待驗範圍見[S11](../verification/lab-station/23-baseline-sources.md)。
 - 三孔的[實物試片控制計畫與原始紀錄範本](../verification/lab-station/27-m3-coupon-test.md)已納入版本追蹤。執行人、同批材料、合適量具、試驗資源及抗拔判準仍待確認。
 - [工程驗證手冊](../verification/lab-station/15-engineering-playbook.md)提供重跑方式，[交接歷史收據](../archive/2026-11-24-task-16-handoff-record.md)保留過往試驗與產出入口。
 
