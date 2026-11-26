@@ -75,7 +75,7 @@
 - [可重複組件拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)與[腕端四種試換](../verification/lab-station/wrist-swap/README.md)已對回正式 r4；數位取樣涵蓋兩個原先漏算的 DST 探管子件；[座內截面](../verification/lab-station/wrist-swap/README.md#座體遮擋處的截面)定位了參考探管、偏頸及套筒的端面。
 - HMI 參考板的原廠尺寸圖與 STEP 已取回。正式 r4 前框的實際 STL 與舊量測收據的窗孔成品雜湊相同；[兩個外殼截面](../verification/lab-station/28-hmi-mount.md)量得同為 138 × 98 mm 的鎖點，參考 PCB 孔距為 111 × 63 mm，需另核實裝支承。
 - [Inspector 的物件名稱篩選](../engineering/pilots.md#inspector-名稱篩選補驗)已以 DST 場景核對搜尋、空結果、恢復及清除選取，功能與回歸測試納入版控。
-- 三孔的[實物試片控制計畫與原始紀錄範本](../verification/lab-station/27-m3-coupon-test.md)已納入版本追蹤。執行人、同批材料、合適量具、試驗資源及抗拔判準仍待確認。
+- 三孔的[實物試片控制計畫與原始紀錄範本](../verification/lab-station/27-m3-coupon-test.md)含[工件與支承頂視圖](../verification/lab-station/three-hole-gui/coupon-location.png)，可逐孔核對壓入方向及孔背環墊。執行人、同批材料、合適量具、試驗資源及抗拔判準仍待確認。
 - [工程驗證手冊](../verification/lab-station/15-engineering-playbook.md)提供重跑方式，[交接歷史收據](../archive/2026-11-24-task-16-handoff-record.md)保留過往試驗與產出入口。
 
 ### Open failures
