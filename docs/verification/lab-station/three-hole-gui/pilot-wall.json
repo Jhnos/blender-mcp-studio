@@ -1,0 +1,43 @@
+{
+  "native_sha256": "ae6535838d0d95b87825dc2a4ba67c39bcfe5233cf86659cef15717fead78232",
+  "source_geometry_sha256": "d5dad9b25dbf2b597d86d82134d89621481d230cb73ba25fd2e6188d6f500b53",
+  "depth_interval_mm": [
+    0.001,
+    6.699
+  ],
+  "holes": {
+    "A": {
+      "conservative_wall_mm": 3.499998450279236,
+      "nearest_surface_relative_xyz_mm": [
+        -5.499998450279236,
+        -8.881784197001252e-16,
+        -4.800018052016996
+      ],
+      "pilot_triangles_excluded": 192,
+      "required_annulus_missing_volume_mm3": 0.0,
+      "overwidth_0p1_control_missing_volume_mm3": 0.9445482041802872
+    },
+    "B": {
+      "conservative_wall_mm": 3.500003737381042,
+      "nearest_surface_relative_xyz_mm": [
+        5.500003737381037,
+        -2.4161687739443494e-07,
+        -6.699
+      ],
+      "pilot_triangles_excluded": 192,
+      "required_annulus_missing_volume_mm3": 0.0,
+      "overwidth_0p1_control_missing_volume_mm3": 0.9445485991678748
+    },
+    "C": {
+      "conservative_wall_mm": 3.0972420364392246,
+      "nearest_surface_relative_xyz_mm": [
+        -1.1574673138154763,
+        4.964085595101265,
+        -1.9999974966049194
+      ],
+      "pilot_triangles_excluded": 192,
+      "required_annulus_missing_volume_mm3": 0.0,
+      "overwidth_0p1_control_missing_volume_mm3": 6.413455156898731
+    }
+  }
+}
