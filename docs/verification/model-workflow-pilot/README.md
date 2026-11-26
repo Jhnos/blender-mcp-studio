@@ -17,4 +17,4 @@
 
 本輪狀態與收據另見 [results.md](results.md)；自動檢查綠燈不能替代該文件的LLM判讀。
 
-同輪獨立答卷：[單件](independent-part.md) · [靜態配對](independent-static.md)。首次GUI開檔試用不在已驗結論內。
+同輪獨立答卷：[單件](independent-part.md) · [靜態配對](independent-static.md)。首次 GUI 開檔依[操作入口](results.md#給使用者看的入口)試用。沿用獨立試用者事先訂下的門檻，從開始開檔到恢復參考環顯示，最多 60 個操作、12 分鐘、作者救援 0 次；錯誤最多 2 次且須自行恢復，每個無效操作最多重試 1 次。保全與復原另計，保全最多 5 分鐘，復原最多 3 分鐘、12 個操作、1 次嘗試。記錄實際載入等待、操作、耗時、復原及開始與結束畫面。[試用計畫](../../../tmp/model-workflow-pilot/gui-trial-preflight.md)

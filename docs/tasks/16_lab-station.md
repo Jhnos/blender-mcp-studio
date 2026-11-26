@@ -81,7 +81,7 @@
 
 ### Open failures
 
-治具已從 r12 登錄來源生成，卡匣與固定座各四個定位擋。兩件在四個正裝高度均無材料重疊，四向偏移及三種旋轉反例均有重疊。[候選與逐姿態收據](../../tmp/EC78-DST-r12-定位治具/README.md)。r12 三孔裸件熱頭、手部及入口參考包絡對兩治具的交集均為零。熱頭與入口包絡對工件仍有約 0.000012–0.000020 mm³ 交集，均位於三孔入口面，軸向厚度 0.0000098–0.0000119 mm。後續[原廠 M3 熱頭行程審查](../verification/lab-station/26-m3-hot-tool-stroke.md)已完成三孔同軸壓入與退出。已在既有 GUI 視窗逐孔操作進入、齊平及退出；[三孔影格總覽](../verification/lab-station/three-hole-gui/key.jpg)與[18 張畫面收據](../verification/lab-station/three-hole-gui/receipt.json)可核對本輪操作。手部限於指定包絡，獨立 GUI 試用第二輪 9/9、94 秒、25 操作、作者救援 0。孔口熱印與實物熱裝仍待驗。整機的實印、免修裝配、保持力與載重仍待實測，共用建模試點待首次 GUI／無作者試用。
+治具已從 r12 登錄來源生成，卡匣與固定座各四個定位擋。兩件在四個正裝高度均無材料重疊，四向偏移及三種旋轉反例均有重疊。[候選與逐姿態收據](../../tmp/EC78-DST-r12-定位治具/README.md)。r12 三孔裸件熱頭、手部及入口參考包絡對兩治具的交集均為零。熱頭與入口包絡對工件仍有約 0.000012–0.000020 mm³ 交集，均位於三孔入口面，軸向厚度 0.0000098–0.0000119 mm。後續[原廠 M3 熱頭行程審查](../verification/lab-station/26-m3-hot-tool-stroke.md)已完成三孔同軸壓入與退出。已在既有 GUI 視窗逐孔操作進入、齊平及退出；[三孔影格總覽](../verification/lab-station/three-hole-gui/key.jpg)與[18 張畫面收據](../verification/lab-station/three-hole-gui/receipt.json)可核對本輪操作。手部限於指定包絡，獨立 GUI 試用第二輪 9/9、94 秒、25 操作、作者救援 0。孔口熱印與實物熱裝仍待驗。整機的實印、免修裝配、保持力與載重仍待實測，608 杯座[開檔入口與兩態對照](../verification/model-workflow-pilot/results.md#給使用者看的入口)已對回保存場景及相機，首次 GUI／無作者試用待驗。
 
 ### Next step
 

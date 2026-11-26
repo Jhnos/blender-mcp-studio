@@ -1,0 +1,50 @@
+{
+  "sha256": "18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba",
+  "scenes": [
+    "Model workflow 91de56a3aa6d4f47942f6292221d1611"
+  ],
+  "frame": 1,
+  "camera": "MW_2474be21694f_native_camera",
+  "objects": {
+    "MW_2474be21694f_holder": {
+      "vertices": 576,
+      "camera_bounds": [
+        [
+          0.17741791903972626,
+          0.04188532009720802,
+          0.9851785898208618
+        ],
+        [
+          0.8225792646408081,
+          0.9581184983253479,
+          1.0148212909698486
+        ]
+      ],
+      "in_camera": true
+    },
+    "MW_2474be21694f_bearing_reference": {
+      "vertices": 384,
+      "camera_bounds": [
+        [
+          0.2501121461391449,
+          0.21096953749656677,
+          0.987963855266571
+        ],
+        [
+          0.7498850226402283,
+          0.8944879174232483,
+          1.0105589628219604
+        ]
+      ],
+      "in_camera": true
+    }
+  },
+  "working_state_restored": true,
+  "saved_ui_blocks": {
+    "window_managers": 0,
+    "workspaces": 0,
+    "screens": 0
+  },
+  "camera_bounds_units": "x,y normalized frame; z distance in metres",
+  "image_method": "Saved candidate camera, same aspect, library-loaded scene, diagnostic object colors; reference hidden only for right image."
+}

@@ -7,7 +7,9 @@
 ## 給使用者看的入口
 
 - [原生候選 .blend](../../../data/runs/acc21f1e574946a1813846f720fd1a44/native-execution/candidate.blend)，93,194 bytes，SHA `18e616dffb2693023b4242af10b830a8087288fab48a1bc8e06bcf54de7038ba`。亦可由MCP資源 `run://acc21f1e574946a1813846f720fd1a44/native-execution/candidate.blend` 下載，實際下載bytes已驗相同SHA。
-- 不代為開檔以免取代目前工作。另開本候選時應只有`Model workflow …`候選scene；Outliner選`MW_2474be21694f_holder`，游標放3D區按小鍵盤小數點／View→Frame Selected，可中鍵環繞。參考件完整名稱`MW_2474be21694f_bearing_reference`，點眼睛可隱藏看腔底。這是提供的操作入口，**未在GUI實際開本檔試走，不能報無作者救援0次**。
+- 候選只有場景 `Model workflow 91de56a3aa6d4f47942f6292221d1611`，保存於第 **1** 格。首次試用時在既有 Blender 視窗開啟候選。若工作檔含未儲存編輯，先保全並確認可還原，才換檔。
+- 將游標移到 3D 視窗，點「檢視 → 攝影機 → 使用中攝影機」或按數字鍵盤 0。可見杯口及坐入其中的軸承參考環。要自由轉看，選 Outliner 中名稱結尾為 `_holder` 的杯座，再將游標移回 3D 視窗，選「檢視 → 框選所選物件」（Frame Selected），以中鍵拖曳環繞。點 `MW_2474be21694f_bearing_reference` 右側的眼睛，確認只剩杯座、內腔與底孔；再點一次，確認參考環復位。
+- [同一保存相機下的兩個預期畫面](entry-camera.jpg)取自第 1 格的隔離副本，藍／金配色只用於辨件。對保存檔的直接讀回顯示，檔內包含場景與相機，沒有保存視窗、工作區或畫面配置，因此首次開檔的實際視角仍由 GUI 試用確認。[場景及相機讀回](entry-readback.json)
 - [單件斜視](../../../tmp/model-workflow-pilot/run-03/09-part-evidence-14.png) · [底面](../../../tmp/model-workflow-pilot/run-03/09-part-evidence-12.png) · [靜態配對](../../../tmp/model-workflow-pilot/static/static-14.png) · [配對底面](../../../tmp/model-workflow-pilot/static/static-12.png)。圖為frame 1的略傾正交視角，不是精確工程六視圖。
 
 ## 需求對照與量化
