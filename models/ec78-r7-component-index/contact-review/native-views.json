@@ -1,0 +1,107 @@
+[
+  {
+    "scene": "剖面 01｜DST-007 DST-008",
+    "positions": "EC78-DST-007 EC78-DST-008",
+    "camera": "剖面相機",
+    "plane": "socket Z=-20.00000mm",
+    "source_render_sha256": "bce3d28101993c23804e3c304afbae24c778c7794fbee51aa3ce0cd14a0b17bf"
+  },
+  {
+    "scene": "剖面 02｜DST-007 DST-011",
+    "positions": "EC78-DST-007 EC78-DST-011",
+    "camera": "剖面相機.001",
+    "plane": "socket Z=-20.00000mm",
+    "source_render_sha256": "3e5f08be3d5f3500dabe698468b7de7031ddb40018b5fefa56d2aedcaafa749a"
+  },
+  {
+    "scene": "剖面 03｜DST-008 DST-045",
+    "positions": "EC78-DST-008 EC78-DST-045",
+    "camera": "剖面相機.002",
+    "plane": "socket Z=-20.00000mm",
+    "source_render_sha256": "d59145620f941076f5a7acbcfd9fadd26db32233732defa46da47bb5609c7410"
+  },
+  {
+    "scene": "剖面 04｜DST-009 DST-010",
+    "positions": "EC78-DST-009 EC78-DST-010",
+    "camera": "剖面相機.003",
+    "plane": "socket Z=-20.00000mm",
+    "source_render_sha256": "d6a649dd569c08dcf7f1f2c2f3bc3e4903e0cd80228ace1e89f2fc44b70178a4"
+  },
+  {
+    "scene": "剖面 05｜DST-009 DST-011",
+    "positions": "EC78-DST-009 EC78-DST-011",
+    "camera": "剖面相機.004",
+    "plane": "socket Z=-20.00000mm",
+    "source_render_sha256": "0c5d9a4e27e91ecb53ebcb4c2930f3d26eaa86918a2f323c3c0bec75daca1775"
+  },
+  {
+    "scene": "剖面 06｜DST-010 DST-045",
+    "positions": "EC78-DST-010 EC78-DST-045",
+    "camera": "剖面相機.005",
+    "plane": "socket Z=-20.00000mm",
+    "source_render_sha256": "1d34d18ef59bcdeb4279a7c0e07c7e4f27cfc8f88cd90b70658b93dea42f2a95"
+  },
+  {
+    "scene": "剖面 07｜DST-020 DST-021",
+    "positions": "EC78-DST-020 EC78-DST-021",
+    "camera": "剖面相機.006",
+    "plane": "wrist Z=5.25480mm",
+    "source_render_sha256": "1c44c4dbbc5acf7b13a6bcea7dd195a6c46d4fada5e318a3fde74f8da6bb7bdd"
+  },
+  {
+    "scene": "剖面 08｜DST-021 DST-046",
+    "positions": "EC78-DST-021 EC78-DST-046",
+    "camera": "剖面相機.007",
+    "plane": "wrist Z=5.25480mm",
+    "source_render_sha256": "8a8b2bdf15d4b23c96a7cc40316ada1210bd72fcb4fe3d65e4ec177e646fe93b"
+  },
+  {
+    "scene": "剖面 09｜DST-044 DST-046",
+    "positions": "EC78-DST-044 EC78-DST-046",
+    "camera": "剖面相機.008",
+    "plane": "wrist Z=5.25480mm",
+    "source_render_sha256": "76aeddebdc5c71ad240ae8a29c6ce415bb4e793e2f6edf3e0cb9281b3f7823fe"
+  },
+  {
+    "scene": "剖面 10｜DST-045 DST-046",
+    "positions": "EC78-DST-045 EC78-DST-046",
+    "camera": "剖面相機.009",
+    "plane": "socket Z=-15.00000mm",
+    "source_render_sha256": "d6097b2c300dae4a5b42d502d4d37abf4794856beeddbee6db7d249f4ea762d7"
+  },
+  {
+    "scene": "剖面 11｜DST-046 DST-049",
+    "positions": "EC78-DST-046 EC78-DST-049",
+    "camera": "剖面相機.010",
+    "plane": "socket Z=-17.00000mm",
+    "source_render_sha256": "0c50036e65d82721634636ea024576dc0a05e01b68310f4a29dc31d35adb3c04"
+  },
+  {
+    "scene": "剖面 12｜DST-046 DST-050",
+    "positions": "EC78-DST-046 EC78-DST-050",
+    "camera": "剖面相機.011",
+    "plane": "socket Z=-17.00000mm",
+    "source_render_sha256": "aea10f3475bcc27e2b445e70794c7d7addd4c8f726fb3e5e4796a9760b8dcd5c"
+  },
+  {
+    "scene": "剖面 13｜DST-049 DST-050",
+    "positions": "EC78-DST-049 EC78-DST-050",
+    "camera": "剖面相機.012",
+    "plane": "socket Z=-17.00000mm",
+    "source_render_sha256": "f33f4c9fd002ca4195840d1722a9afbe8d2fb96fca26dd1779dac8f2223b2097"
+  },
+  {
+    "scene": "剖面 14｜TRI-014 TRI-036",
+    "positions": "EC78-TRI-014 EC78-TRI-036",
+    "camera": "剖面相機.013",
+    "plane": "wrist Z=15.77438mm",
+    "source_render_sha256": "de4eb60e700d8124f1603c3e1df1d2355d332cb58a5c088d296bd2f39271f6ac"
+  },
+  {
+    "scene": "剖面 15｜TRI-036 TRI-044",
+    "positions": "EC78-TRI-036 EC78-TRI-044",
+    "camera": "剖面相機.014",
+    "plane": "wrist Z=15.77438mm",
+    "source_render_sha256": "283b1a1c10056a9ade3011105b039f5fb6dd23031abe1ae5426e511e7ebd0d83"
+  }
+]

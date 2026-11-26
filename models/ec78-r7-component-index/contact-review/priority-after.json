@@ -1,0 +1,567 @@
+{
+  "candidate_sha256": "fcd7eae61ef53caef1e378325ded7988cb0880da8ff686aba3d218f2fbf103a1",
+  "surface_sha256": "072b9a660d80aae3f572627f23aaed37c6aacb4bd67793de031f2a7f2bd29e00",
+  "units": "wrist local mm / cubic mm, signed gaps; negatives are penetration",
+  "TRI": {
+    "pins": {
+      "C": {
+        "arm_wrist": {
+          "ids": [
+            "EC78-TRI-034",
+            "EC78-TRI-036"
+          ],
+          "radii": [
+            3.05,
+            3.5,
+            4.0
+          ],
+          "sampled": 543,
+          "missing": 0,
+          "gap_range_mm": [
+            0.2000345624417288,
+            0.20003917034082916
+          ]
+        },
+        "pin_head": {
+          "ids": [
+            "EC78-TRI-025",
+            "EC78-TRI-034"
+          ],
+          "radii": [
+            5.3,
+            5.7,
+            6.1
+          ],
+          "sampled": 543,
+          "missing": 0,
+          "gap_range_mm": [
+            0.09996521451492235,
+            0.0999726075745766
+          ]
+        },
+        "intersections_mm3": {
+          "EC78-TRI-034": 0.0,
+          "EC78-TRI-036": 0.0,
+          "EC78-TRI-024": 0.0
+        },
+        "offset_pin_1mm_intersection_wrist_mm3": 26.005823579047377,
+        "head_annulus_projection": {
+          "head_underface_area_mm2": 114.59360634274589,
+          "facing_land_area_mm2": 71.27195762418262,
+          "fraction": 0.6219540504817558,
+          "axial_samples_mm": [
+            8.31,
+            8.29,
+            8.19
+          ]
+        },
+        "head_rim_bearing_by_radius": {
+          "4.2": {
+            "sampled": 360,
+            "near_0_1mm": 0,
+            "gap_range_mm": [
+              4.299966270162492,
+              4.299971131677345
+            ]
+          },
+          "4.25": {
+            "sampled": 360,
+            "near_0_1mm": 96,
+            "gap_range_mm": [
+              0.09996647750359955,
+              4.29997115631855
+            ]
+          },
+          "4.3": {
+            "sampled": 360,
+            "near_0_1mm": 144,
+            "gap_range_mm": [
+              0.099966409808113,
+              4.299971171725855
+            ]
+          },
+          "4.4": {
+            "sampled": 360,
+            "near_0_1mm": 204,
+            "gap_range_mm": [
+              0.09996634453810849,
+              4.299971223595394
+            ]
+          },
+          "4.45": {
+            "sampled": 360,
+            "near_0_1mm": 228,
+            "gap_range_mm": [
+              0.09996631169469694,
+              4.299971231817728
+            ]
+          },
+          "4.49": {
+            "sampled": 360,
+            "near_0_1mm": 240,
+            "gap_range_mm": [
+              0.09996629761182163,
+              4.299971227153938
+            ]
+          }
+        },
+        "shaft_to_bore": {
+          "EC78-TRI-034": {
+            "X_mm": 2.0,
+            "samples": 360,
+            "radial_gap_mm": [
+              0.2965657462769311,
+              0.3028909855481223
+            ]
+          },
+          "EC78-TRI-036": {
+            "X_mm": -4.0,
+            "samples": 360,
+            "radial_gap_mm": [
+              0.2960647152074394,
+              0.3034484836979754
+            ]
+          }
+        }
+      },
+      "D": {
+        "arm_wrist": {
+          "ids": [
+            "EC78-TRI-033",
+            "EC78-TRI-036"
+          ],
+          "radii": [
+            5.3,
+            5.7,
+            6.1
+          ],
+          "sampled": 543,
+          "missing": 0,
+          "gap_range_mm": [
+            0.1999409666039984,
+            0.19994813501067554
+          ]
+        },
+        "pin_head": {
+          "ids": [
+            "EC78-TRI-027",
+            "EC78-TRI-036"
+          ],
+          "radii": [
+            3.05,
+            3.5,
+            4.0
+          ],
+          "sampled": 543,
+          "missing": 0,
+          "gap_range_mm": [
+            0.100005037069681,
+            0.1000073225621787
+          ]
+        },
+        "intersections_mm3": {
+          "EC78-TRI-033": 0.0,
+          "EC78-TRI-036": 0.0,
+          "EC78-TRI-026": 0.0
+        },
+        "offset_pin_1mm_intersection_wrist_mm3": 23.26091608135694,
+        "shaft_to_bore": {
+          "EC78-TRI-033": {
+            "X_mm": -15.0,
+            "samples": 360,
+            "radial_gap_mm": [
+              0.2965701142553492,
+              0.30288739600319525
+            ]
+          },
+          "EC78-TRI-036": {
+            "X_mm": -4.0,
+            "samples": 360,
+            "radial_gap_mm": [
+              0.2960656988466712,
+              0.3034473619004796
+            ]
+          }
+        }
+      }
+    },
+    "teeth": {
+      "ids": [
+        "EC78-TRI-036",
+        "EC78-TRI-044"
+      ],
+      "rings": {
+        "4.3": {
+          "gap_mm": [
+            -1.478183049596904e-05,
+            1.316102735460234e-05
+          ],
+          "peaks": 24,
+          "period_error_mm": 2.520611692857777e-05
+        },
+        "6.0": {
+          "gap_mm": [
+            -1.4151751281277214e-05,
+            1.2485551658780736e-05
+          ],
+          "peaks": 24,
+          "period_error_mm": 2.439246297725184e-05
+        },
+        "7.8": {
+          "gap_mm": [
+            -8.108350317725943e-06,
+            5.974256911844833e-06
+          ],
+          "peaks": 24,
+          "period_error_mm": 1.3525911433553972e-05
+        }
+      },
+      "samples": 1152,
+      "actual_intersection_mm3": 0.000488596620365959,
+      "half_tooth_7_5_deg_intersection_mm3": 44.30616902402999
+    },
+    "M5": {
+      "knob_socket": {
+        "ids": [
+          "EC78-TRI-013",
+          "EC78-TRI-044"
+        ],
+        "radii": [
+          3.0,
+          4.0,
+          5.65
+        ],
+        "sampled": 543,
+        "missing": 0,
+        "gap_range_mm": [
+          0.0019947061332779015,
+          0.001995787043902908
+        ]
+      },
+      "bolt_head_knob": {
+        "ids": [
+          "EC78-TRI-012",
+          "EC78-TRI-013"
+        ],
+        "radii": [
+          3.0,
+          3.5,
+          3.9
+        ],
+        "sampled": 543,
+        "missing": 0,
+        "gap_range_mm": [
+          0.001933181268377382,
+          0.0019334261258734387
+        ]
+      },
+      "nut_floor": {
+        "ids": [
+          "EC78-TRI-014",
+          "EC78-TRI-036"
+        ],
+        "radii": [
+          2.95,
+          3.3,
+          3.8
+        ],
+        "sampled": 543,
+        "missing": 0,
+        "gap_range_mm": [
+          5.005506036326324e-06,
+          9.866491158749824e-06
+        ]
+      },
+      "actual_intersection_mm3": {
+        "knob_socket": 0.0,
+        "bolt_knob": 0.0,
+        "nut_wrist": 0.0
+      },
+      "rotated_nut_30deg_intersection_wrist_mm3": 7.203580978731777,
+      "rotated_bolt_30deg_intersection_knob_mm3": 8.160826588566694,
+      "nut_length_mm": 4.0000065768016295,
+      "bolt_tip_beyond_nut_mm": 0.6999998386487452
+    }
+  },
+  "DST": {
+    "pins": {
+      "C": {
+        "arm_wrist": {
+          "ids": [
+            "EC78-DST-042",
+            "EC78-DST-044"
+          ],
+          "radii": [
+            3.05,
+            3.5,
+            4.0
+          ],
+          "sampled": 543,
+          "missing": 0,
+          "gap_range_mm": [
+            0.19999853554185926,
+            0.2000006800551092
+          ]
+        },
+        "pin_head": {
+          "ids": [
+            "EC78-DST-033",
+            "EC78-DST-042"
+          ],
+          "radii": [
+            5.3,
+            5.7,
+            6.1
+          ],
+          "sampled": 543,
+          "missing": 0,
+          "gap_range_mm": [
+            0.10000125880555366,
+            0.100004121960108
+          ]
+        },
+        "intersections_mm3": {
+          "EC78-DST-042": 0.0,
+          "EC78-DST-044": 0.0,
+          "EC78-DST-032": 0.0
+        },
+        "offset_pin_1mm_intersection_wrist_mm3": 26.371906083552357,
+        "head_annulus_projection": {
+          "head_underface_area_mm2": 114.5935952433021,
+          "facing_land_area_mm2": 71.27201053133084,
+          "fraction": 0.6219545724174896,
+          "axial_samples_mm": [
+            8.31,
+            8.29,
+            8.19
+          ]
+        },
+        "head_rim_bearing_by_radius": {
+          "4.2": {
+            "sampled": 360,
+            "near_0_1mm": 0,
+            "gap_range_mm": [
+              4.299991422424106,
+              4.299993636881316
+            ]
+          },
+          "4.25": {
+            "sampled": 360,
+            "near_0_1mm": 96,
+            "gap_range_mm": [
+              0.10000161489227821,
+              4.299993643928158
+            ]
+          },
+          "4.3": {
+            "sampled": 360,
+            "near_0_1mm": 144,
+            "gap_range_mm": [
+              0.10000160780635348,
+              4.299993650537657
+            ]
+          },
+          "4.4": {
+            "sampled": 360,
+            "near_0_1mm": 204,
+            "gap_range_mm": [
+              0.10000159407465326,
+              4.299993663680911
+            ]
+          },
+          "4.45": {
+            "sampled": 360,
+            "near_0_1mm": 228,
+            "gap_range_mm": [
+              0.10000158783441115,
+              4.299993670508608
+            ]
+          },
+          "4.49": {
+            "sampled": 360,
+            "near_0_1mm": 240,
+            "gap_range_mm": [
+              0.10000158244492319,
+              4.299993675669167
+            ]
+          }
+        },
+        "shaft_to_bore": {
+          "EC78-DST-042": {
+            "X_mm": 2.0,
+            "samples": 360,
+            "radial_gap_mm": [
+              0.29659934336693583,
+              0.3028605663105064
+            ]
+          },
+          "EC78-DST-044": {
+            "X_mm": -4.0,
+            "samples": 360,
+            "radial_gap_mm": [
+              0.29602057925640635,
+              0.3034932613774619
+            ]
+          }
+        }
+      },
+      "D": {
+        "arm_wrist": {
+          "ids": [
+            "EC78-DST-041",
+            "EC78-DST-044"
+          ],
+          "radii": [
+            5.3,
+            5.7,
+            6.1
+          ],
+          "sampled": 543,
+          "missing": 0,
+          "gap_range_mm": [
+            0.19995262563756988,
+            0.19995603235254222
+          ]
+        },
+        "pin_head": {
+          "ids": [
+            "EC78-DST-035",
+            "EC78-DST-044"
+          ],
+          "radii": [
+            3.05,
+            3.5,
+            4.0
+          ],
+          "sampled": 543,
+          "missing": 0,
+          "gap_range_mm": [
+            0.10004115670240443,
+            0.10004189465982583
+          ]
+        },
+        "intersections_mm3": {
+          "EC78-DST-041": 0.0,
+          "EC78-DST-044": 0.0,
+          "EC78-DST-034": 0.0
+        },
+        "offset_pin_1mm_intersection_wrist_mm3": 23.761422102120083,
+        "shaft_to_bore": {
+          "EC78-DST-041": {
+            "X_mm": -15.0,
+            "samples": 360,
+            "radial_gap_mm": [
+              0.29648895247414764,
+              0.30296296521597865
+            ]
+          },
+          "EC78-DST-044": {
+            "X_mm": -4.0,
+            "samples": 360,
+            "radial_gap_mm": [
+              0.2960903164769273,
+              0.30342242328705105
+            ]
+          }
+        }
+      }
+    },
+    "teeth": {
+      "ids": [
+        "EC78-DST-044",
+        "EC78-DST-046"
+      ],
+      "rings": {
+        "4.3": {
+          "gap_mm": [
+            -4.514857784698734e-05,
+            3.28284140094226e-05
+          ],
+          "peaks": 24,
+          "period_error_mm": 2.8098455301162062e-05
+        },
+        "6.0": {
+          "gap_mm": [
+            -4.419583691550599e-05,
+            3.207635261581743e-05
+          ],
+          "peaks": 24,
+          "period_error_mm": 2.5336956297472568e-05
+        },
+        "7.8": {
+          "gap_mm": [
+            -2.591746519442495e-05,
+            1.3672769049399847e-05
+          ],
+          "peaks": 24,
+          "period_error_mm": 1.3074064930229667e-05
+        }
+      },
+      "samples": 1152,
+      "actual_intersection_mm3": 0.0017292005054386555,
+      "half_tooth_7_5_deg_intersection_mm3": 44.30655038955908
+    },
+    "M5": {
+      "knob_socket": {
+        "ids": [
+          "EC78-DST-021",
+          "EC78-DST-046"
+        ],
+        "radii": [
+          3.0,
+          4.0,
+          5.65
+        ],
+        "sampled": 543,
+        "missing": 0,
+        "gap_range_mm": [
+          -6.566002374697177e-06,
+          -5.4145057166721244e-06
+        ]
+      },
+      "bolt_head_knob": {
+        "ids": [
+          "EC78-DST-020",
+          "EC78-DST-021"
+        ],
+        "radii": [
+          3.0,
+          3.5,
+          3.9
+        ],
+        "sampled": 543,
+        "missing": 0,
+        "gap_range_mm": [
+          -9.31322912123278e-07,
+          9.31322912123278e-07
+        ]
+      },
+      "nut_floor": {
+        "ids": [
+          "EC78-DST-022",
+          "EC78-DST-044"
+        ],
+        "radii": [
+          2.95,
+          3.3,
+          3.8
+        ],
+        "sampled": 543,
+        "missing": 0,
+        "gap_range_mm": [
+          1.190353668545363e-05,
+          1.3978349581167393e-05
+        ]
+      },
+      "actual_intersection_mm3": {
+        "knob_socket": 0.0004953125564011899,
+        "bolt_knob": 5.0064580695048e-06,
+        "nut_wrist": 0.0
+      },
+      "rotated_nut_30deg_intersection_wrist_mm3": 7.262951931651202,
+      "rotated_bolt_30deg_intersection_knob_mm3": 8.16080212163788,
+      "nut_length_mm": 4.000001539631435,
+      "bolt_tip_beyond_nut_mm": 0.7000007881675061
+    }
+  }
+}
