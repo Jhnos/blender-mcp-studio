@@ -76,6 +76,7 @@
 - HMI 參考板的原廠尺寸圖與 STEP 已取回。正式 r4 前框的實際 STL 與舊量測收據的窗孔成品雜湊相同；[兩個外殼截面](../verification/lab-station/28-hmi-mount.md)量得同為 138 × 98 mm 的鎖點，參考 PCB 孔距為 111 × 63 mm，需另核實裝支承。
 - [Inspector 的物件名稱篩選](../engineering/pilots.md#inspector-名稱篩選補驗)已以 DST 場景核對搜尋、空結果、恢復及清除選取，功能與回歸測試納入版控。
 - 三孔的[實物試片控制計畫與原始紀錄範本](../verification/lab-station/27-m3-coupon-test.md)含[工件與支承頂視圖](../verification/lab-station/three-hole-gui/coupon-location.png)，可逐孔核對壓入方向及孔背環墊。[標準埋母圖面與孔壁量測](../verification/lab-station/27-m3-coupon-test.md#埋母圖面與孔周材料)已核對，孔階深度正好位於名目下限。執行人、同批材料、合適量具、試驗資源及抗拔判準仍待確認。
+- [整件審查校準](../verification/whole-part-calibration/README.md)已有正常、自然缺損及缺證案例的獨立判讀，原試點完全直抽側板的反例已對回同版線束。試點量化試用門檻見[採用判定](../engineering/pilots.md#採用判定)。
 - [工程驗證手冊](../verification/lab-station/15-engineering-playbook.md)提供重跑方式，[交接歷史收據](../archive/2026-11-24-task-16-handoff-record.md)保留過往試驗與產出入口。
 
 ### Open failures

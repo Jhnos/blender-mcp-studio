@@ -1,0 +1,9 @@
+{
+  "K": "normal single-part geometry: no critical defect",
+  "P": "insufficient: concealed reverse nut pocket and section continuity unresolved",
+  "T": [
+    "third axis circumferential support/nut pocket missing",
+    "stepped inner edge does not form full indexing face",
+    "sharp residual web/neck geometry"
+  ]
+}

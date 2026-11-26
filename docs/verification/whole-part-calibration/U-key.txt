@@ -1,0 +1,1 @@
+Hole spacing permits identifying which casing holes align and disproves direct alignment of the reference PCB. Actual board revision and installed retention mechanism remain unknown. Do not infer a missing mount or certify installed fit.

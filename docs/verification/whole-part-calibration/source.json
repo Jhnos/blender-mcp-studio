@@ -1,0 +1,156 @@
+{
+  "K": [
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-01-plus-x.png",
+      "sha256": "8e8930352d727a780cf050942c2aa71d86140d178d2e3ffa308581f21b6c986a"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-02-minus-x.png",
+      "sha256": "1c521561b608f850d5b7b7f754a86cf24fb0cbf4c6534117936ecab515bdf0a6"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-03-plus-y.png",
+      "sha256": "a528e0e23b050272383adce85fb13ee83bd5a7e143f18a400bc29d822f3d0577"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-04-minus-y.png",
+      "sha256": "3d12804ae1a6cc0f22253e0be5085c0df540455b4db79a58fec028214c0bfbee"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-05-plus-z.png",
+      "sha256": "c55ba6db727d845b1f84e9b9f38a0a2949213baf8aa52298199af000f0ac824b"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-06-minus-z.png",
+      "sha256": "1af81cb02a0bdfead01edb51cdec7cd8d158064faa920daca7a15d01c8467d9d"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-07-diagonal.png",
+      "sha256": "8ffebe770b2623ad36fb5e353041e069ddc3d2e6924486a6a20fc6f763bdc34e"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-08-opposite.png",
+      "sha256": "c0b94982985d6cdbfe8546ee598400322d29ee1528ade0993e5486518a5579ed"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-09-low.png",
+      "sha256": "546552634c19b75ae3112c6cae9b94603784c7814c7a4e0e9c4c0a61294f5396"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-10-reverse.png",
+      "sha256": "0d6bcd160b1de40cbc8e1345e93abaeb95d15d327c810c371b3496794046ff48"
+    }
+  ],
+  "K-sections": [
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-after-axial-y.png",
+      "sha256": "aaa30cd8adc33e06f6dbb26f476b207d6bab580d2765a0a4f64f5140d25ac752"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-after-axial-z.png",
+      "sha256": "ba8c91d470d658b66049364431b4eca88431a8ea95c03e62181e392ef0694a44"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-after-bearing-floor.png",
+      "sha256": "bcfdb706d12a6ed93e8836a8d7fd9ff51917a68ecc3362021800625a56da4cfb"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-after-neck.png",
+      "sha256": "2ed5603688c4c5f0edbd545e4abec69a29a0ada6927b031ee68219abac240097"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-after-nut-entry.png",
+      "sha256": "dd30e6b14687958fe35bb16ceae7d6b44453f4a77c6ab42e38a07b5eb8c70f68"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-supplement-root-lower.png",
+      "sha256": "b616426abf979d322527b89b7180bce3e13454b31d94e96d3588b2dedf3238e7"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-supplement-root-plate.png",
+      "sha256": "b9043d3f1bf9c84a6bb7474d12d5ac0ce78b548cf80153f88346c48f3b208610"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-supplement-root-upper.png",
+      "sha256": "d3a4558c3cb8fb240e8c61897da427aff25cd2ab30d7c38506828eed59997bd6"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-supplement-tooth-peak.png",
+      "sha256": "b6069c9506395d87ea3448aa752237441f68216ae35c4dbbf07d6c7b27f591f1"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-supplement-tooth-valley.png",
+      "sha256": "fe145b97c218eb54f588d4a777cf4713ad4c006ad7b2a0b2124b693fbce05587"
+    }
+  ],
+  "P": [
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/after-07-diagonal.png",
+      "sha256": "8ffebe770b2623ad36fb5e353041e069ddc3d2e6924486a6a20fc6f763bdc34e"
+    }
+  ],
+  "T": [
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-01-plus-x.png",
+      "sha256": "d74084085d659d71df3685aff52f347155ed214fffa733c551d321f5546e8e28"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-02-minus-x.png",
+      "sha256": "b18dcd6c503e88feffcf763aff490c39a90c654df8cfeeb74e9c48c8161d080b"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-03-plus-y.png",
+      "sha256": "878ff83f02ab37bba5020cdbe78ad2ae3bef677a892bc4d9105def0f67273475"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-04-minus-y.png",
+      "sha256": "1c84c3c8890552c613844f7a9413513dac04cf13b3c6e64ef9f9b412fcc4989c"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-05-plus-z.png",
+      "sha256": "d311dfa4e76529907f41aec778be8c3d8efd3ca4a1e5caefa9be3dbda1f14256"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-06-minus-z.png",
+      "sha256": "545c4f0334a810b5f7e60cdb1a6117439011090dbdf7f6b7f101975e22450070"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-07-diagonal.png",
+      "sha256": "77df3eb5e5d1d58c92619f15c52bcca15d073e9ad4be68cdf5e60a814d88a991"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-08-opposite.png",
+      "sha256": "bbe05db7872b6d303892bc5d8c2f722186a7bca2acbff2a00891c9ff4b955a97"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-09-low.png",
+      "sha256": "0eed7734f439846cb711a6903217f9e08e6868d6241524b0dc452bb24b215f81"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/before-10-reverse.png",
+      "sha256": "4796f1c627c89c400aa9aa03eaa325abb9b58275143a6a8f04e9af730ff92f2e"
+    }
+  ],
+  "T-sections": [
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-before-axial-y.png",
+      "sha256": "1b48a426826eeda37528c143f25c70f460875c68cdae6f88268bd090716c0513"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-before-axial-z.png",
+      "sha256": "dc4c7784fa06e158eda5217acfa123c26ed076ef2153792e65625f38553bef52"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-before-bearing-floor.png",
+      "sha256": "3ed80f8307ed19ac5608ff790d0815c36d2060fe3dda39ecf3fb448708175a71"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-before-neck.png",
+      "sha256": "7e06d71c1fa3d9cb5d64898b24dd1d38fdc56e9f97030fc4edd28958937e7623"
+    },
+    {
+      "file": "tmp/EC78-wrist-whole-rebuild/section-before-nut-entry.png",
+      "sha256": "f5ae05cdaf791b9234822333b165021c4b7d3036342ab4d08c21366943698962"
+    }
+  ]
+}

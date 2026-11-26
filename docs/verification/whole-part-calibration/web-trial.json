@@ -1,0 +1,30 @@
+{
+  "method": "Independent task-directed Playwright operator using deployed visible UI and accessibility labels. No author rescue.",
+  "url": "https://bearmacminimac-mini.tail56c751.ts.net/blender/",
+  "started_at": "2026-11-26T15:28:01.633Z",
+  "finished_at": "2026-11-26T15:28:14.383Z",
+  "elapsed_seconds": 12.75,
+  "action_count": 5,
+  "counting": "Counts clicks and field fills after navigation. Including the initial navigation gives 6.",
+  "actions": [
+    "Fill filter with A 治具 cut",
+    "Check 選取 A 治具 cut, the sole matching row",
+    "Replace filter with no-match-69731",
+    "Click 清除篩選",
+    "Click 清除批次目標"
+  ],
+  "empty_feedback": "找不到符合的物件 另有 1 個不在篩選結果中",
+  "recovery_actions": 1,
+  "author_rescues": 0,
+  "restored_object_count": 11,
+  "restored_target_checked": true,
+  "final_checked_count": 0,
+  "result": "pass",
+  "screenshots": {
+    "tmp/ec78-whole-part-calibration/web-trial/01-start.png": "8ea86fe9e263b4543f26f971630f426b12e0b4a3d2fefac0f7214a4d513e0e65",
+    "tmp/ec78-whole-part-calibration/web-trial/02-match.png": "72e939382634b3f215e58c6976b3f76a89da119900dbcb9c7589934bfed0bb4b",
+    "tmp/ec78-whole-part-calibration/web-trial/03-empty.png": "c560c2d45e2c402f95390c51dbd5879c15e8a7e4fcfceabe94a984cb95ef01c0",
+    "tmp/ec78-whole-part-calibration/web-trial/04-recovered.png": "4409d768f1033c13fcafb64c6a306c77f5952344f951b1e7b32d3a8e84babce5",
+    "tmp/ec78-whole-part-calibration/web-trial/05-end.png": "dbacac137fb341e42d5f663f66d955841d438ce05cb03f53002ff6e9aab6815f"
+  }
+}
