@@ -64,6 +64,75 @@ def sample_teeth(base, seat, axis, handedness, wrist_ray):
     )
 
 
+def measure_m5(bolt, nut, knob_mesh, direction):
+    """Measure the three shaft/head stations and both nut ends in direction of insertion."""
+    import numpy as np
+
+    bolt_x = direction * bolt[:, 0]
+    nut_x = direction * nut[:, 0]
+    # This nominal bolt consists of a flat head, its bearing plane and the threaded-end envelope.
+    stations = np.unique(np.round(bolt_x, 3))
+    assert len(stations) == 3, "M5 topology changed: inspect the bearing plane"
+    top, bearing, tip = [float(np.mean(bolt_x[np.abs(bolt_x - x) < 0.001])) for x in stations]
+    head = bolt[np.abs(bolt_x - top) < 0.001, 1:]
+    assert len(head) == 6
+    relative = head - head.mean(axis=0)
+    hexagon = relative[np.argsort(np.arctan2(relative[:, 1], relative[:, 0]))]
+    edges = np.roll(hexagon, -1, axis=0) - hexagon
+    normals = np.column_stack((-edges[:, 1], edges[:, 0])) / np.linalg.norm(edges, axis=1)[:, None]
+    across_flats = np.ptp(hexagon @ normals.T, axis=0)
+    from mathutils.bvhtree import BVHTree
+
+    knob_tree = BVHTree.FromPolygons(*knob_mesh, all_triangles=True)
+    gaps = []
+    angles = np.arange(360) * (np.pi / 180)
+    radial = np.column_stack((np.cos(angles), np.sin(angles)))
+    for depth in [0.05, 1.75, 3.45]:
+        origin = ((bearing - depth) * direction, *head.mean(axis=0))
+        radii = []
+        for y, z in radial:
+            hit = knob_tree.ray_cast(origin, (0, y, z), 30)
+            assert hit[0] is not None, ("open socket section", depth)
+            radii.append(hit[3])
+        # Ideal sharp SW8 hexagon, flat normal directions inherited from the native head.
+        aligned = 4.0 / np.max(radial @ normals.T, axis=1)
+        rotated = 4.0 / np.max(np.roll(radial, 30, axis=0) @ normals.T, axis=1)
+        gaps.append(
+            dict(
+                distance_from_head_bearing_mm=depth,
+                aligned_min_radial_gap_mm=float(np.min(radii - aligned)),
+                rotated_30_min_radial_gap_mm=float(np.min(radii - rotated)),
+            )
+        )
+    assert all(g["aligned_min_radial_gap_mm"] > 0 > g["rotated_30_min_radial_gap_mm"] for g in gaps)
+    entry, exit_face = float(nut_x.min()), float(nut_x.max())
+    assert top < bearing < entry < exit_face < tip
+    reach = entry - bearing
+    scenarios = []
+    for length in (20, 25, 28, 30):
+        for thickness in (4.0, 4.7):
+            penetration = length - reach
+            scenarios.append(
+                dict(
+                    underhead_length_mm=length,
+                    nut_height_mm=thickness,
+                    tip_from_entry_mm=penetration,
+                    axial_overlap_mm=max(0.0, min(thickness, penetration)),
+                    tip_from_outer_face_mm=penetration - thickness,
+                )
+            )
+    return dict(
+        ideal_sw8_socket_samples=gaps,
+        head_across_flats_range_mm=[float(across_flats.min()), float(across_flats.max())],
+        underhead_length_mm=tip - bearing,
+        head_height_mm=bearing - top,
+        bearing_to_nut_entry_mm=reach,
+        nut_height_mm=exit_face - entry,
+        tip_beyond_nut_mm=tip - exit_face,
+        scenarios=scenarios,
+    )
+
+
 def capture():
     import bpy
     import numpy as np
@@ -79,6 +148,7 @@ def capture():
     state = original_state()
     assemblies = {}
     load_rows = []
+    m5_stacks = {}
     cartridge_bounds = {}
     tooth_profiles = {}
     cartridge_ids = {"EC78-DST-044": "EC78-DST-045", "EC78-TRI-036": "EC78-TRI-043"}
@@ -106,6 +176,12 @@ def capture():
             cartridge = objects[cartridge_ids[wrist]]
             payload = {cartridge, *cartridge.children_recursive}
             assert payload.issubset(set(base.children_recursive))
+            bolt_id, nut_id = {
+                "EC78-DST-044": ("EC78-DST-020", "EC78-DST-022"),
+                "EC78-TRI-036": ("EC78-TRI-012", "EC78-TRI-014"),
+            }[wrist]
+            knob_id = {"EC78-DST-044": "EC78-DST-021", "EC78-TRI-036": "EC78-TRI-013"}[wrist]
+            fasteners = {}
             bounds = []
             rows = []
             members = [base] + [o for o in base.children_recursive if o.get("position_id")]
@@ -115,6 +191,8 @@ def capture():
                 mesh.calc_loop_triangles()
                 local = np.array([list(v.co) for v in mesh.vertices])
                 vertices = (local @ transform[:3, :3].T + transform[:3, 3]) * 1000
+                if obj["position_id"] in (bolt_id, nut_id):
+                    fasteners[obj["position_id"]] = vertices
                 if obj in payload:
                     # Axial torque is linear in position; extrema over each triangle lie at vertices.
                     arm = (vertices[:, 1] - axis[0]) * direction[2] - (
@@ -139,6 +217,8 @@ def capture():
                         )
                     )
                 faces = np.array([list(t.vertices) for t in mesh.loop_triangles])
+                if obj["position_id"] == knob_id:
+                    fasteners[knob_id] = (vertices.tolist(), faces.tolist())
                 a, b, c = vertices[faces].transpose(1, 0, 2)
                 volumes = np.einsum("ij,ij->i", a, np.cross(b, c)) / 6
                 center = volumes @ ((a + b + c) / 4) / volumes.sum()
@@ -176,6 +256,12 @@ def capture():
                         *[round(handedness * x, 4) for x in rows[-1]["moment_about_M5_Nmm_per_N"]],
                     ]
                 )
+            m5_stacks[wrist] = dict(
+                bolt=bolt_id,
+                nut=nut_id,
+                knob=knob_id,
+                **measure_m5(fasteners[bolt_id], fasteners[nut_id], fasteners[knob_id], ray),
+            )
             assert len(bounds) == len(payload)
             cartridge_bounds[wrist] = dict(
                 cartridge=cartridge["position_id"],
@@ -201,6 +287,8 @@ def capture():
         json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     )
 
+    hardware = dict(source_sha256=case["source_sha256"], frame=case["frame"], wrists=m5_stacks)
+    (HERE / "m5-length.json").write_text(json.dumps(hardware, indent=2, allow_nan=False) + "\n")
     tooth_record = dict(
         source_sha256=case["source_sha256"], frame=case["frame"], wrists=tooth_profiles
     )

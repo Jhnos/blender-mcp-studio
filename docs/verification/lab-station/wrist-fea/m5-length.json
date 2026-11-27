@@ -1,0 +1,184 @@
+{
+  "source_sha256": "fcd7eae61ef53caef1e378325ded7988cb0880da8ff686aba3d218f2fbf103a1",
+  "frame": 1,
+  "wrists": {
+    "EC78-DST-044": {
+      "bolt": "EC78-DST-020",
+      "nut": "EC78-DST-022",
+      "knob": "EC78-DST-021",
+      "ideal_sw8_socket_samples": [
+        {
+          "distance_from_head_bearing_mm": 0.05,
+          "aligned_min_radial_gap_mm": 0.1569217058540051,
+          "rotated_30_min_radial_gap_mm": -0.45204674029637193
+        },
+        {
+          "distance_from_head_bearing_mm": 1.75,
+          "aligned_min_radial_gap_mm": 0.1569217058540051,
+          "rotated_30_min_radial_gap_mm": -0.4520468920132217
+        },
+        {
+          "distance_from_head_bearing_mm": 3.45,
+          "aligned_min_radial_gap_mm": 0.1569217058540051,
+          "rotated_30_min_radial_gap_mm": -0.4520468920132217
+        }
+      ],
+      "head_across_flats_range_mm": [
+        7.967432136574131,
+        7.967433165494688
+      ],
+      "underhead_length_mm": 27.999999701973003,
+      "head_height_mm": 4.000000223516974,
+      "bearing_to_nut_entry_mm": 23.29999753828026,
+      "nut_height_mm": 4.000001539631435,
+      "tip_beyond_nut_mm": 0.7000006240613099,
+      "scenarios": [
+        {
+          "underhead_length_mm": 20,
+          "nut_height_mm": 4.0,
+          "tip_from_entry_mm": -3.299997538280259,
+          "axial_overlap_mm": 0.0,
+          "tip_from_outer_face_mm": -7.299997538280259
+        },
+        {
+          "underhead_length_mm": 20,
+          "nut_height_mm": 4.7,
+          "tip_from_entry_mm": -3.299997538280259,
+          "axial_overlap_mm": 0.0,
+          "tip_from_outer_face_mm": -7.999997538280259
+        },
+        {
+          "underhead_length_mm": 25,
+          "nut_height_mm": 4.0,
+          "tip_from_entry_mm": 1.7000024617197411,
+          "axial_overlap_mm": 1.7000024617197411,
+          "tip_from_outer_face_mm": -2.299997538280259
+        },
+        {
+          "underhead_length_mm": 25,
+          "nut_height_mm": 4.7,
+          "tip_from_entry_mm": 1.7000024617197411,
+          "axial_overlap_mm": 1.7000024617197411,
+          "tip_from_outer_face_mm": -2.999997538280259
+        },
+        {
+          "underhead_length_mm": 28,
+          "nut_height_mm": 4.0,
+          "tip_from_entry_mm": 4.700002461719741,
+          "axial_overlap_mm": 4.0,
+          "tip_from_outer_face_mm": 0.7000024617197411
+        },
+        {
+          "underhead_length_mm": 28,
+          "nut_height_mm": 4.7,
+          "tip_from_entry_mm": 4.700002461719741,
+          "axial_overlap_mm": 4.7,
+          "tip_from_outer_face_mm": 2.4617197409426694e-06
+        },
+        {
+          "underhead_length_mm": 30,
+          "nut_height_mm": 4.0,
+          "tip_from_entry_mm": 6.700002461719741,
+          "axial_overlap_mm": 4.0,
+          "tip_from_outer_face_mm": 2.700002461719741
+        },
+        {
+          "underhead_length_mm": 30,
+          "nut_height_mm": 4.7,
+          "tip_from_entry_mm": 6.700002461719741,
+          "axial_overlap_mm": 4.7,
+          "tip_from_outer_face_mm": 2.000002461719741
+        }
+      ]
+    },
+    "EC78-TRI-036": {
+      "bolt": "EC78-TRI-012",
+      "nut": "EC78-TRI-014",
+      "knob": "EC78-TRI-013",
+      "ideal_sw8_socket_samples": [
+        {
+          "distance_from_head_bearing_mm": 0.05,
+          "aligned_min_radial_gap_mm": 0.15692219104906346,
+          "rotated_30_min_radial_gap_mm": -0.4520471242682573
+        },
+        {
+          "distance_from_head_bearing_mm": 1.75,
+          "aligned_min_radial_gap_mm": 0.15692171421190526,
+          "rotated_30_min_radial_gap_mm": -0.4520471242682573
+        },
+        {
+          "distance_from_head_bearing_mm": 3.45,
+          "aligned_min_radial_gap_mm": 0.15692171421190526,
+          "rotated_30_min_radial_gap_mm": -0.45204744986192846
+        }
+      ],
+      "head_across_flats_range_mm": [
+        7.967433696320716,
+        7.967437274764224
+      ],
+      "underhead_length_mm": 28.00000933364649,
+      "head_height_mm": 4.000002920076163,
+      "bearing_to_nut_entry_mm": 23.30000300317313,
+      "nut_height_mm": 4.0000065768016295,
+      "tip_beyond_nut_mm": 0.6999997536717286,
+      "scenarios": [
+        {
+          "underhead_length_mm": 20,
+          "nut_height_mm": 4.0,
+          "tip_from_entry_mm": -3.3000030031731313,
+          "axial_overlap_mm": 0.0,
+          "tip_from_outer_face_mm": -7.300003003173131
+        },
+        {
+          "underhead_length_mm": 20,
+          "nut_height_mm": 4.7,
+          "tip_from_entry_mm": -3.3000030031731313,
+          "axial_overlap_mm": 0.0,
+          "tip_from_outer_face_mm": -8.00000300317313
+        },
+        {
+          "underhead_length_mm": 25,
+          "nut_height_mm": 4.0,
+          "tip_from_entry_mm": 1.6999969968268687,
+          "axial_overlap_mm": 1.6999969968268687,
+          "tip_from_outer_face_mm": -2.3000030031731313
+        },
+        {
+          "underhead_length_mm": 25,
+          "nut_height_mm": 4.7,
+          "tip_from_entry_mm": 1.6999969968268687,
+          "axial_overlap_mm": 1.6999969968268687,
+          "tip_from_outer_face_mm": -3.0000030031731315
+        },
+        {
+          "underhead_length_mm": 28,
+          "nut_height_mm": 4.0,
+          "tip_from_entry_mm": 4.699996996826869,
+          "axial_overlap_mm": 4.0,
+          "tip_from_outer_face_mm": 0.6999969968268687
+        },
+        {
+          "underhead_length_mm": 28,
+          "nut_height_mm": 4.7,
+          "tip_from_entry_mm": 4.699996996826869,
+          "axial_overlap_mm": 4.699996996826869,
+          "tip_from_outer_face_mm": -3.0031731315105503e-06
+        },
+        {
+          "underhead_length_mm": 30,
+          "nut_height_mm": 4.0,
+          "tip_from_entry_mm": 6.699996996826869,
+          "axial_overlap_mm": 4.0,
+          "tip_from_outer_face_mm": 2.6999969968268687
+        },
+        {
+          "underhead_length_mm": 30,
+          "nut_height_mm": 4.7,
+          "tip_from_entry_mm": 6.699996996826869,
+          "axial_overlap_mm": 4.7,
+          "tip_from_outer_face_mm": 1.9999969968268685
+        }
+      ]
+    }
+  }
+}
