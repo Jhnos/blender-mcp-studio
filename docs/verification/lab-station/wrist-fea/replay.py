@@ -18,7 +18,7 @@ CASE = json.loads((HERE / "case.json").read_text())
 LAM, MU = lame_parameters(CASE["E_reference_MPa"], CASE["poisson_reference"])
 
 
-def solve_case(mesh, fixed, loaded, band, field_path=None):
+def solve_case(mesh, fixed, loaded, band, field_path=None, direction=(0.0, 0.0, -1.0)):
     basis = Basis(mesh, ElementVector(ElementTetP1()))
     stiffness = asm(linear_elasticity(LAM, MU), basis)
     corners = mesh.p[:, mesh.facets[:, loaded]]
@@ -29,9 +29,12 @@ def solve_case(mesh, fixed, loaded, band, field_path=None):
         / 2
     )
     force = np.zeros(basis.N)
-    for nodes in mesh.facets[:, loaded]:
-        np.add.at(force, basis.nodal_dofs[2, nodes], CASE["load_N"] * areas / (3 * areas.sum()))
-    assert np.isclose(force.sum(), CASE["load_N"])
+    resultant = abs(CASE["load_N"]) * np.asarray(direction)
+    assert np.isclose(np.linalg.norm(direction), 1.0)
+    for axis, component in enumerate(resultant):
+        for nodes in mesh.facets[:, loaded]:
+            np.add.at(force, basis.nodal_dofs[axis, nodes], component * areas / (3 * areas.sum()))
+    assert np.allclose(force[basis.nodal_dofs].sum(axis=1), resultant)
     constrained = basis.get_dofs(facets=fixed).all()
     u = solve(*condense(stiffness, force, D=constrained))
     residual = stiffness @ u - force
@@ -95,7 +98,7 @@ def beam():
     return dict(**row, beam_theory_mm=exact, relative_error=error)
 
 
-def wrist(surface, yz, max_volume, field_path=None):
+def wrist(surface, yz, max_volume, field_path=None, direction=(0.0, 0.0, -1.0)):
     solid = md.Manifold(
         md.Mesh64(np.asarray(surface["vertices"]), np.asarray(surface["faces"], dtype=np.uint64))
     )
@@ -114,11 +117,12 @@ def wrist(surface, yz, max_volume, field_path=None):
         return np.max(np.abs(radii - 2.7), axis=0) < 0.01
 
     supports = [boundary[bore(axis)] for axis in [(0, 0), (0, 32)]]
-    load = boundary[bore(yz) & (vertices[2].mean(axis=0) < yz[1])]
+    radial = vertices[1:].mean(axis=1) - np.asarray(yz)[:, None]
+    load = boundary[bore(yz) & (np.asarray(direction)[1:] @ radial > 0.0)]
     assert min(map(len, [load, *supports])) > 0
     y = mesh.p[1, mesh.t].mean(axis=0)
     band = (y > yz[0] * 0.45) & (y < yz[0] * 0.55)
-    row = solve_case(mesh, np.concatenate(supports), load, band, field_path)
+    row = solve_case(mesh, np.concatenate(supports), load, band, field_path, direction)
     a, b, c = np.asarray(surface["vertices"])[surface["faces"]].transpose(1, 0, 2)
     native_volume = abs(np.sum(a * np.cross(b, c)) / 6)
     assert abs(row["volume_mm3"] / native_volume - 1) < 1e-6, (row, native_volume)
@@ -130,6 +134,11 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("output", type=Path)
     cli.add_argument("--fields", type=Path, help="Directory for the finest boundary stress fields")
+    cli.add_argument(
+        "--world-down",
+        action="store_true",
+        help="Orient the M5 force and loaded half-bore with first-frame world gravity",
+    )
     args = cli.parse_args()
     if args.fields:
         args.fields.mkdir(parents=True, exist_ok=True)
@@ -146,10 +155,27 @@ if __name__ == "__main__":
         "surface_sha256": hashlib.sha256(inputs.read_bytes()).hexdigest(),
         "beam": beam(),
     }
+    if args.world_down:
+        inventory = HERE / "gravity-inventory.json"
+        gravity = json.loads(inventory.read_bytes())
+        assert (
+            gravity["source_sha256"] == CASE["source_sha256"] and gravity["frame"] == CASE["frame"]
+        )
+        report["gravity_inventory_sha256"] = hashlib.sha256(inventory.read_bytes()).hexdigest()
     for name, yz in CASE["M5_axis_yz_mm"].items():
         field = args.fields / f"{name}.npz" if args.fields else None
         limits = CASE["max_tet_volume_mm3"]
-        result = [wrist(surfaces[name], yz, v, field if v == limits[-1] else None) for v in limits]
+        direction = (
+            gravity["assemblies"][name]["local_world_down"] if args.world_down else (0.0, 0.0, -1.0)
+        )
+        if args.world_down:
+            rotation = np.asarray(gravity["assemblies"][name]["world_to_local_rotation"])
+            assert np.allclose(rotation.T @ rotation, np.eye(3), atol=1e-6)
+            assert np.allclose(direction, -rotation[:, 2], atol=1e-7)
+        result = [
+            wrist(surfaces[name], yz, v, field if v == limits[-1] else None, direction)
+            for v in limits
+        ]
         print(name, result, flush=True)
         changes = {}
         for metric, threshold in [

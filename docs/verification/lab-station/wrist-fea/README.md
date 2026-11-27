@@ -52,3 +52,26 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /tmp/ec78-wrist-fea/bin/python "
 重用 scikit-fem 12.0.2 的線彈性組裝器（BSD）、TetGen Python 0.8.4 的體積網格（包裝器 MIT，底層 TetGen AGPL）及 Manifold 3.5.1 的表面處理（Apache-2.0）。依賴由分析環境另外安裝。這條路直接讀取既有網格；接觸和預緊階段可再評估 CalculiX。盤點採用 blender-mcp-studio、academic-rigor、既有單一 runtime 取證及獨立 Python 求解環境。[scikit-fem](https://github.com/kinnala/scikit-fem) · [TetGen Python](https://github.com/pyvista/tetgen) · [Manifold](https://github.com/elalish/manifold)
 
 需要重畫外表面圖時，在求解命令附加 `--fields /tmp/ec78-fields`，以備有 NumPy 與 Matplotlib 的 Python 執行 `plot_fields.py /tmp/ec78-fields /tmp/ec78-stress.png`。
+
+## 首格整機鉛直施力
+
+[Blender 實測] 現有 runtime 在背景讀取同一候選的 Scene 第 1 格。兩腕局部座標中的世界鉛直向下皆約為 (0, −0.585, −0.811)，與本地 −Z 夾 35.79°。逐項擷取 DST 腕及其具位置號的後代 22 件，三探頭側 19 件。每件三角化網格的各邊均恰有兩個相鄰面。以均質假設求幾何中心，在腕件本地座標中計算中心相對 C 孔中心、M5 軸上基準點的向量與單位重力方向的外積。這六個力臂分量乘以重量（N），可得對應基準點的力矩（N·mm）。[41 件力臂表](load-arms.csv) · [完整座標與來源](gravity-inventory.json)
+
+例如 DST-016 滴管模型在 C 軸的重力力臂分量為 −33.08 mm，TRI-003 EC 探頭為 −32.65 mm。玻璃內腔、液量、電極內構與列印填充都會移動成件重心。表內包含銷與扣片，各件負荷如何傳到 C、D 或 M5 取決於實際支承。機構工程須分別取得成件重量、重心、線束牽引與浸液載荷，再建立完整自由體圖。
+
+[工程工況] 保持原算例的兩孔固定、參考材料、力值與細化門檻，將 1 N 合力沿世界鉛直施加於 M5 孔朝該方向的半圓孔壁。這項對照同時包含受力方向和對應孔壁區域的改變。探頭偏置力矩、腕件自重和實際齒面預緊仍屬後續工況。
+
+| 腕件 | 1 N 沿整機鉛直的位移量 mm | 相對本地 −Z 工況 | 中段 P95 應力 MPa | 末次細化位移／應力變化 |
+|---|---:|---:|---:|---:|
+| DST-044 | 0.06181 | 2.16 倍 | 0.3015 | 1.60%／1.27% |
+| TRI-036 | 0.01745 | 1.72 倍 | 0.1513 | 1.56%／1.28% |
+
+兩端各五層，兩次末段細化均通過原門檻。位移量取施力面沿力向的平均位移絕對值。首格的方向選擇對 DST 的撓度影響較大，後續台架應記錄安裝姿態與實際施力點。[五層鉛直工況結果](gravity-results.json)
+
+在專案 Python 環境中可用既有 Blender socket 更新台帳。求解沿用上節的獨立環境。
+
+```bash
+case_dir=docs/verification/lab-station/wrist-fea
+PYTHONPATH=. python "$case_dir/capture_gravity.py"
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /tmp/ec78-wrist-fea/bin/python "$case_dir/replay.py" /tmp/ec78-gravity-result.json --world-down
+```
