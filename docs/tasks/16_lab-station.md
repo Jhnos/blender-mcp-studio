@@ -69,7 +69,7 @@
 
 ### Verified facts
 
-- r7 整機第 1 格已有[可搜尋的 181 個組件位置與共用幾何編號](../../models/ec78-r7-component-index/README.md)。三探頭腕件為 EC78-TRI-036。[r4／r7／r12 雙腕十個位置對照與副本](../../models/ec78-r7-component-index/cross-version/README.md)按原生幾何核對。已擴充為[全機逐件盤點與 r4 雙腕機構修訂候選](../../models/ec78-r7-component-index/cross-version/whole-review.md)，初驗為首格靜態。[15 對首格剖面與承靠修訂](../../models/ec78-r7-component-index/contact-review/README.md)將 DST-033 改為共用 G101；已有[雙腕單位載荷求解基準](../verification/lab-station/wrist-fea/README.md)，第 1 格由現有 Blender 重讀兩腕及後代共 41 個位置，取得[相對 C 與 M5 的力臂](../verification/lab-station/wrist-fea/load-arms.csv)。實際承載待成件重量、重心、線束拉力、支承及材料輸入。
+- r7 整機第 1 格已有[可搜尋的 181 個組件位置與共用幾何編號](../../models/ec78-r7-component-index/README.md)。三探頭腕件為 EC78-TRI-036。[r4／r7／r12 雙腕十個位置對照與副本](../../models/ec78-r7-component-index/cross-version/README.md)按原生幾何核對。已擴充為[全機逐件盤點與 r4 雙腕機構修訂候選](../../models/ec78-r7-component-index/cross-version/whole-review.md)，初驗為首格靜態。[15 對首格剖面與承靠修訂](../../models/ec78-r7-component-index/contact-review/README.md)將 DST-033 改為共用 G101；已有[雙腕單位載荷求解基準](../verification/lab-station/wrist-fea/README.md)，第 1 格由現有 Blender 重讀兩腕及後代共 41 個位置，取得[相對 C 與 M5 的力臂](../verification/lab-station/wrist-fea/load-arms.csv)。已查得三探頭腕為鏡射基底，表中 RH 欄位按實機右手定則，兩端[卡匣扭矩界線](../verification/lab-station/wrist-fea/README.md#卡匣重量對齒座的扭矩)已用整機頂點逐點核對。實際承載待成件重量、重心、線束拉力、支承及材料輸入。
 
 - 正式交付由 [ModelSpec](../../models/lab-station/model-spec.json) 選版，候選由[任務索引](00_INDEX.md#接手)指引。
 - 共用建模服務已有版本化配方註冊，治具設計基準見[反力面與配方契約](../verification/lab-station/25-insert-fixture-basis.md)。
