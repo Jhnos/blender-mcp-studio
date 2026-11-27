@@ -9,6 +9,61 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 
 
+def sample_teeth(base, seat, axis, handedness, wrist_ray):
+    """Compare two static opposing profiles after angular reindexing at the saved pose."""
+    import numpy as np
+    from mathutils.bvhtree import BVHTree
+
+    samples = 2304
+    angles = np.arange(samples) * (2 * np.pi / samples)
+    radii = (4.3, 6.0, 7.8)
+    profiles = []
+    for obj, ray in ((base, wrist_ray), (seat, -wrist_ray)):
+        transform = np.linalg.inv(np.asarray(base.matrix_world, dtype=float)) @ np.array(
+            obj.matrix_world
+        )
+        mesh = obj.data
+        mesh.calc_loop_triangles()
+        coords = np.array([v.co[:] for v in mesh.vertices])
+        verts = 1000 * (coords @ transform[:3, :3].T + transform[:3, 3])
+        tree = BVHTree.FromPolygons(
+            verts.tolist(), [t.vertices[:] for t in mesh.loop_triangles], all_triangles=True
+        )
+        rings = []
+        for radius in radii:
+            values = []
+            for angle in angles:
+                origin = (
+                    -100 * ray,
+                    axis[0] + radius * np.cos(angle),
+                    axis[1] + radius * np.sin(angle),
+                )
+                hit = tree.ray_cast(origin, (ray, 0, 0), 200)[0]
+                assert hit is not None, (obj.name, radius, angle)
+                values.append(hit.x)
+            rings.append(values)
+        profiles.append(np.array(rings))
+    wrist, socket = profiles
+    rows = []
+    for index in range(-96, 97):
+        shift = handedness * index
+        gap = wrist_ray * (wrist - np.roll(socket, shift, axis=1))
+        rows.append([index * 360 / samples, *np.maximum(0, -gap.min(axis=1)).tolist()])
+    lifts = np.asarray(rows)[:, 1:]
+    assert np.max(lifts[[0, 96, 192]]) < 0.001
+    assert np.min(lifts[[48, 144]]) > 0.1
+    return dict(
+        wrist=base["position_id"],
+        seat=seat["position_id"],
+        rays_per_ring=samples,
+        radii_mm=radii,
+        wrist_profile_height_mm=np.ptp(wrist, axis=1).tolist(),
+        seat_profile_height_mm=np.ptp(socket, axis=1).tolist(),
+        columns=["RH_phase_deg", *[f"min_lift_at_r{r}_mm" for r in radii]],
+        rows=rows,
+    )
+
+
 def capture():
     import bpy
     import numpy as np
@@ -25,6 +80,7 @@ def capture():
     assemblies = {}
     load_rows = []
     cartridge_bounds = {}
+    tooth_profiles = {}
     cartridge_ids = {"EC78-DST-044": "EC78-DST-045", "EC78-TRI-036": "EC78-TRI-043"}
     try:
         with bpy.data.libraries.load(str(source)) as (_, data):
@@ -42,6 +98,11 @@ def capture():
             handedness = int(np.sign(np.linalg.det(rotation)))
             direction = rotation.T @ np.array([0.0, 0.0, -1.0])
             gravity_world = np.array([0.0, 0.0, -1.0])
+            seat_id, ray = {
+                "EC78-DST-044": ("EC78-DST-046", -1),
+                "EC78-TRI-036": ("EC78-TRI-044", 1),
+            }[wrist]
+            tooth_profiles[wrist] = sample_teeth(base, objects[seat_id], axis, handedness, ray)
             cartridge = objects[cartridge_ids[wrist]]
             payload = {cartridge, *cartridge.children_recursive}
             assert payload.issubset(set(base.children_recursive))
@@ -139,6 +200,11 @@ def capture():
     (HERE / "gravity-inventory.json").write_text(
         json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     )
+
+    tooth_record = dict(
+        source_sha256=case["source_sha256"], frame=case["frame"], wrists=tooth_profiles
+    )
+    (HERE / "tooth-profiles.json").write_text(json.dumps(tooth_record, allow_nan=False) + "\n")
 
     envelope = dict(
         source_sha256=case["source_sha256"], frame=case["frame"], cartridges=cartridge_bounds
