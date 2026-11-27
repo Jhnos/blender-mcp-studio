@@ -89,7 +89,53 @@
           "axial_overlap_mm": 4.7,
           "tip_from_outer_face_mm": 2.000002461719741
         }
-      ]
+      ],
+      "authored_release": {
+        "controls": [
+          {
+            "position": "EC78-DST-020",
+            "control": "\u6bdb\u7d30\u7ba1\u8155\u7aef\u9000\u9f52",
+            "channels": [
+              "location"
+            ],
+            "first_key": 1347,
+            "first_maximum_key": 1364,
+            "peak_constraint_influence": 1.0,
+            "signed_travel_mm": 2.0000000949949026,
+            "keys": 613
+          },
+          {
+            "position": "EC78-DST-021",
+            "control": "\u6bdb\u7d30\u7ba1\u8155\u7aef\u9000\u9f52",
+            "channels": [
+              "location"
+            ],
+            "first_key": 1347,
+            "first_maximum_key": 1364,
+            "peak_constraint_influence": 1.0,
+            "signed_travel_mm": 2.0000000949949026,
+            "keys": 613
+          },
+          {
+            "position": "EC78-DST-046",
+            "control": "\u6bdb\u7d30\u7ba1\u8155\u7aef\u8abf\u89d2",
+            "channels": [
+              "location",
+              "rotation_euler"
+            ],
+            "first_key": 1347,
+            "first_maximum_key": 1364,
+            "peak_constraint_influence": 1.0,
+            "signed_travel_mm": 2.0000000949949026,
+            "keys": 613
+          }
+        ],
+        "fixed_nut": "EC78-DST-022",
+        "travel_mm": 2.0000000949949026,
+        "overlap_at_commanded_travel_mm": 2.7000020686978417,
+        "tip_from_nut_exit_mm": -1.2999994709335931,
+        "overlap_25mm_bolt_mm": 0
+      }
     },
     "EC78-TRI-036": {
       "bolt": "EC78-TRI-012",
@@ -178,7 +224,53 @@
           "axial_overlap_mm": 4.7,
           "tip_from_outer_face_mm": 1.9999969968268685
         }
-      ]
+      ],
+      "authored_release": {
+        "controls": [
+          {
+            "position": "EC78-TRI-012",
+            "control": "\u4e09\u63a2\u982d\u8155\u7aef\u9000\u9f52",
+            "channels": [
+              "location"
+            ],
+            "first_key": 1962,
+            "first_maximum_key": 1979,
+            "peak_constraint_influence": 1.0,
+            "signed_travel_mm": -2.0000000949949026,
+            "keys": 425
+          },
+          {
+            "position": "EC78-TRI-013",
+            "control": "\u4e09\u63a2\u982d\u8155\u7aef\u9000\u9f52",
+            "channels": [
+              "location"
+            ],
+            "first_key": 1962,
+            "first_maximum_key": 1979,
+            "peak_constraint_influence": 1.0,
+            "signed_travel_mm": -2.0000000949949026,
+            "keys": 425
+          },
+          {
+            "position": "EC78-TRI-044",
+            "control": "\u4e09\u63a2\u982d\u8155\u7aef\u8abf\u89d2",
+            "channels": [
+              "location",
+              "rotation_euler"
+            ],
+            "first_key": 1962,
+            "first_maximum_key": 1979,
+            "peak_constraint_influence": 1.0,
+            "signed_travel_mm": -2.0000000949949026,
+            "keys": 425
+          }
+        ],
+        "fixed_nut": "EC78-TRI-014",
+        "travel_mm": 2.0000000949949026,
+        "overlap_at_commanded_travel_mm": 2.7000062354784546,
+        "tip_from_nut_exit_mm": -1.3000003413231749,
+        "overlap_25mm_bolt_mm": 0
+      }
     }
   }
 }

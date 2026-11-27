@@ -133,6 +133,63 @@ def measure_m5(bolt, nut, knob_mesh, direction):
     )
 
 
+def release_keys(bolt, knob, seat, nut, stack):
+    """Read authored controls without evaluating another scene frame."""
+    import numpy as np
+
+    controls = []
+    strokes = []
+    for obj in (bolt, knob, seat):
+        constraint = obj.constraints["離杯調腕路徑"]
+        assert constraint.type == "COPY_TRANSFORMS" and not constraint.mute
+        ctrl = constraint.target.parent
+        anim = ctrl.animation_data
+        (layer,) = anim.action.layers
+        (strip,) = layer.strips
+        curves = strip.channelbag(anim.action_slot).fcurves
+        for index in (1, 2):
+            cross_axis = curves.find("location", index=index)
+            assert all(abs(point.co.y) < 1e-8 for point in cross_axis.keyframe_points)
+        curve = curves.find("location", index=0)
+        keys = np.array([tuple(key.co) for key in curve.keyframe_points])
+        displacement = (keys[:, 1] - keys[0, 1]) * 1000
+        first_full = int(np.argmax(abs(displacement)))
+        owner_anim = obj.animation_data
+        (owner_layer,) = owner_anim.action.layers
+        (owner_strip,) = owner_layer.strips
+        influence = owner_strip.channelbag(owner_anim.action_slot).fcurves.find(
+            constraint.path_from_id("influence")
+        )
+        peak_influence = influence.evaluate(float(keys[first_full, 0]))
+        assert abs(peak_influence - 1) < 1e-6
+        strokes.append(np.column_stack((keys[:, 0], displacement)))
+        controls.append(
+            dict(
+                position=obj["position_id"],
+                control=ctrl.name,
+                channels=sorted({fc.data_path for fc in curves}),
+                first_key=int(keys[0, 0]),
+                first_maximum_key=int(keys[first_full, 0]),
+                peak_constraint_influence=peak_influence,
+                signed_travel_mm=float(displacement[first_full]),
+                keys=len(keys),
+            )
+        )
+    assert all(np.allclose(strokes[0], other, rtol=0, atol=1e-5) for other in strokes[1:])
+    assert nut.parent == bolt.parent and not nut.constraints and not nut.animation_data
+    travel = abs(controls[0]["signed_travel_mm"])
+    reach = stack["bearing_to_nut_entry_mm"] + travel
+    overlap = min(stack["nut_height_mm"], max(0, stack["underhead_length_mm"] - reach))
+    return dict(
+        controls=controls,
+        fixed_nut=nut["position_id"],
+        travel_mm=travel,
+        overlap_at_commanded_travel_mm=overlap,
+        tip_from_nut_exit_mm=stack["underhead_length_mm"] - reach - stack["nut_height_mm"],
+        overlap_25mm_bolt_mm=min(stack["nut_height_mm"], max(0, 25 - reach)),
+    )
+
+
 def capture():
     import bpy
     import numpy as np
@@ -261,6 +318,13 @@ def capture():
                 nut=nut_id,
                 knob=knob_id,
                 **measure_m5(fasteners[bolt_id], fasteners[nut_id], fasteners[knob_id], ray),
+            )
+            m5_stacks[wrist]["authored_release"] = release_keys(
+                objects[bolt_id],
+                objects[knob_id],
+                objects[seat_id],
+                objects[nut_id],
+                m5_stacks[wrist],
             )
             assert len(bounds) == len(payload)
             cartridge_bounds[wrist] = dict(
