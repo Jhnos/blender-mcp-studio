@@ -1,0 +1,179 @@
+{
+  "source_sha256": "fcd7eae61ef53caef1e378325ded7988cb0880da8ff686aba3d218f2fbf103a1",
+  "frame": 1,
+  "sliding_results_sha256": "73e3a9aaba2a9a30bbf242db62a2372a376fb26e6458faded0a6d69d2147a8c6",
+  "joints": [
+    {
+      "pin": "EC78-DST-033",
+      "wrist": "EC78-DST-044",
+      "link": "EC78-DST-042",
+      "bore": "C",
+      "wrist_local_direction": [
+        0.0,
+        0.8001416474017059,
+        0.5998110903386868
+      ],
+      "pin_to_wrist": {
+        "disjoint_at_mm": 0.29609162106340103,
+        "gap_mm": 3.157329908636786e-06,
+        "overlap_at_mm": 0.296191621063401,
+        "overlap_mm3": 1.7875626170884646e-06,
+        "overlap_axial_x_mm": [
+          -9.099987809887033,
+          1.6682537731379397e-05
+        ],
+        "overlap_radius_from_shifted_pin_mm": [
+          2.399838016646747,
+          2.4000475466299966
+        ]
+      },
+      "pin_to_link_reverse": {
+        "disjoint_at_mm": 0.29658769959211734,
+        "gap_mm": 2.7710668431261174e-06,
+        "overlap_at_mm": 0.2966876995921173,
+        "overlap_mm3": 8.981641292397897e-07,
+        "overlap_axial_x_mm": [
+          0.200015559995987,
+          4.000006695294328
+        ],
+        "overlap_radius_from_shifted_pin_mm": [
+          2.39969864265189,
+          2.3999562318168213
+        ]
+      },
+      "link_to_wrist_straight_line_mm": [
+        0.5926793206555183,
+        0.5928793206555183
+      ]
+    },
+    {
+      "pin": "EC78-DST-035",
+      "wrist": "EC78-DST-044",
+      "link": "EC78-DST-041",
+      "bore": "D",
+      "wrist_local_direction": [
+        0.0,
+        -0.9319685834680765,
+        -0.362539045384779
+      ],
+      "pin_to_wrist": {
+        "disjoint_at_mm": 0.2960233308978927,
+        "gap_mm": 2.679324383190748e-06,
+        "overlap_at_mm": 0.29612333089789267,
+        "overlap_mm3": 1.668589039834198e-06,
+        "overlap_axial_x_mm": [
+          -9.399984433655579,
+          -1.1999857903397286
+        ],
+        "overlap_radius_from_shifted_pin_mm": [
+          2.399814000690179,
+          2.4000247816433684
+        ]
+      },
+      "pin_to_link_reverse": {
+        "disjoint_at_mm": 0.2965757344892387,
+        "gap_mm": 3.0860470021009094e-06,
+        "overlap_at_mm": 0.2966757344892387,
+        "overlap_mm3": 7.934587332294108e-07,
+        "overlap_axial_x_mm": [
+          -17.19998773209031,
+          -13.799928117432238
+        ],
+        "overlap_radius_from_shifted_pin_mm": [
+          2.3997184245954464,
+          2.3999745322791632
+        ]
+      },
+      "link_to_wrist_straight_line_mm": [
+        0.5925990653871314,
+        0.5927990653871313
+      ]
+    },
+    {
+      "pin": "EC78-TRI-025",
+      "wrist": "EC78-TRI-036",
+      "link": "EC78-TRI-034",
+      "bore": "C",
+      "wrist_local_direction": [
+        0.0,
+        0.7858273603002782,
+        0.6184459231036267
+      ],
+      "pin_to_wrist": {
+        "disjoint_at_mm": 0.296120598857491,
+        "gap_mm": 3.1500877380816873e-06,
+        "overlap_at_mm": 0.29622059885749097,
+        "overlap_mm3": 1.6967064826858995e-06,
+        "overlap_axial_x_mm": [
+          -8.900095477355826,
+          -0.2999062450373409
+        ],
+        "overlap_radius_from_shifted_pin_mm": [
+          2.39980470301117,
+          2.4000142422847097
+        ]
+      },
+      "pin_to_link_reverse": {
+        "disjoint_at_mm": 0.2967802262819761,
+        "gap_mm": 2.8530324752714137e-06,
+        "overlap_at_mm": 0.2968802262819761,
+        "overlap_mm3": 8.90538162499657e-07,
+        "overlap_axial_x_mm": [
+          0.20003588953605925,
+          4.000036085772362
+        ],
+        "overlap_radius_from_shifted_pin_mm": [
+          2.399732342329613,
+          2.3999898870221372
+        ]
+      },
+      "link_to_wrist_straight_line_mm": [
+        0.5929008251394671,
+        0.593100825139467
+      ]
+    },
+    {
+      "pin": "EC78-TRI-027",
+      "wrist": "EC78-TRI-036",
+      "link": "EC78-TRI-033",
+      "bore": "D",
+      "wrist_local_direction": [
+        0.0,
+        -0.9838548486820005,
+        -0.17896825619343204
+      ],
+      "pin_to_wrist": {
+        "disjoint_at_mm": 0.29579994916960245,
+        "gap_mm": 2.5911030857458813e-06,
+        "overlap_at_mm": 0.29589994916960244,
+        "overlap_mm3": 1.5357643721215824e-06,
+        "overlap_axial_x_mm": [
+          -9.100094283475578,
+          -1.499902385468965
+        ],
+        "overlap_radius_from_shifted_pin_mm": [
+          2.3997920635081273,
+          2.4000031271741493
+        ]
+      },
+      "pin_to_link_reverse": {
+        "disjoint_at_mm": 0.29629553988823654,
+        "gap_mm": 2.9976163835092097e-06,
+        "overlap_at_mm": 0.2963955398882365,
+        "overlap_mm3": 7.938395871201854e-07,
+        "overlap_axial_x_mm": [
+          -17.199994622743237,
+          -13.799941753174803
+        ],
+        "overlap_radius_from_shifted_pin_mm": [
+          2.3997430972212017,
+          2.400000162713017
+        ]
+      },
+      "link_to_wrist_straight_line_mm": [
+        0.5920954890578389,
+        0.5922954890578389
+      ]
+    }
+  ]
+}
