@@ -25,7 +25,7 @@ Population: 註冊表實例與其命名空間下的物件(hand-v3 = `HJ_V3_`);`m
 | HF-1 | SF-11 | 兩份 V3 契約 | 20 / 14 全 PASS | A 機器(真機) | **PASS**(M3,新產生器 20/14) |
 | HF-3 / VOC-4 | SF-12 | 精簡契約 | 全 PASS | A 機器(真機) | **PASS**(M6:20/14;第一次擺位被 `disjoint_groups` 擋下) |
 | HF-7 / PS-5 | SF-13 | `--real` | 秒數;釘住測試 | A 機器 | **PASS**(M1:8 s,`test_real_ci_gates_the_hand_contracts`) |
-| FF-17 | SF-14 | 每個新閘門 | 已知會紅的輸入真的紅 | A 機器 | 持續 |
+| FF-17 | SF-14 | 每個新自動檢查 | 已知會紅的輸入真的紅 | A 機器 | 持續 |
 | FF-16 | SF-17 | 任務索引 | 唯一 ACTIVE = 08 | A 機器 | **PASS**(M0) |
 | DS-3 | — | V1/V2/V6 包 | 位元組不變 | A 機器 | **PASS**(既有測試) |
 | 像不像手、握姿、針筒 | — | 精簡實例渲染圖 | 使用者裁決 | **B 使用者** | **PASS**:使用者 2026-09-09「三張圖可以」;已發布 `models/hand-compact/`(D-008 完成) |

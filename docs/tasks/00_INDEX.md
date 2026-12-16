@@ -8,15 +8,15 @@ Read this file first after a new conversation, compaction, or terminal restart.
 - **目前候選**　[DST r12](../verification/lab-station/24-dst-end-audit.md)有單件與首格冷工具的數位靜態證據。整機熱裝反例仍失敗，裸件預埋列為工法方向。溫度端、共用件及先前候選的收據見任務交接。
 - **下一步**　[goot M3 三孔行程與可操作原生檔](../verification/lab-station/26-m3-hot-tool-stroke.md)已完成裸件直線進退及指定握姿的數位檢查。依[實物試片驗證單](../verification/lab-station/27-m3-coupon-test.md)安排材料試片確認齊平熱印、退出帶起與冷卻後抗拔。三孔已開檔的獨立 GUI 試用辨識 9/9 個姿態，錯選後 3 步復原，最後停在 A41。
 - **雙腕分析**　開啟[r4 候選與 15 對剖面](../../models/ec78-r7-component-index/contact-review/README.md)查首格配對、M5 選型及退齒留牙。[應力基準](../verification/lab-station/wrist-fea/README.md)收錄首格單位載荷、[兩種銷孔支承對照](../verification/lab-station/wrist-fea/README.md#銷孔支承敏感度)與 41 個位置的重力力臂。[四接點首次承靠](../verification/lab-station/wrist-fea/README.md#四個腕銷的首次承靠)已界定單一銷孔消隙與彈性撓度的差異。實物下一步是確認[腕件試驗窗口](../../models/ec78-r7-component-index/contact-review/lab-inquiry.md)能否同步量測預緊、外載與齒座滑移。
-- **並行設計輸入與驗收**　按[未知責任表](../verification/lab-station/21-unknowns-and-owners.md)收斂 U01–U06／U14 的容器、探頭、LCD、材料與載荷，安排 U18 實體測試。實印、免修裝配、保持力及載重仍待驗。
+- **並行設計輸入與驗收**　按[未知責任表](../verification/lab-station/21-unknowns-and-owners.md)整理 U01–U06／U14 的容器、探頭、LCD、材料與載荷，安排 U18 實體測試。實印、免修裝配、保持力及載重仍待驗。
 - **共用工作流**　EC78 與 Web Inspector 已完成[兩個 Lane A 流程試點](../engineering/pilots.md#採用判定)。新模型先走[共用建模流程](../engineering/model-building-workflow.md)。非 EC78 杯座[試點](../verification/model-workflow-pilot/results.md)已通過數位單件、靜態審查與[無作者救援的 GUI 試用](../verification/model-workflow-pilot/gui-trial.md)，實物配合與承載待驗。
 
 | State | Task | Priority |
 |---|---|---|
-| AWAITING-ACCEPTANCE | [`18_printer-catalog.md`](18_printer-catalog.md) | 印表機目錄：Bambu／Creality 解耦，不預設機器，可選印表機；P2S 用 Bambu Studio、六台 Creality 用 OrcaSlicer，每家一道真機閘門 |
+| AWAITING-ACCEPTANCE | [`18_printer-catalog.md`](18_printer-catalog.md) | 印表機目錄：Bambu／Creality 解耦，不預設機器，可選印表機；P2S 用 Bambu Studio、六台 Creality 用 OrcaSlicer，每家一道真機自動檢查 |
 | AWAITING-ACCEPTANCE | [`17_mcp-complete-pipeline.md`](17_mcp-complete-pipeline.md) | 讓 MCP 完整——階段 1：`ModelSpec` 進、可列印包與機器驗證證據出；第一實例為工作站目前交付件匯入路徑；設計與計畫在 `docs/superpowers/` |
 | ACTIVE | [`16_lab-station.md`](16_lab-station.md) | 雙探頭量測工作站：250 mL 共杯、約 20 cm 伸距、P2S；獨立電極臂、齒槽與折平螢幕；全機工程資格待完成 |
-| AWAITING-ACCEPTANCE | [`15_scene-list-and-chat-gate.md`](15_scene-list-and-chat-gate.md) | **場景清單不再只有十個**——上游 addon 截斷到 10;改由 adapter 有上界地讀,碰到上界會說。H6 綠了,對話路徑第一次有真機閘門;`--real` 32 條全綠 |
+| AWAITING-ACCEPTANCE | [`15_scene-list-and-chat-gate.md`](15_scene-list-and-chat-gate.md) | **場景清單不再只有十個**——上游 addon 截斷到 10;改由 adapter 有上界地讀,碰到上界會說。H6 綠了,對話路徑第一次有真機自動檢查;`--real` 32 條全綠 |
 | TODO | [`14_hand-long.md`](14_hand-long.md) | **第五個實例:每指三關節**——`joint_count` 第一次建在 2 以外;主要風險是指掌比 |
 | WAITING-ON-USER | [`07_hand-v3-coupon.md`](07_hand-v3-coupon.md) | **印一件指節、量七項公差**——幾何側全部完成且真機驗證通過,往下每一件事都要從這一件實體反推。**使用者執行** |
 | AWAITING-ACCEPTANCE | [`06_hand-v3.md`](06_hand-v3.md) | 靈巧手 V3:文件樹 21 檔 + 追溯矩陣 22 條;域規格、手指、掌盤、整手、佈局全部做完,兩份真機契約 11/11 全綠,印製包已發布;**實體列印與台架量測未做** |

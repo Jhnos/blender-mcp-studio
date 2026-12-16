@@ -15,9 +15,9 @@
 | `print_readiness_port.py` | `PrintReadinessPort.inspect`（Blender 量測）＋`PrintReadinessQueryPort.check` | 切片 CLI、3MF、壁厚守衛掛在這條線之外側 |
 | `scene_export_port.py` | `SceneExportPort.export`：Blender 無關的產出物 | glTF/USD/URDF 匯出與驗證 |
 | `verification_port.py` | `VerificationRunnerPort.run_suite`＋`VerificationQueryPort` | 機構掃掠、干涉、模擬驗收的登錄入口 |
-| `code_sandbox_port.py` | 驗證要送進 Blender exec 的 Python | 外部 CAD 腳本若落地也要過同類閘門 |
+| `code_sandbox_port.py` | 驗證要送進 Blender exec 的 Python | 外部 CAD 腳本若採用也要過同類自動檢查 |
 | `text3d_port.py` | `Text3DGenerationPort.generate`（Hunyuan3D） | text-to-CAD 若接雲端，形狀與此 port 相同 |
-| `llm_port.py` / `vision_port.py` / `prompt_builder_port.py` | LLM chat/tools/stream、影像分析、系統提示 | 多代理 CAD（MAC）概念落地時用 |
+| `llm_port.py` / `vision_port.py` / `prompt_builder_port.py` | LLM chat/tools/stream、影像分析、系統提示 | 多代理 CAD（MAC）概念實作時用 |
 | 其餘（batch_transform、event_bus、input_sanitizer、polyhaven、session/snapshot store、adapter_factory） | 與本題無直接關係 | — |
 
 ## 1. 概念→參數化幾何（LLM 可驅動）

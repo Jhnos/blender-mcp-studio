@@ -13,7 +13,7 @@
 | **零件號(part id)** | 相異力矩臂的編號。V3 全等臂 → 一個零件號;梯度手指 → 每個相異臂一個 |
 | **命名空間(namespace)** | `run_generator` 清場用的前綴。每實例一個,互不干擾 |
 | **重現差分(reproduction differential)** | 用新產生器重建 `hand-v3`,對 `models/hand-v3/manifest.json` 比面數(精確)與尺寸(±0.1)。**不比 sha**——STL 匯出不可位元組重現 |
-| **should-fire / should-pass** | 每個新閘門上線前必附的一對夾具:一個已知會紅、一個已知會綠。只有後者的閘門與「永遠通過」分不出來 |
+| **should-fire / should-pass** | 每個新自動檢查上線前必附的一對夾具:一個已知會紅、一個已知會綠。只有後者的自動檢查與「永遠通過」分不出來 |
 | **vacuous** | 母數為零的檢查結果。是檢查在運作並如實說沒有資料,不是檢查還沒建;永遠不併入 pass |
 | **`TODO_` ref** | 追溯矩陣裡還沒建的驗證器,前綴讓它看得見;建好即改名。守衛確保 `TODO_` 名字不已存在於程式碼 |
 | **shim** | `scripts/model_finger_v3.py` 縮成的薄入口:因為契約、manifest、測試、regex 都指名它,所以檔名與那行 `run_generator(build, prefix="HJ_")` 不能動 |

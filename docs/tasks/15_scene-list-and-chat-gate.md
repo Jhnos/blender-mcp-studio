@@ -1,11 +1,11 @@
-# 場景清單不再只有十個,對話路徑才能有閘門
+# 場景清單不再只有十個,對話路徑才能有自動檢查
 
 **Status:** AWAITING-ACCEPTANCE
 
 ## Goal
 
 讓 `/api/scene` 回的物件清單反映真實場景,然後把對話驗證器接進 `ci.sh --real`。
-順序是硬的:清單修好之前,那支驗證器一定紅,而明知會紅的閘門不該進 CI。
+順序是硬的:清單修好之前,那支驗證器一定紅,而明知會紅的自動檢查不該進 CI。
 
 ## Context to read
 
@@ -56,5 +56,5 @@
 - 位置解碼共用 `decode_vector`(從私有改公開),不留第二份narrowing。
 - **H6 綠了:5/5。** 前端現在看得到自己建立的物件。
 - `mcp_verify_chat.py` 進 `ci.sh --real` 並由 `test_real_ci_gates_the_conversation_path` 釘住。
-  **對話路徑第一次有真機閘門。**
+  **對話路徑第一次有真機自動檢查。**
 - `--real` 32 條全綠。

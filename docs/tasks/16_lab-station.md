@@ -23,7 +23,7 @@
 - 完整 STL 先交付，再整理 3MF；修正後以同一組原零件列印，不另外創造替代零件。原檔保留、另存修訂。
 - 優先單次列印工作、盡量單盤，可接受立放與支撐；手臂可各自作為列印組件，但不直接預組在盒體上，也不做大量預組裝。
 - 初始以 PLA、0.4 mm 噴嘴及 0.2 mm 層高設計；實際配合、支撐移除與免後加工要求須分開驗收，不能只憑排版或切片成功宣稱達成。
-- 幫浦、微壓感測器、pH 前端、供電板未定案；不得把佔位模型當真實安裝尺寸。
+- 幫浦、微壓感測器、pH 前端、供電板未確定；不得把佔位模型當真實安裝尺寸。
 - 第一階段交付尺寸化配置模型與外殼試配 STL；關節鎖定、探頭夾持、LCD 固定與走線需後續工程驗證。
 
 ## Acceptance checks
@@ -76,7 +76,7 @@
 - 配方 v4 的兩次公開 MCP 重跑均通過單件雙審，保存重讀後的兩組工件與治具網格與定位修正版一致，各十六視圖的解碼像素一致。當時的工具全行程待驗。[重跑與來源契約](../verification/lab-station/25-insert-fixture-basis.md#定位治具的實際驗證與重跑)
 - [可重複組件拆建計畫](../superpowers/plans/2026-11-12-ec78-repeatable-component-rebuild.md)與[腕端四種試換](../verification/lab-station/wrist-swap/README.md)已對回正式 r4；數位取樣涵蓋兩個原先漏算的 DST 探管子件；[座內截面](../verification/lab-station/wrist-swap/README.md#座體遮擋處的截面)定位了參考探管、偏頸及套筒的端面。
 - HMI 參考板的原廠尺寸圖與 STEP 已取回。正式 r4 前框的實際 STL 與舊量測收據的窗孔成品雜湊相同；[兩個外殼截面](../verification/lab-station/28-hmi-mount.md)量得同為 138 × 98 mm 的鎖點，參考 PCB 孔距為 111 × 63 mm，需另核實裝支承。
-- [Inspector 的物件名稱篩選](../engineering/pilots.md#inspector-名稱篩選補驗)已以 DST 場景核對搜尋、空結果、恢復及清除選取，功能與回歸測試納入版控。
+- [Inspector 的物件名稱篩選](../engineering/pilots.md#inspector-名稱篩選補驗)已以 DST 場景核對搜尋、空結果、恢復及清除選取，功能與回歸測試納入版本控制。
 - 三孔的[實物試片控制計畫與原始紀錄範本](../verification/lab-station/27-m3-coupon-test.md)含[工件與支承頂視圖](../verification/lab-station/three-hole-gui/coupon-location.png)，可逐孔核對壓入方向及孔背環墊。[標準埋母圖面與孔壁量測](../verification/lab-station/27-m3-coupon-test.md#埋母圖面與孔周材料)已核對，孔階深度正好位於名目下限。執行人、同批材料、合適量具、試驗資源及抗拔判準仍待確認。
 - [整件審查校準](../verification/whole-part-calibration/README.md)已有正常、自然缺損及缺證案例的獨立判讀，原試點完全直抽側板的反例已對回同版線束。腕端獨立計時試用與 Web Inspector 均通過，共用規則已正式採用，見[採用判定](../engineering/pilots.md#採用判定)。
 - [工程驗證手冊](../verification/lab-station/15-engineering-playbook.md)提供重跑方式，[交接歷史收據](../archive/2026-11-24-task-16-handoff-record.md)保留過往試驗與產出入口。

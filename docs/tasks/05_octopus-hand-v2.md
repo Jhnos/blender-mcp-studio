@@ -59,7 +59,7 @@ V1 的五邊形掌盤有個沒人決定過的缺陷:角點落在離手臂 18° �
 - 三個主件在 Blender 內量測全部水密:0 邊界邊、0 非流形。
 - 包已發布:`models/octopus-hand-v2/` 六檔,manifest 由不使用 Blender 的獨立解析器讀回,
   跨機器傳輸後校驗碼全數吻合。三角面數在 macOS 與 Windows 兩台上完全相同。
-- Python 側閘門在 Mac 上全綠:ruff、ruff format、mypy strict 全樹、container-narrowing、
+- Python 側自動檢查在 Mac 上全綠:ruff、ruff format、mypy strict 全樹、container-narrowing、
   **651 項 unit + e2e**。
 - V1 未受影響:V1 的 32 項 spec 測試、兩份契約與包校驗測試維持全綠。
 

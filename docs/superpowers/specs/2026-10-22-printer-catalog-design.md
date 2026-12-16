@@ -27,7 +27,7 @@
 - 程式裡任何地方出現印表機或廠商的預設值。
 - 列出一台本機切不了的印表機，或者靜默改用另一台。
 - 材料或製程與機器不相容時，仍然靜默切片。必須用設定檔的 `compatible_printers` 擋下並報錯。
-- 只有 Bambu 的真機閘門。兩家廠商各要有一道真機切片閘門。
+- 只有 Bambu 的真機自動檢查。兩家廠商各要有一道真機切片自動檢查。
 
 ## 3. 約束
 
@@ -74,8 +74,8 @@
   - 沒填印表機、印表機未知、材料不相容，各自被拒絕
   - `list_printers` 只列已安裝的切片器
   - Orca 結束碼對照
-- 真機閘門，各一道：
-  - v78 的 69 件 × `bambu-p2s-0.4`（既有閘門改為明確指定機器）
+- 真機自動檢查，各一道：
+  - v78 的 69 件 × `bambu-p2s-0.4`（既有自動檢查改為明確指定機器）
   - v78 的 69 件 × `creality-k1c-0.4`（新增）
   - 兩道都要 1 盤、manifest 記下實際使用的切片器與版本，並附負向對照：不相容的材料要在送出時被拒絕。
 - 整輪 `scripts/ci.sh --real` 必須不中斷地跑完。
@@ -84,7 +84,7 @@
 
 建造中做的裁決，以程式碼為準；這裡記下結論與理由，§7 的驗收清單以此為修正。
 
-- **Creality 閘門是 K1 Max，K1C 改當 plate-fit 反例。** v78 的 69 件單盤排版是照 P2S 的 256×256 床排的，放不進 K1C 的 220×220 可列印區域；2026-10-22 實跑時 `creality-k1c-0.4` 被預檢擋下、OrcaSlicer 沒有啟動，`creality-k1-max-0.4`（300×300）rc 0、1 盤（commit `95a654f`）。所以正向閘門用 K1 Max（`contracts/design_pipeline_v78_creality_k1max.json`），同一份 3MF 改指 K1C 當反例，訊息須含 `does not fit creality-k1c-0.4` 與 `220×220`。
+- **Creality 自動檢查是 K1 Max，K1C 改當 plate-fit 反例。** v78 的 69 件單盤排版是照 P2S 的 256×256 床排的，放不進 K1C 的 220×220 可列印區域；2026-10-22 實跑時 `creality-k1c-0.4` 被預檢擋下、OrcaSlicer 沒有啟動，`creality-k1-max-0.4`（300×300）rc 0、1 盤（commit `95a654f`）。所以正向自動檢查用 K1 Max（`contracts/design_pipeline_v78_creality_k1max.json`），同一份 3MF 改指 K1C 當反例，訊息須含 `does not fit creality-k1c-0.4` 與 `220×220`。
 - **spec v2 的 material 也是必填**，跟 printer 一樣沒有預設（`print_target.material is required in spec v2`）。只有 v1 仍由 parser 補上舊值，報告標示 legacy default。
 - **層高規則是機器範圍。** 正好等於 catalog 某個 process 鍵的層高直接用那個 process；其他層高從最近的基礎 process 起算，且必須落在該印表機 machine 設定檔宣告的範圍內（含端點）；machine 沒宣告範圍時只接受 catalog 的精確鍵。超出範圍在 submit 就被拒。
 - **OrcaSlicer 逾時 170 s**＝5 × 34 s：v78 69 件在 `creality-k1-max-0.4` 上兩次實測 33.8 s、34.2 s（2026-10-22，Mac16,10），取整 34 s。MCP `slice_for_print` 的逾時取目錄中所有切片器逾時的最大值（`max_timeout_s`）＋30 s。

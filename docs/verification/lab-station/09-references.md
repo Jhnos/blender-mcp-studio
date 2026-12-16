@@ -102,7 +102,7 @@ CGAL輪子載入警告：查閱[SWIG官方issue 2881](https://github.com/swig/sw
 
 檢視 [trimesh registration](https://github.com/mikedh/trimesh/blob/main/trimesh/registration.py) 的配準與反射參數，以及 [Blender FBX importer](https://github.com/blender/blender-addons/blob/main/io_scene_fbx/import_fbx.py) 的座標系轉換。原件與原STL已有保真讀取路徑，本案不導入ICP或第二套網格框架；`rebase_mesh` 只接受已驗證的表面與明確矩陣，保留原座標、補償從屬座標系，配準責任仍在呼叫端。未複製外部程式。
 
-另參考 [Blender官方存取回歸測試](https://github.com/blender/blender/blob/main/tests/python/bl_blendfile_io.py) 的另存後重新載入方式；既有真機驗證器以libraries.write／append讀回自己的控制件，並逐姿態檢查實際驅動結果，不另起場景運算服務。原生修訂候選的完整輸出／驗證配方仍應透過專案腳本收斂，暫態研究腳本不屬於公開交付能力。
+另參考 [Blender官方存取回歸測試](https://github.com/blender/blender/blob/main/tests/python/bl_blendfile_io.py) 的另存後重新載入方式；既有真機驗證器以libraries.write／append讀回自己的控制件，並逐姿態檢查實際驅動結果，不另起場景運算服務。原生修訂候選的完整輸出／驗證配方仍應透過專案腳本統一，暫態研究腳本不屬於公開交付能力。
 
 螢幕控制責任拆分前再查找GitHub，檢視 [Blender官方Rigify機構工具](https://github.com/blender/blender/blob/main/scripts/addons_core/rigify/utils/mechanism.py) 的驅動變數／屬性路徑分離方式。本案重用既有rig驅動器與領域時序；新增的 `lab_station_screen_control` 僅綁定現有零件，避免齒盤幾何模組超過職責／行數預算，不引入Rigify依賴或複製外部碼。
 
