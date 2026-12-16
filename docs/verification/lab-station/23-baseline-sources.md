@@ -34,5 +34,5 @@
 - [官方資源頁](https://docs.waveshare.com/ESP32-S3-Touch-LCD-5/Resources-And-Documents)的[機構圖包](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-5/ESP32-S3-Touch-LCD-5_Drawing.zip)含 PDF 及 Creo 匯出的 STEP 裝配。核讀 STEP 產品名包含 BOARD、50H-800480-TP、50H-800480-IPS，可供後續對位。未確認該 STEP 與在用板件版次相符。STEP SHA-256 為 `76926119d095e5d32a7efd339ba5251efceaca0c137ecd7f390acf5f79705c4c`。
 - PDF 正視圖的可視區左及上緣均從玻璃外緣量 9.35 mm；可視區垂直方向偏心 1.475 mm，配合檢查要保留面板上下方向。[ModelSpec](../../../models/lab-station/model-spec.json) 選定的 r4 前框 STL 已逐檔計算雜湊，與 [r4 清單](../../../models/lab-station-ec78-r4/SHA256.json)及[窗孔量測收據](../../../models/lab-station-v91/驗證/lcd-fit.json)的 oracle_sha256 三者相同。對應的成品窗孔為 111.10 × 70.20 mm，在該收據的定位及公差假設下，最小可視區邊緣餘量約 0.325 mm。這項結論只涵蓋同位元組的前框。
 - 圖檔 SHA-256，依原始下載位元組核對：文件站 WebP `8978d2eb61a16f034f95618fa245161227d159a0972d2900fdfaf6d570e26c4d`，產品站 JPG `074f42cc193ba6708f5bab1819e93a2189ea4c032cd7c3f435fabad39af7d9bd`。
-- 本輪在以上具名來源未取得全機載荷、壽命、操作力、精度、環境／液體、材料與實物工具等設計輸入；這只描述已查範圍，閉環責任各連U表，不宣稱所有地方皆不存在。
+- 本輪在以上具名來源未取得全機載荷、壽命、操作力、精度、環境／液體、材料與實物工具等設計輸入；這只描述已查範圍，完整流程責任各連U表，不宣稱所有地方皆不存在。
 - 技能盤點沿blender-mcp-studio、academic-rigor、requirement-traceability、verification-plan-design及DCC規則。工具盤點有讀檔／shell／web，當前目錄未提供直接Blender MCP；本輪不需要連線或啟動任何Blender。沒有新增通用模組，不引入新引擎；將來W2/W3新增模組前仍依[重用規則](../../engineering/tool-routing.md)查repo／GitHub。

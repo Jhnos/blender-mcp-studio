@@ -32,14 +32,14 @@ T1/T2仍彙整全部失敗；只要已有硬失敗，核心／完整模式在接
 
 T3 與 T4 每關開始時會印出 `START` 及該關的輸出路徑。可在執行中查看該檔，通過或失敗後都保留。預設位置為 `tmp/ci-logs`，可用 `CI_LOG_DIR` 指定其他位置。
 
-### T3 裡的產出物閘門（2026-09-08 起）
+### T3 裡的產出物自動檢查（2026-09-08 起）
 
 原生場景生命週期由 `scripts/verify/native_session_verify_factory.py --all` 驗證合成輸入及同一 ArtifactCatalog 選定來源。每個案例使用獨立 factory／background／disable-autoexec 程序，禁止載入 MCP addon；執行檔讀取已安裝 Blender LaunchAgent 的 ProgramArguments，跨平台單跑可明確傳入 `--blender`。輸出使用新的 UUID 目錄，亦可傳入尚不存在的 `--work`。
-此閘門核對原場景、物件身份、另存與獨立重開；故意改動原驅動定義／屬性 UI 的反例必須回報 restoration error 且不得發布候選，不能聲稱這兩例已成功回滾。它屬隔離生命週期資格，不取代共用 runtime 的原生修訂、機構或製造驗收。
+此自動檢查核對原場景、物件身份、另存與獨立重開；故意改動原驅動定義／屬性 UI 的反例必須回報 restoration error 且不得發布候選，不能聲稱這兩例已成功回滾。它屬隔離生命週期資格，不取代共用 runtime 的原生修訂、機構或製造驗收。
 
 `native_revision_verify_factory.py --all` 接續從同一catalog／staging服務取得原件，分為一個完整幾何／STL正例與skip-cut、skip-stop、stale-canonical三個拒絕控制。原場景同時載入原整機，暫存幾何仍須保留其原態。既有host CGAL逐步判定，實際材料增減另有內外點控制；保存重開後才整理完整STL，完整集合通過獨立檢查後才有成功manifest。再由同一完整STL與原3MF收據建立新未切片盤，移除舊Gcode／預覽並以真正Bambu --info載入；namespace序列化不可只用通用XML parser驗收。命令預設新UUID目錄，亦可傳入尚不存在的`--work`；背景worker無MCP addon／TCP監聽。此隔離資格不替代正式native runner、操作干涉、製造配合或新3MF驗收。
 
-| 閘門 | 讀什麼 | 首跑秒數（Mac，2026-09-08） |
+| 自動檢查 | 讀什麼 | 首跑秒數（Mac，2026-09-08） |
 |---|---|---|
 | hand-v3 contract | 在常駐 Blender 重建整手，20 項證據 | 7 |
 | hand-v3 finger contract | 同一場景（`--skip-generate`），14 項 | 1 |
@@ -50,22 +50,22 @@ T3 與 T4 每關開始時會印出 `START` 及該關的輸出路徑。可在執�
 | octopus hand V1 ×2 | 生成、同場景 tips | 20 |
 | octopus hand V2 ×2 | 生成、同場景 tips | 26 |
 | generation delivery path | **清空** `tmp/hand-compact/`，走公開 REST endpoint 重建，比 API 回報的數字與磁碟上的位元組，再對 `models/hand-compact/manifest.json` 走同一份碎片預算 | 10 |
-| build determinism within budget | 同一零件在常駐 Blender 重建 3 次，判準是**完成品的面數差不超過碎片預算**——頂點順序幾乎每一步都不同，那是 exact solver 的性質不是缺陷，拿它當紅燈的閘門會永遠紅 | 18 |
+| build determinism within budget | 同一零件在常駐 Blender 重建 3 次，判準是**完成品的面數差不超過碎片預算**——頂點順序幾乎每一步都不同，那是 exact solver 的性質不是缺陷，拿它當紅燈的自動檢查會永遠紅 | 18 |
 | design pipeline (current selection, Bambu P2S) | `scripts/verify/design_pipeline_verify_real.py scripts/verify/contracts/design_pipeline_current.json`：合約宣告 `selection: current`，並以 `spec_version: "2"` 的 `print_target` 寫明它驗的是 `bambu-p2s-0.4`／`PLA`；經公開 MCP 取得應用目錄的選定 ModelSpec，先拒絕不可用、discovery／example 不一致，或選版解析出的印表機／材料（v1 名稱會先轉成目錄 id）與合約不符。前置再呼叫 `list_printers`，合約印表機不在可用清單即 FAIL 並附 unavailable 的原因與安裝提示。提交時不帶 spec（服務自己用選版），輪詢到終態（預算＝最慢切片器的期限＋300 s），逐階段驗證據：原件數量取自獨立核對的來源清單，`import.json` 的 STL／3MF 路徑、位元組數與 SHA256 逐件相符，geometry 檢查同數量且 0 失敗、mechanism `not_applicable`、print 1 盤、manifest 含合約列出的檔案（含 `print/extrusion.json` 刀路檢查）與 AGPL 切片器條目、所有文件無主機路徑。反例：(1) PETG（P2S 沒有的材料）在 submit 就被拒、不建 job；(2) 截斷表頭的 STL 副本，geometry 必須 FAILED 並點名該檔。交付物根目錄取 `config/tools.yaml` 的 `artifact_roots[0]`（`--artifact-root` 可覆寫）。前置（交付物、切片器、端點）缺一即 FAIL 附原因，不 SKIP；要在部署後跑 | 真切片約 3 分鐘 |
 | design pipeline (v78, Creality K1 Max) | 同一支腳本跑 `contracts/design_pipeline_v78_creality_k1max.json`：v78 交付物在 `creality-k1-max-0.4`（300×300 床）經 OrcaSlicer 切片，manifest 的切片器條目必須是 `orcaslicer` 2.4.2；OrcaSlicer 的 `toolpath_inspection` 是 false（原因見 `config/slicers.yaml`），所以 manifest 不列 `extrusion.json`。反例：(1) PETG 在 submit 被拒；(2) plate-fit：同一份 3MF 改指 `creality-k1c-0.4`（220×220 床），print 必須 FAILED，訊息含 `does not fit creality-k1c-0.4` 與 `220×220`，切片器根本不啟動 | 真切片約 34 s（2026-10-22 實測 33.8／34.2 s） |
 
 歷史合約 `contracts/archive/design_pipeline_v78.json`（P2S，v2 spec）與 `archive/design_pipeline_v80.json` 不再接進 `ci.sh`，可手動跑。
 
-目前工作站的交付閘門在提交前，會把公開目錄的選定原生檔、完整 STL 與 3MF，和交付的出圖、腕端動作與擠出收據交叉核對。各檔重新計算清單雜湊後，證據仍必須指向同一份原生檔或切片。這項核對確認證據對應的版本，機構實測仍依各收據的取樣範圍判定。T3 的工作站原型、雙連桿、走線及維修 MCP 測試另屬研究夾具。其場景在測試期間會載入共用 Blender，MCP 研究收據包含所讀取的夾具指紋，不能當成目前交付件的走線與維修資格。
+目前工作站的交付自動檢查在提交前，會把公開目錄的選定原生檔、完整 STL 與 3MF，和交付的出圖、腕端動作與擠出收據交叉核對。各檔重新計算清單雜湊後，證據仍必須指向同一份原生檔或切片。這項核對確認證據對應的版本，機構實測仍依各收據的取樣範圍判定。T3 的工作站原型、雙連桿、走線及維修 MCP 測試另屬研究夾具。其場景在測試期間會載入共用 Blender，MCP 研究收據包含所讀取的夾具指紋，不能當成目前交付件的走線與維修資格。
 
 `scripts/verify/workstation_cup_verify_factory.py` 可獨立執行，亦由 T3 呼叫。它從共用選版重開原生快照，在隔離 Blender 擷取停放的雙臂及螢幕 0–60° 姿態。外接凸包連續覆蓋候選杯的抬升與前移，移位集液盤另以封閉實體檢查，其他裝配件須至少留 1 mm 保守間距。空心杯的錯位、不抬前移與過度抬升三個控制須各有正體積交集。收據保存原生檔與擷取檔指紋；這一關驗候選杯模型和停臂後取出路徑，實杯、走線、握持與完整換杯驗收另有要求。
 
-核對試作包時，以 `--spec <候選 ModelSpec JSON>` 傳入切片使用的同一份宣告。取杯閘門以同一應用目錄檢查該包的原生檔、STL 和 3MF 清單，另存當次宣告及原生快照。候選原件與清單不符會在啟動 Blender 前拒絕。未指定 `--spec` 的 T3 仍讀正式選版。 已保存杯位動畫時，從實際停臂影格讀杯的線性位置鍵，驗垂直抬升、前移、逆序回座、其餘物件動畫靜止及四線包絡。以原生杯與接液盤實體核對座杯、完整行程及三個負控制，保留名目行程的舊模型驗證。
+核對試作包時，以 `--spec <候選 ModelSpec JSON>` 傳入切片使用的同一份宣告。取杯自動檢查以同一應用目錄檢查該包的原生檔、STL 和 3MF 清單，另存當次宣告及原生快照。候選原件與清單不符會在啟動 Blender 前拒絕。未指定 `--spec` 的 T3 仍讀正式選版。 已保存杯位動畫時，從實際停臂影格讀杯的線性位置鍵，驗垂直抬升、前移、逆序回座、其餘物件動畫靜止及四線包絡。以原生杯與接液盤實體核對座杯、完整行程及三個負控制，保留名目行程的舊模型驗證。
 
 新交付使用 `synchronized-native-result.json` 的 `format_version: 2`。收據以 STL 檔名去除副檔名為零件名稱，分別在 `native.stl_sha256_by_owner`、`native.reopened_stl_sha256_by_owner` 與 `slice.input_stl_sha256_by_owner` 記錄實際匯出、重開讀回與切片輸入的完整清單。沿用件也列入，三份清單都必須與獨立核對的選版 STL 逐件相符。未標格式的既有交付仍依原單件格式驗證。
 
 順序是硬的：手指契約重用手契約生成的場景；差分讀那次生成匯出的 STL；
-交付路徑閘門**最後**跑，因為它會清空 `tmp/hand-compact/` 再自己重建——排在前面就會抽掉別人的輸入。三條由
+交付路徑自動檢查**最後**跑，因為它會清空 `tmp/hand-compact/` 再自己重建——排在前面就會抽掉別人的輸入。三條由
 `test_real_ci_gates_the_hand_contracts` 釘在 `ci.sh` 裡；`test_real_ci_runs_every_contract` 釘住 `contracts/` 下
 **每一個**檔案都在 `--real`、走對的 checker、且場景重用有先生成（[[DEFERRALS]] D-004，2026-09-09 `done`）。
 交付路徑那一條由 `test_real_ci_gates_the_hand_contracts` 一併釘住順序。該歷史交付子集約85秒，不能用來估計目前完整T3；完整核心還含多套研究機構與線路／維修案例，耗時以同一輪終態日誌為準。觀察逾時或超過舊預估均不是重啟依據，應接續原程序handle。
@@ -73,9 +73,9 @@ T3 與 T4 每關開始時會印出 `START` 及該關的輸出路徑。可在執�
 本專案**沒有** GitHub Actions；`scripts/ci.sh` 是唯一 CI。新行為一律從一個
 **有鑑別力的失敗測試**開始——測試要能在功能未實作時變紅，而不是靠實作細節通過。
 
-### 閘門涵蓋範圍（每個都要能說出它讀了哪些樹）
+### 自動檢查涵蓋範圍（每個都要能說出它讀了哪些樹）
 
-| 閘門 | 涵蓋 | 排除 |
+| 自動檢查 | 涵蓋 | 排除 |
 |---|---|---|
 | ruff check／format | `src tests api scripts` | `scripts/archive` |
 | mypy（strict） | `src api scripts` | `scripts/archive` |
@@ -83,11 +83,11 @@ T3 與 T4 每關開始時會印出 `START` 及該關的輸出路徑。可在執�
 | pytest | `tests/unit tests/e2e` | — |
 | eslint／tsc／vitest | `web/src` | `web/dist` |
 
-排除清單三者一致是刻意的：**範圍不一致的閘門會產生沒人有權處理的發現**。
-`scripts/` 在 2026-09-05 之前完全不在任何 Python 閘門的根目錄裡——包括
+排除清單三者一致是刻意的：**範圍不一致的自動檢查會產生沒人有權處理的發現**。
+`scripts/` 在 2026-09-05 之前完全不在任何 Python 自動檢查的根目錄裡——包括
 `check_container_narrowing.py` 自己的原始碼。
 
-### 結構性閘門（不是 lint，是架構規則）
+### 結構性自動檢查（不是 lint，是架構規則）
 
 | 檔案 | 它擋什麼 |
 |---|---|
@@ -102,7 +102,7 @@ T3 與 T4 每關開始時會印出 `START` 及該關的輸出路徑。可在執�
 | `test_file_budgets.py` | `api/`、`src/`、`scripts/`（`archive/` 除外）出現 god-file（400 行硬上限，380 行預警；`scripts/` 於 2026-09-09 納入） |
 | `errorMessage.gate.test.ts` | 前端手抄 `instanceof Error`（用真的 eslint 驗證規則有生效） |
 
-**每一個都附 should-fire 與 should-pass fixture。** 只有前者的閘門，
+**每一個都附 should-fire 與 should-pass fixture。** 只有前者的自動檢查，
 與「永遠報錯」在外觀上完全相同。
 
 ### 切片路徑收據
@@ -149,7 +149,7 @@ Real tier 只變異帶 nonce 前綴的驗證物件，並在 `finally` 移除。�
 | 型別檢查器全綠 | `Any` 是靜音區；零錯誤可能等於零檢查，見[程式契約與驗證](LESSONS_LEARNED.md#程式契約與驗證) |
 | 某個 gate 綠燈 | 綠勾只涵蓋它實際跑到的子集；沒跑到的會靜默腐爛，見[程式契約與驗證](LESSONS_LEARNED.md#程式契約與驗證) |
 
-最後兩條是本專案反覆踩到的類別。設計任何新閘門時，先問「它宣稱涵蓋的範圍，
+最後兩條是本專案反覆踩到的類別。設計任何新自動檢查時，先問「它宣稱涵蓋的範圍，
 和它實際比對的東西，是不是同一個集合」。
 
 ## Troubleshooting

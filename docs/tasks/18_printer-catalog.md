@@ -22,7 +22,7 @@
 ## Acceptance checks
 
 - `scripts/ci.sh` 全綠，`scripts/ci.sh --real` 不中斷地全綠。
-- 兩道真機閘門：
+- 兩道真機自動檢查：
   - v78 的 69 件交給 `bambu-p2s-0.4`（Bambu Studio）
   - v78 的 69 件交給 `creality-k1c-0.4`（OrcaSlicer 2.4.2）
   - 兩道都要切成 1 盤、manifest 記下實際用的切片器、送出時拒絕不相容的材料作為負向對照。
@@ -46,10 +46,10 @@
     - 讀不到設定檔的印表機列為 unavailable
     - brim 由 job 決定，兩家廠商一致
     - 文件與程式不一致的地方已修正
-  - 指揮官親跑 `scripts/ci.sh`：CI PASSED（T1＋T2）。
+  - 主控對話親跑 `scripts/ci.sh`：CI PASSED（T1＋T2）。
   - 合併前乾跑：分支碼起臨時 uvicorn 127.0.0.1:19599，`BLENDER_PORT=1`，ARTIFACT_ROOTS 指主 checkout，runs 放 scratchpad。
-    - K1 Max 閘門 PASS：OrcaSlicer 2.4.2，1 盤；K1C 盤面放不下的負向對照在 print 階段失敗。
-    - P2S 閘門 PASS：Bambu Studio 02.08.02.61；截斷 STL 的負向對照在 geometry 階段失敗。
+    - K1 Max 自動檢查 PASS：OrcaSlicer 2.4.2，1 盤；K1C 盤面放不下的負向對照在 print 階段失敗。
+    - P2S 自動檢查 PASS：Bambu Studio 02.08.02.61；截斷 STL 的負向對照在 geometry 階段失敗。
     - 兩家實際送進切片器的 process.json 都是：brim_type outer_only、brim 3.0、support snug、prime tower 0。
   - 擴充試驗：只加一個 YAML（Ender-3 V3 Plus）就能用，不必改程式。
 
@@ -60,7 +60,7 @@
     - v92 的 3MF 是 production 格式，盤面檢查讀不了；改為跟著 `p:path` 讀，加上累計位元組上限、遍歷工作量上限（5×72546）、項目數上限（5×94）。v92 範圍 4.8–249.0 × 4.8–255.0 mm。
     - 可下載的切片 log 含主機路徑（階段 1 起就有，P2S 15 處；整合後 Orca `00000.log` 20 處）。現在打包前在單一處清洗，包含切片器整個 `.app`。
     - 安全審查兩項 MEDIUM（元件展開耗盡、log 未清切片器目錄）都已修，先 RED 後 GREEN。
-  - 指揮官親驗：
+  - 主控對話親驗：
     - `scripts/ci.sh` 綠。
     - 臨時 API 乾跑：目前選版 v92（P2S）PASS、K1 Max PASS，兩個負向對照照預期失敗。
     - 4 個 run 裡含 `/Users/`、`/private/`、`/var/folders`、`/Applications/` 的檔案數為 0。
@@ -81,7 +81,7 @@
 - 已評估、刻意延後：
   - 讀不到 bundle 的印表機，submit 時的錯誤用詞（"not sliceable"）跟 list_printers（"bundle profiles cannot be read"）不同，只是措辭。
   - `SliceRequest.printer` 與 `printer_id` 重複。
-- PETG 負向對照只走「不在目錄」路徑；bundle `compatible_printers` 拒絕只有單元測試，沒有真機閘門。
+- PETG 負向對照只走「不在目錄」路徑；bundle `compatible_printers` 拒絕只有單元測試，沒有真機自動檢查。
 - `src/core/use_cases/design_pipeline.py` 379/380 行，下次加功能前先拆檔。
 - OrcaSlicer 沒有刀路檢查：要支援，得另寫一個讀 `;TYPE:`／`;WIDTH:`／`;HEIGHT:` 的解析器。
 - 部署前的 56 個舊 run（4.5 GB）：

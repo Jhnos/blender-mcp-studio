@@ -38,7 +38,7 @@
 - `AppRuntime` 將同一 `BlenderLease` 注入管線與 `LeasedBlenderPort`，所有場景修改共用task所有權；只有同task可重入，讀取不取得修改權。指令送出後未知完成或取消，禁止新修改與排隊者進入，直到可信恢復確認；記憶體隔離不替代遠端終態或重啟恢復。
 - **HTTP router 不擁有三種知識**：domain error 到 HTTP status 的映射由 `api/main.py` 的
   application-wide handler 獨佔；use case 的組裝只發生在 `api/runtime.py`；`bpy` 原始碼
-  只住在 `src/adapters/blender_scripts/`。三者各有 AST 閘門把關
+  只住在 `src/adapters/blender_scripts/`。三者各有 AST 自動檢查把關
   （`tests/unit/core/test_rest_error_ssot.py`、`test_router_composition.py`）。
 - **傳輸失敗與腳本失敗是兩件事**：port 拋出的例外一路傳到 handler（→ 503）；只有真的執行了
   卻失敗的腳本才回 `ScriptOutcome(success=False)`，由端點決定狀態碼。

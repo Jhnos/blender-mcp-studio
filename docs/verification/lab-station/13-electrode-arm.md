@@ -30,7 +30,7 @@
 
 本地受控建模入口為 `build_scene(configuration, output=...)`；預設保留 baseline。更換配置只傳不同規格，輸出目錄獨立，不覆寫原配置的驗證證據。`.blend` 場景的 `electrode_configuration` 保存實際規格，供讀回核對。REST/MCP 公開工具與權限不變。
 
-`lab_simple` 真機閘門以同一入口重建 baseline、cable-clearance、再重建 cable-clearance，核對夾座／探頭實際位移、杯位、相同零件數、未變的另一頭與腕部接口、單殼完整性和重建不累積偏移。證據在 `tmp/lab-station-module-configurations/configuration-readback.json`；這是配置重用證據，不是候選整機資格。
+`lab_simple` 真機自動檢查以同一入口重建 baseline、cable-clearance、再重建 cable-clearance，核對夾座／探頭實際位移、杯位、相同零件數、未變的另一頭與腕部接口、單殼完整性和重建不累積偏移。證據在 `tmp/lab-station-module-configurations/configuration-readback.json`；這是配置重用證據，不是候選整機資格。
 
 ## 共用柔性走線流程
 

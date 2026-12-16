@@ -96,4 +96,4 @@
 - 專案引進資料抓取 hook 層；或
 - `react-hooks` 規則能辨認「await 之後的 setState」。
 
-**目前的防護**：豁免是定點的；`web/src` 的 lint 是硬閘門，任何新增的豁免都會在 review 的 diff 裡。
+**目前的防護**：豁免是定點的；`web/src` 的 lint 是硬自動檢查，任何新增的豁免都會在 review 的 diff 裡。

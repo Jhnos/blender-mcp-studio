@@ -9,7 +9,7 @@
 一句話方法:**域層算數字,純規劃層把數字變成有名字的指令,bpy 只執行指令、不做算術。**
 契約 JSON 由規劃層生成、簽入 git、可 diff——「契約字面值漂移」這一類缺陷從此結構性消失。
 
-**這棵樹是平鋪的**,因為 [[README]] 的孤兒閘門只走兩跳。樹內互指一律寫
+**這棵樹是平鋪的**,因為 [[README]] 的孤兒自動檢查只走兩跳。樹內互指一律寫
 `[[hand-framework/04-plans]]` 這種從 `docs/` 根算起的完整路徑。
 軟層、介面、先例、名詞留在 [[hand-v3]] 那棵樹,**指過去,不複製**。
 
@@ -22,7 +22,7 @@
 | [[hand-framework/02-requirements]] | 需求展開與**追溯矩陣** | 動任何一片之前 |
 | [[hand-framework/03-domain-spec]] | 掌盤參數化、推導預設、新不變式、對生函式切分 | 改規格 |
 | [[hand-framework/04-plans]] | 規劃層物件 + **字面值→欄位帳本** | 改幾何 |
-| [[hand-framework/05-execution]] | bpy 執行器、閘門、shim 政策、等臂守衛的解法 | 改產生器 |
+| [[hand-framework/05-execution]] | bpy 執行器、自動檢查、shim 政策、等臂守衛的解法 | 改產生器 |
 | [[hand-framework/06-naming]] | 命名策略、站台標籤、命名空間 | 讀契約或場景 |
 | [[hand-framework/07-contracts]] | 契約生成器、簽入政策、證據鍵對照、CI 接線 | 改契約 |
 | [[hand-framework/08-instances]] | 實例表(數字由規格算出,機器對照) | 加實例 |
@@ -38,7 +38,7 @@
 | [[hand-framework/v3-failure-modes]] | 框架的失效模式表(它會怎麼壞) | 同上 |
 | [[hand-framework/v4-scenarios]] | 場景矩陣 | 寫驗證腳本 |
 | [[hand-framework/v5-fixtures]] | 夾具規格 | 同上 |
-| [[hand-framework/v6-scripts]] | 可執行腳本與指令 | 要跑閘門 |
+| [[hand-framework/v6-scripts]] | 可執行腳本與指令 | 要跑自動檢查 |
 | [[hand-framework/v7-matrix]] | 假設 × 場景 × 證據 × Lane | 想知道哪裡還有洞 |
 | [[hand-framework/v8-results]] | 結果記錄模板 | 填數字 |
 | [[hand-framework/v9-references]] | 親自存取過的來源 | 要引用 |

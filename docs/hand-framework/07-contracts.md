@@ -52,6 +52,6 @@ M2 的紅測試就是這一條。重生後與手打版的差異只有三種:`rel
 2. `generated_artifact_verify_real.py scripts/verify/contracts/hand_v3_finger.json --skip-generate`
 3. `regenerated_package_matches_shipped.py --package hand-v3`
 
-Blender 沒開 → 既有 `else` 印 SKIP(`:92-96`),**絕不假綠**。API 沒開 → FAIL,與既有 readiness 閘門同極性。
+Blender 沒開 → 既有 `else` 印 SKIP(`:92-96`),**絕不假綠**。API 沒開 → FAIL,與既有 readiness 自動檢查同極性。
 釘住:`test_real_ci_gates_the_hand_contracts`,照 `tests/unit/core/test_architecture_ssot.py:153-157` 的形。
 首跑實測三條合計 8 s([[hand-framework/v8-results]]),遠低於 D-004 的 10 分鐘門檻——D-004 因此升為 `due`。

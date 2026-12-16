@@ -20,8 +20,8 @@
 新增契約的做法照 `docs/verification/generated-artifacts.md` 的
 「Add another repeated-joint model」六步走,不另發明流程。
 
-**每個新閘門都要附 should-fire 與 should-pass 兩個 fixture。**
-只有前者的閘門,與「永遠報錯」在外觀上完全一樣;只有後者的,與「永遠通過」一樣。
+**每個新自動檢查都要附 should-fire 與 should-pass 兩個 fixture。**
+只有前者的自動檢查,與「永遠報錯」在外觀上完全一樣;只有後者的,與「永遠通過」一樣。
 本專案已經因為缺這一半而放行過一個錯的網格(見 [[hand-v3/v3-failure-modes]] 的 F6)。
 
 ## 實體台架協定(抓持力)

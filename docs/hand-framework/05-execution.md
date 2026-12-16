@@ -8,7 +8,7 @@
 |---|---|---|
 | `scripts/hand_geometry.py` | 照 `PhalanxPlan`/`StationPlan`/`RoutePlan` 建網格:mm→m、primitive、布林 | `finger_v3_geometry.py`、`palm_v3_geometry.py` 的 bpy 部分 |
 | `scripts/hand_presentation.py` | 照 `LayoutPlan` 擺盤、照 `PresentationProfile` 出圖 | `finger_v3_presentation.py` |
-| `scripts/hand_gates.py` | 建構時閘門:場景乾淨、膝節接上、殼數、只留手可見 | `model_finger_v3.py:39-139`,改讀 `ExpectedCounts` + `NamingPolicy` |
+| `scripts/hand_gates.py` | 建構時自動檢查:場景乾淨、膝節接上、殼數、只留手可見 | `model_finger_v3.py:39-139`,改讀 `ExpectedCounts` + `NamingPolicy` |
 | `scripts/hand_generator.py` | `build(instance_slug, output_dir)`:串起以上三者 | `model_finger_v3.py:142-214` |
 
 ## 等臂守衛怎麼解

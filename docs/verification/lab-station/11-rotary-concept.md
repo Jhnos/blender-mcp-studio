@@ -60,4 +60,4 @@ $HOME/miniconda3/envs/blender-mcp/bin/python -m scripts.verify.lab_rotary_verify
 
 支承柱頂端距上蓋底面 0.1 mm。上蓋離開名義接面 0.01 mm 後，機箱與上蓋不得有表面交叉，以區分盒緣的名義共面接觸；`red-base-lid.json` 增加穿入上蓋的凸柱必須被拒絕。這不是小於 0.01 mm 的穿透或製造公差資格。
 
-使用者已要求減少機構與五金；新主線為 [12-simple-concept](12-simple-concept.md)。本頁四連桿／長穿軸候選保留作歷史與回歸，不再作定案方向。
+使用者已要求減少機構與五金；新主線為 [12-simple-concept](12-simple-concept.md)。本頁四連桿／長穿軸候選保留作歷史與回歸，不再作確定方向。

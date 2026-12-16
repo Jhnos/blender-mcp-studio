@@ -27,7 +27,7 @@
 | 2026-09-08 | hand_v3_finger.json | 舊(同場景,`--skip-generate`) | 14 | 0 | 同上 |
 | 2026-09-09 | hand_v3.json(**由規劃生成**) | 舊產生器 | 20 | 0 | reload 清單 13 → 18 |
 | 2026-09-09 | hand_v3_finger.json(**由規劃生成**) | 舊產生器 | 14 | 0 | 同上 |
-| 2026-09-09 | hand_v3.json | **新產生器**(`hand_generator` 讀規劃) | 20 | 0 | 第一次 8 個 PHALANX_ 被 stale-scene 閘門擋下(見「推翻」) |
+| 2026-09-09 | hand_v3.json | **新產生器**(`hand_generator` 讀規劃) | 20 | 0 | 第一次 8 個 PHALANX_ 被 stale-scene 自動檢查擋下(見「推翻」) |
 | 2026-09-09 | hand_v3_finger.json | **新產生器** | 14 | 0 | |
 | 2026-09-09 | hand_v3_gradient.json(夾具,`expected_shared_mesh_count: 2`) | 新產生器 | 20 | 0 | 兩個零件號,`shared_mesh` 觀測 2 |
 | 2026-09-09 | hand_v3_gradient_finger.json | 新產生器 | 14 | 0 | |
@@ -52,7 +52,7 @@
 
 ## `--real` 計時(SF-13)
 
-| 日期 | 閘門 | 秒數 | 備註 |
+| 日期 | 自動檢查 | 秒數 | 備註 |
 |---|---|---|---|
 | 2026-09-08 | hand-v3 contract(生成 + 20 項) | 7 | 時間戳差,含 Blender 重建整手 |
 | 2026-09-08 | hand-v3 finger contract(同場景) | 1 | |

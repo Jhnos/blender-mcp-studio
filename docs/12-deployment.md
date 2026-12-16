@@ -48,7 +48,7 @@ bash deploy/launchd/install.sh all
 
 ## launchd plist SSOT（八條規則）
 
-任何為本專案安裝到維護者機器上的 macOS `launchd` plist，其來源**必須**在本 repo 版控中。
+任何為本專案安裝到維護者機器上的 macOS `launchd` plist，其來源**必須**在本 repo 版本控制中。
 
 1. **位置**：模板住在 `deploy/launchd/`，一個服務一份 `*.plist`，與 `install.sh`、
    `uninstall.sh` 並存。

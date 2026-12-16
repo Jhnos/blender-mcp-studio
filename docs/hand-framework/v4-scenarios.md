@@ -26,7 +26,7 @@
 | SF-11 | HF-1 | 無 | 兩份 V3 契約 | 20 項與 14 項全 PASS |
 | SF-12 | HF-3 | 換連桿 | `hand_compact.json` + `hand_compact_finger.json` | 全 PASS |
 | SF-13 | HF-7 | 無 | `ci.sh --real` 首跑 | 記錄秒數;> 10 分鐘則觸發 D-004 的另一半 |
-| SF-14 | FF-17 | 每個新閘門 | 餵已知會紅的輸入 | 真的紅 |
+| SF-14 | FF-17 | 每個新自動檢查 | 餵已知會紅的輸入 | 真的紅 |
 
 ## 文件(T2)
 

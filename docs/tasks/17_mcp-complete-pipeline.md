@@ -16,7 +16,7 @@
 ## Specification
 
 - 新 port：`MeshIntegrityPort`、`SlicingPort`、`PackagingPort`、`MechanismSimulationPort`、`JobStorePort`；use case `DesignPipeline` 五階段（import→geometry→mechanism→print→package），證據寫 `data/runs/<run_id>/`。
-- REST `/api/design/*` 與 MCP 工具（目錄由 11 增為 21）共用同一服務；證據檔經既有身分閘門下載。
+- REST `/api/design/*` 與 MCP 工具（目錄由 11 增為 21）共用同一服務；證據檔經既有身分自動檢查下載。
 - 主機名、二進位路徑、資料目錄只來自 `config/tools.yaml` 與環境變數；程式碼不得出現 Tailscale 網域或家目錄。
 - 切片以 Bambu Studio CLI 子行程呼叫（AGPL-3.0，manifest 明標）；缺席＝明確失敗附安裝指引。
 - 不開公開 `execute_code`；已發布包與既有 DTO 不變。
@@ -46,14 +46,14 @@
 ### Verified facts
 
 - 2026-10-21：設計定稿（使用者裁決：第一實例＝匯入既有交付件；切片器裝這台 Mac；AGPL 子行程不另送法務）；計畫自檢通過；任務 0 建檔。
-- 2026-10-21：任務 1–3 完成，各自通過審查。每一輪都由指揮官親跑 `scripts/ci.sh`，T1＋T2 全綠。分支是 `worktree-mcp-complete-phase1`；commit 鏈與每條裁決記在 `.superpowers/sdd/mcp-complete-phase1/progress.md`（git 不追蹤的工作區帳本）。
+- 2026-10-21：任務 1–3 完成，各自通過審查。每一輪都由主控對話親跑 `scripts/ci.sh`，T1＋T2 全綠。分支是 `worktree-mcp-complete-phase1`；commit 鏈與每條裁決記在 `.superpowers/sdd/mcp-complete-phase1/progress.md`（git 不追蹤的工作區帳本）。
   - 任務 1（7aacd0d、a4caf53）：`ModelSpec` 解析器把 `root_dir`、`stl_glob`、`project_3mf` 都限制在允許的根目錄內，symlink 也算在內。
   - 任務 2（9b34fb6、d3cbbe4、950cce1）：`MeshIntegrityPort`。自交與封閉分開評估；沒評估到的回 `None`，不回假的 `False`。共用守衛 `require_triangle_surface` 行為不變。
   - 任務 3（f533c82、1ef5eeb）：`SlicingPort` 加 Bambu CLI。v80 驗收過的列印覆寫參數改放 `config/slicer-profiles/p2s-pla-overrides.json`，已逐鍵比對，與 v80 相同。切片逾時＝5×171 秒，依據是 v80 實測最慢的一次 170.6 秒。
 - 切片器二進位：`/Applications` 底下沒有，但主 checkout 的 `tmp/lab-station-slicing-v80/mounted/BambuStudio.app` 有一份可執行的 universal 版本，是 v80 從 dmg 抽出來的。任務 9 可以用 `BAMBU_STUDIO_BIN` 指向它。
 
 - 2026-10-22：任務 4–9 與最終修正輪完成；全分支 opus 審查無 Critical，四個規格缺口已修（設定檔改從 app 讀取、場景工具 busy 防護、可開啟且有 sha256 的證據檔、LLM 用的 spec 說明工具）。最後 commit：`cbd9213`；版本 V01.0S.000。
-- 合併前乾跑（分支碼、臨時 uvicorn 127.0.0.1:19599，`BLENDER_PORT=1`、`ARTIFACT_ROOTS`=主 checkout、`BAMBU_STUDIO_BIN`=v80 抽出的 app、runs 與 jobs.db 放 scratchpad），v78 閘門 PASS，41 秒。指揮官逐檔讀過 run 目錄：
+- 合併前乾跑（分支碼、臨時 uvicorn 127.0.0.1:19599，`BLENDER_PORT=1`、`ARTIFACT_ROOTS`=主 checkout、`BAMBU_STUDIO_BIN`=v80 抽出的 app、runs 與 jobs.db 放 scratchpad），v78 自動檢查 PASS，41 秒。主控對話逐檔讀過 run 目錄：
   - import：69 個 STL，0 個略過
   - geometry：69 個全過
   - mechanism：標「階段 1 未評估」
@@ -69,7 +69,7 @@
   - manifest 的 `tools` 只依名稱排序：目前只有一個工具，等第二個工具出現再改排序鍵。
   - PathScrubber 只比對「前綴＋/」：已實測家目錄與暫存目錄都會被清掉。
   - 從沒啟動過的切片沒有 log。
-  - 兩個原子寫入函式、兩份 stage 序列化，以及三處安全係數 5：之後在共用模組收斂。
+  - 兩個原子寫入函式、兩份 stage 序列化，以及三處安全係數 5：之後在共用模組整併。
   - 安裝提示只寫 Mac。
   - `print_readiness_verify_real.py` 已經 371 行，接近預算上限：下次加東西前先拆檔。
   - `parse_model_spec` 的 `root_dir` 只對 `artifact_roots[0]` 解析：出貨的 `.`／`models` 根不受影響。
@@ -88,7 +88,7 @@
   - conda 的 `.pth` 已改指向主 checkout。
   - Bambu Studio 02.08.02.61 已裝進 `/Applications`，公證通過。
   - 已執行 `install.sh all`。
-  - 經動態 FQDN 驗證：v78 閘門 PASS（52 秒），報告 passed，1 盤，manifest 11 個檔。
-  - 不中斷的 `scripts/ci.sh --real`：**52 個硬閘門全綠**，包含新的 design pipeline 閘門。這一輪之前，連續兩輪因為共用 Ollama 被 `com.local.shb.ollama` 的長批次吃滿而停在 chat 前置閘門；等它空下來就過了。
+  - 經動態 FQDN 驗證：v78 自動檢查 PASS（52 秒），報告 passed，1 盤，manifest 11 個檔。
+  - 不中斷的 `scripts/ci.sh --real`：**52 個硬自動檢查全綠**，包含新的 design pipeline 自動檢查。這一輪之前，連續兩輪因為共用 Ollama 被 `com.local.shb.ollama` 的長批次吃滿而停在 chat 前置自動檢查；等它空下來就過了。
   - 已 push 到 origin/main，worktree 已清掉。
 - 剩下的事：等使用者驗收，再把這個檔案移到 `archive/`。

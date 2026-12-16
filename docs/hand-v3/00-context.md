@@ -37,7 +37,7 @@ V3 **組合** `HingePhalanxSpec`,那是 repo 裡本來就有的單軸指節鏈�
 
 - 不動 `models/octopus-hand-v1/`、`models/octopus-hand-v2/`、`models/biaxial-hinge-v6/`
   的任何位元組,也不動 V1 的產生器與契約。
-- **不把 InMoov 的 STL 提交進版控樹**。印來用、署名引用,不進 repo。理由見
+- **不把 InMoov 的 STL 提交進版本控制樹**。印來用、署名引用,不進 repo。理由見
   [[hand-v3/08-inmoov]] 的授權段。
 - 不做氣密工程、不做矽膠模具、**不設計外層手套**。外層是雛型出來之後的採購決定。
 - 不宣稱任何抓持力、摩擦係數、壽命或列印成功,**直到台架量到數字為止**。
